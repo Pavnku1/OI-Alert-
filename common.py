@@ -172,6 +172,7 @@ class Dhan:
             return None
         sid = self.eq_id(sym)
         if not sid:
+            self.err = f"{sym} ka Dhan security ID nahi mila"
             return None
         for seg in ("NSE_FNO", "NSE_EQ"):
             try:
@@ -182,7 +183,8 @@ class Dhan:
                 if oc:
                     return {float(k): (int((v.get("ce") or {}).get("oi") or 0), int((v.get("pe") or {}).get("oi") or 0))
                             for k, v in oc.items()}
-            except Exception:
+            except Exception as e:
+                self.err = f"{seg}: {type(e).__name__}: {str(e)[:150]}"
                 continue
         return None
 
