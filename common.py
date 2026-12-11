@@ -132,8 +132,9 @@ class Dhan:
     BASE = "https://api.dhan.co/v2"
 
     def __init__(self):
-        self.cid = (os.environ.get("DHAN_CLIENT_ID") or "").strip()
-        self.tok = (os.environ.get("DHAN_ACCESS_TOKEN") or "").strip()
+        # remove ALL whitespace / line breaks (tokens copied on phone/tab often break into two lines)
+        self.cid = "".join((os.environ.get("DHAN_CLIENT_ID") or "").split())
+        self.tok = "".join((os.environ.get("DHAN_ACCESS_TOKEN") or "").split())
         self.ok = bool(self.cid and self.tok)
         self._ids, self._last, self.err = None, 0.0, None
 
@@ -147,11 +148,19 @@ class Dhan:
         if r.status_code != 200:
             try:
                 j = r.json()
-                self.err = f"HTTP {r.status_code} {j.get('errorCode') or j.get('status') or ''} {str(j.get('errorMessage') or j.get('remarks') or j.get('data') or '')[:120]}"
+                self.err = self._clean(f"HTTP {r.status_code} {j.get('errorCode') or j.get('status') or ''} {str(j.get('errorMessage') or j.get('remarks') or j.get('data') or '')[:120]}")
             except Exception:
-                self.err = f"HTTP {r.status_code} {r.text[:120]}"
+                self.err = self._clean(f"HTTP {r.status_code} {r.text[:120]}")
             raise RuntimeError(self.err)
         return r.json().get("data", {})
+
+    def _clean(self, text):
+        """Never let a token or client ID reach a log or a Telegram message."""
+        for secret in (self.tok, self.cid):
+            if secret:
+                text = text.replace(secret, "***")
+        import re
+        return re.sub(r"eyJ[\w\-\.=]+", "***", text)
 
     def eq_id(self, sym):
         if self._ids is None:
@@ -184,7 +193,7 @@ class Dhan:
                     return {float(k): (int((v.get("ce") or {}).get("oi") or 0), int((v.get("pe") or {}).get("oi") or 0))
                             for k, v in oc.items()}
             except Exception as e:
-                self.err = f"{seg}: {type(e).__name__}: {str(e)[:150]}"
+                self.err = f"{seg}: {type(e).__name__}: {self._clean(str(e))[:150]}"
                 continue
         return None
 

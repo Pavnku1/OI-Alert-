@@ -11,5 +11,5 @@ if d.ok:
         ch = d.chain("RELIANCE", W["RELIANCE"]["expiry"])
         dhan_msg = f"ON ✅ (RELIANCE chain: {len(ch)} strikes)" if ch else f"❌ Dhan bola: {d.err}"
     except Exception as e:
-        dhan_msg = f"❌ {type(e).__name__}: {str(e)[:150]}"
+        dhan_msg = f"❌ {type(e).__name__}: {d._clean(str(e))[:150]}"
 telegram(f"Client ID length {len(d.cid)}, token length {len(d.tok)}\n✅ OI Alert Bot connected.\nDhan live OI: {dhan_msg}\n(Not financial advice)")
