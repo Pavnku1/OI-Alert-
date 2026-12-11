@@ -68,6 +68,22 @@ def candles(d, fid):
     return df
 
 
+TIGHT = 1.0        # next wall < 1% away -> no entry
+LATE = 3.0         # already moved >= 3% and sitting near the day's extreme -> don't chase
+
+
+def verdict(C, stop, n, chg, pos, ce):
+    risk = abs(C - stop) / C * 100
+    room = abs(n - C) / C * 100 if n else None
+    if room is not None and room < TIGHT:
+        return f"\n⛔ ENTRY nahi: agli wall sirf {room:.1f}% door. Uske tootne ka wait karo."
+    if room is not None and risk > room:
+        return f"\n⛔ ENTRY nahi: stop {risk:.1f}% door, target {room:.1f}%. Risk-reward ulta."
+    if abs(chg) >= LATE and (pos >= 0.85 if ce else pos <= 0.15):
+        return f"\n⚠️ Late: aaj pehle hi {chg:+.1f}% chal chuka, din ke {'high' if ce else 'low'} ke paas. Chase mat karo, retest ka wait."
+    return f"\n✅ Valid · {'RUNNER' if room is None or room >= 2 else 'SCALP'}"
+
+
 def analyse(d, m, sym):
     oexp, fid, fsym = contracts(m, sym)
     ltp_chain, ch = chain(d, fid, oexp)
@@ -94,8 +110,10 @@ def analyse(d, m, sym):
     if len(near):
       wc, wp = near.loc[near.dce.idxmax()], near.loc[near.dpe.idxmax()]
       uc = near.loc[near.dce.idxmin()]
-      lines.append(f"Aaj sabse zyada call writing {fmt(wc.k)} ({wc.dce:+,}) · put writing {fmt(wp.k)} ({wp.dpe:+,}) · "
-                   f"call unwinding {fmt(uc.k)} ({uc.dce:+,})")
+      up_ = near.loc[near.dpe.idxmin()]
+      lines.append(f"Aaj sabse zyada call writing {fmt(wc.k)} ({int(wc.dce):+,}) · put writing {fmt(wp.k)} ({int(wp.dpe):+,})"
+                   + (f" · call unwinding {fmt(uc.k)} ({int(uc.dce):+,})" if uc.dce < 0 else " · call unwinding nahi")
+                   + (f" · put unwinding {fmt(up_.k)} ({int(up_.dpe):+,})" if up_.dpe < 0 else ""))
     sig = "Signal: abhi koi setup nahi"
     broke_ce = [k for k in cw if pdc * 0.995 < k < C]
     broke_pe = [k for k in pw if C < k < pdc * 1.005]
@@ -103,14 +121,16 @@ def analyse(d, m, sym):
         k = max(broke_ce)
         n = up[0] if up else None
         room = (n / C - 1) * 100 if n else None
+        stop = min(vwap, k)
         sig = (f"🔼 BREAKOUT CE: {fmt(k)} call wall tooti · agli wall " + (f"{fmt(n)} ({room:.1f}%)" if n else "nahi → RUNNER")
-               + f" · stop 5-min close < {fmt(min(vwap, k))}")
+               + f" · stop 5-min close < {fmt(stop)}" + verdict(C, stop, n, chg, pos, True))
     elif broke_pe and C < vwap and pos <= 0.45 and chg <= -MOVE:
         k = min(broke_pe)
         n = dn[-1] if dn else None
         room = (1 - n / C) * 100 if n else None
+        stop = max(vwap, k)
         sig = (f"🔻 BREAKDOWN PE: {fmt(k)} put wall tooti · agli wall " + (f"{fmt(n)} ({room:.1f}%)" if n else "nahi → RUNNER")
-               + f" · stop 5-min close > {fmt(max(vwap, k))}")
+               + f" · stop 5-min close > {fmt(stop)}" + verdict(C, stop, n, chg, pos, False))
     elif not up and chg >= AIR and C > vwap:
         sig = "🚀 AIR POCKET CE: upar koi call wall nahi"
     elif not dn and chg <= -AIR and C < vwap:
