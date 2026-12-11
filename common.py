@@ -1,0 +1,209 @@
+"""Shared helpers: time, NSE bhavcopy (OI walls + F&O universe), Yahoo candles, Dhan live OI, Telegram, state."""
+import io
+import json
+import os
+import time
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone, date
+from urllib.parse import quote
+
+import pandas as pd
+import requests
+
+IST = timezone(timedelta(hours=5, minutes=30))
+UA = {"User-Agent": "Mozilla/5.0"}
+ROOT = os.path.dirname(os.path.abspath(__file__))
+STATE = os.path.join(ROOT, "state")
+CACHE = os.path.join(ROOT, "cache")
+os.makedirs(STATE, exist_ok=True)
+os.makedirs(CACHE, exist_ok=True)
+
+# --- the rulebook in numbers (see RULES.md) ---
+WALL_FRAC = 0.40        # a strike is a "wall" if its OI >= 40% of the biggest OI on that side
+RUNNER_ROOM = 5.0       # next wall >= 5% away (or none) -> RUNNER, hold half with trailing stop
+SCALP_ROOM = 3.0        # 3-5% -> SCALP; < 3% -> TIGHT (no ENTRY alert: too little room)
+NEAR_PCT = 0.6          # "taiyaar raho" when price is within 0.6% of a wall
+BREAK_VOL = 1.5         # break candle volume >= 1.5x normal 5-min volume
+REL_STRENGTH = 0.8      # stock must beat (CE) / lag (PE) Nifty by >= 0.8%
+DAY_VOL = 1.5          # today's volume must be >= 1.5x normal for this time of day
+AIR_MOVE = 2.5         # AIR POCKET: stock >= 2.5% ahead/behind Nifty with no wall in the way
+MAX_ENTRY = 2          # at most 2 new ENTRY alerts per 5-min run (best first)
+MAX_NEAR = 3           # at most 3 TAIYAAR alerts per run
+NEAR_VOL = 2.0         # TAIYAAR only when last-15-min volume >= 2x normal
+OI_JUMP = 0.20          # live OI +20% at the strike just beyond price since entry -> "profit book"
+
+
+def now_ist():
+    return datetime.now(IST)
+
+
+# ---------------------------------------------------------------- NSE bhavcopy
+def bhavcopy(before=None, max_back=7):
+    """Latest NSE F&O bhavcopy strictly before `before` (date). Returns (date, DataFrame)."""
+    d = before or now_ist().date()
+    for i in range(1, max_back + 1):
+        day = d - timedelta(days=i)
+        if day.weekday() >= 5:
+            continue
+        path = os.path.join(CACHE, f"bhav_{day:%Y%m%d}.csv")
+        if os.path.exists(path):
+            return day, pd.read_csv(path)
+        url = f"https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{day:%Y%m%d}_F_0000.csv.zip"
+        try:
+            r = requests.get(url, headers=UA, timeout=30)
+            if r.status_code != 200:
+                continue
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            df = pd.read_csv(z.open(z.namelist()[0]))
+            df.to_csv(path, index=False)
+            return day, df
+        except Exception:
+            continue
+    raise RuntimeError("NSE bhavcopy not reachable")
+
+
+def trading_days_between(a, b):
+    n, d = 0, a
+    while d < b:
+        d += timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+def walls_from_bhav(bhav, today):
+    """{symbol: {'expiry','ce':DataFrame,'pe':DataFrame,'ce_walls':[...],'pe_walls':[...],'lot':int}}"""
+    o = bhav[bhav.FinInstrmTp == "STO"].copy()
+    out = {}
+    for s, g in o.groupby("TckrSymb"):
+        exps = sorted(g.XpryDt.unique())
+        exp = exps[0]
+        if len(exps) > 1 and trading_days_between(today, date.fromisoformat(exp[:10])) <= 2:
+            exp = exps[1]
+        g = g[g.XpryDt == exp]
+        ce = g[g.OptnTp == "CE"].sort_values("StrkPric")[["StrkPric", "OpnIntrst", "ChngInOpnIntrst"]]
+        pe = g[g.OptnTp == "PE"].sort_values("StrkPric")[["StrkPric", "OpnIntrst", "ChngInOpnIntrst"]]
+        if ce.empty or pe.empty:
+            continue
+        out[s] = {
+            "expiry": exp,
+            "ce": ce, "pe": pe,
+            "ce_walls": ce[ce.OpnIntrst >= WALL_FRAC * ce.OpnIntrst.max()].StrkPric.tolist(),
+            "pe_walls": pe[pe.OpnIntrst >= WALL_FRAC * pe.OpnIntrst.max()].StrkPric.tolist(),
+            "lot": int(g.NewBrdLotQty.dropna().iloc[0]) if "NewBrdLotQty" in g and g.NewBrdLotQty.notna().any() else 0,
+        }
+    return out
+
+
+# ---------------------------------------------------------------- Yahoo candles
+def _yahoo(sym, rng, interval):
+    t = sym if sym.startswith("^") else sym + ".NS"
+    for host in ("query1", "query2"):
+        try:
+            r = requests.get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{quote(t)}?range={rng}&interval={interval}",
+                             headers=UA, timeout=20)
+            if r.status_code != 200:
+                continue
+            res = r.json()["chart"]["result"][0]
+            q = res["indicators"]["quote"][0]
+            df = pd.DataFrame({"t": pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(IST).tz_localize(None),
+                               "o": q["open"], "h": q["high"], "l": q["low"], "c": q["close"], "v": q["volume"]}).dropna()
+            return df
+        except Exception:
+            time.sleep(0.3)
+    return None
+
+
+def candles(symbols, rng="5d", interval="5m", threads=8):
+    out = {}
+
+    def job(s):
+        d = _yahoo(s, rng, interval)
+        if d is not None and len(d):
+            out[s] = d
+    with ThreadPoolExecutor(threads) as ex:
+        list(ex.map(job, symbols))
+    return out
+
+
+# ---------------------------------------------------------------- Dhan live OI (optional)
+class Dhan:
+    BASE = "https://api.dhan.co/v2"
+
+    def __init__(self):
+        self.cid, self.tok = os.environ.get("DHAN_CLIENT_ID"), os.environ.get("DHAN_ACCESS_TOKEN")
+        self.ok = bool(self.cid and self.tok)
+        self._ids, self._last = None, 0.0
+
+    def _post(self, path, body):
+        wait = self._last + 3.2 - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        self._last = time.time()
+        r = requests.post(self.BASE + path, json=body, timeout=20,
+                          headers={"access-token": self.tok, "client-id": self.cid, "Content-Type": "application/json"})
+        r.raise_for_status()
+        return r.json().get("data", {})
+
+    def eq_id(self, sym):
+        if self._ids is None:
+            path = os.path.join(CACHE, f"scrip_{now_ist():%Y%m%d}.csv")
+            if not os.path.exists(path):
+                r = requests.get("https://images.dhan.co/api-data/api-scrip-master.csv", timeout=60)
+                open(path, "wb").write(r.content)
+            m = pd.read_csv(path, low_memory=False)
+            m = m[(m.SEM_EXM_EXCH_ID == "NSE") & (m.SEM_INSTRUMENT_NAME == "EQUITY")]
+            if "SEM_SERIES" in m:
+                m = m[m.SEM_SERIES == "EQ"]
+            self._ids = dict(zip(m.SEM_TRADING_SYMBOL.str.upper(), m.SEM_SMST_SECURITY_ID.astype(int)))
+        return self._ids.get(sym)
+
+    def chain(self, sym, expiry):
+        """{strike: (ce_oi, pe_oi)} live, or None."""
+        if not self.ok:
+            return None
+        sid = self.eq_id(sym)
+        if not sid:
+            return None
+        for seg in ("NSE_FNO", "NSE_EQ"):
+            try:
+                d = self._post("/optionchain", {"UnderlyingScrip": int(sid), "UnderlyingSeg": seg, "Expiry": expiry[:10]})
+                oc = d.get("oc") or {}
+                if oc:
+                    return {float(k): (int((v.get("ce") or {}).get("oi") or 0), int((v.get("pe") or {}).get("oi") or 0))
+                            for k, v in oc.items()}
+            except Exception:
+                continue
+        return None
+
+
+# ---------------------------------------------------------------- Telegram
+def telegram(text):
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not (tok and chat):
+        print("--- (no Telegram secrets; message below) ---\n" + text)
+        return False
+    for i in range(0, len(text), 3900):
+        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
+                      data={"chat_id": chat, "text": text[i:i + 3900], "disable_web_page_preview": "true"})
+    return True
+
+
+# ---------------------------------------------------------------- state
+def load(name, default):
+    p = os.path.join(STATE, name)
+    try:
+        return json.load(open(p))
+    except Exception:
+        return default
+
+
+def save(name, obj):
+    json.dump(obj, open(os.path.join(STATE, name), "w"), indent=1, default=str)
+
+
+def fmt(x):
+    if x is None:
+        return "-"
+    return f"{x:,.0f}" if x >= 1000 else (f"{x:,.1f}" if x >= 100 else f"{x:,.2f}")

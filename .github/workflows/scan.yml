@@ -1,0 +1,40 @@
+name: OI alert scan
+on:
+  schedule:
+    - cron: "*/5 3-10 * * 1-5"     # every 5 min, 08:30-16:25 IST; bot.py itself only acts 09:20-15:25 IST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: oi-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Cache bhavcopy / scrip master
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: nse-${{ github.run_id }}
+          restore-keys: nse-
+      - name: Run scan
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: python bot.py
+      - name: Save alert state (dedupe + scorecard log)
+        run: |
+          git config user.name "oi-bot"
+          git config user.email "oi-bot@users.noreply.github.com"
+          git add state/*.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "state $(date -u +%H:%M)" && git push)
