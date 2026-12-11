@@ -132,9 +132,10 @@ class Dhan:
     BASE = "https://api.dhan.co/v2"
 
     def __init__(self):
-        self.cid, self.tok = os.environ.get("DHAN_CLIENT_ID"), os.environ.get("DHAN_ACCESS_TOKEN")
+        self.cid = (os.environ.get("DHAN_CLIENT_ID") or "").strip()
+        self.tok = (os.environ.get("DHAN_ACCESS_TOKEN") or "").strip()
         self.ok = bool(self.cid and self.tok)
-        self._ids, self._last = None, 0.0
+        self._ids, self._last, self.err = None, 0.0, None
 
     def _post(self, path, body):
         wait = self._last + 3.2 - time.time()
@@ -143,7 +144,13 @@ class Dhan:
         self._last = time.time()
         r = requests.post(self.BASE + path, json=body, timeout=20,
                           headers={"access-token": self.tok, "client-id": self.cid, "Content-Type": "application/json"})
-        r.raise_for_status()
+        if r.status_code != 200:
+            try:
+                j = r.json()
+                self.err = f"HTTP {r.status_code} {j.get('errorCode') or j.get('status') or ''} {str(j.get('errorMessage') or j.get('remarks') or j.get('data') or '')[:120]}"
+            except Exception:
+                self.err = f"HTTP {r.status_code} {r.text[:120]}"
+            raise RuntimeError(self.err)
         return r.json().get("data", {})
 
     def eq_id(self, sym):
@@ -170,6 +177,8 @@ class Dhan:
             try:
                 d = self._post("/optionchain", {"UnderlyingScrip": int(sid), "UnderlyingSeg": seg, "Expiry": expiry[:10]})
                 oc = d.get("oc") or {}
+                if not oc:
+                    self.err = f"{seg}: empty oc"
                 if oc:
                     return {float(k): (int((v.get("ce") or {}).get("oi") or 0), int((v.get("pe") or {}).get("oi") or 0))
                             for k, v in oc.items()}
