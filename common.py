@@ -200,13 +200,18 @@ class Dhan:
 
 # ---------------------------------------------------------------- Telegram
 def telegram(text):
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not (tok and chat):
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chats = [c.strip() for c in (os.environ.get("TELEGRAM_CHAT_ID") or "").replace(";", ",").split(",") if c.strip()]
+    if not (tok and chats):
         print("--- (no Telegram secrets; message below) ---\n" + text)
         return False
-    for i in range(0, len(text), 3900):
-        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
-                      data={"chat_id": chat, "text": text[i:i + 3900], "disable_web_page_preview": "true"})
+    for chat in chats:                        # TELEGRAM_CHAT_ID can hold several IDs: "123,456,-100789"
+        for i in range(0, len(text), 3900):
+            try:
+                requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
+                              data={"chat_id": chat, "text": text[i:i + 3900], "disable_web_page_preview": "true"})
+            except Exception:
+                pass
     return True
 
 
