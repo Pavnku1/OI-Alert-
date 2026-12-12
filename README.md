@@ -36,6 +36,11 @@ paas wali wall pe unwinding, doosri side fresh writing, PCR badlav. Side tabhi j
 Strike: sabse paas OTM, premium ~0.01–0.06% of index (NIFTY ~₹3–15). Plan: 3x target, −50% SL, 3:20 tak exit.
 Dhan token zaroori.
 
+## 🪙 Crypto PAPER agent (nakli paisa, koi exchange account nahi)
+BTC/ETH perpetual, OKX public data, har 4 ghante. Daily candle: 30-din high/low breakout + 200-din avg ki disha,
+SL 2×ATR, exit 15-din low/high pe, risk 2%/trade, max 3x. Backtest: Dec24–25 +1%, Dec25–26 +37%, max girawat ~7–12%.
+Har entry/exit Telegram pe, Sunday ko hafte ka hisaab. State: state/crypto.json
+
 ## Saare numbers `common.py` ke upar hain
 WALL_FRAC 0.40 · REL_STRENGTH 0.8 · DAY_VOL 1.5 · RUNNER_ROOM 5 · SCALP_ROOM 3 · AIR_MOVE 2.5 · OI_JUMP 0.20
 
