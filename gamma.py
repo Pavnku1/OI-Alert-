@@ -135,6 +135,26 @@ def decide(name, cfg, expiry, spot, ch, near, base, closes):
             f"Score {side} {sc[side]}/6: " + ", ".join(why[side]))
 
 
+REC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "research", "data")
+
+
+def record(rows, name, spot, ch, now):
+    """keep ATM +-6 strikes every minute: our own expiry-day dataset for back-testing."""
+    step = IDX[name]["step"]
+    atm = round(spot / step) * step
+    part = ch[(ch.index >= atm - 6 * step) & (ch.index <= atm + 6 * step)].reset_index()
+    part.insert(0, "spot", spot)
+    part.insert(0, "t", now.strftime("%H:%M:%S"))
+    rows.setdefault(name, []).append(part)
+
+
+def save_records(rows, day):
+    os.makedirs(REC_DIR, exist_ok=True)
+    for name, parts in rows.items():
+        if parts:
+            pd.concat(parts).to_csv(os.path.join(REC_DIR, f"live_{name}_{day}.csv.gz"), index=False, compression="gzip")
+
+
 def main():
     d = Dhan()
     if not d.ok:
@@ -146,32 +166,35 @@ def main():
         return
     print("expiry today:", exp)
     base = {n: None for n in exp}
+    rows, sent = {}, False
     while True:
         now = datetime.now(IST).replace(tzinfo=None)
-        if now.time() >= dtime(14, 55):
+        if now.time() > dtime(15, 30):
             break
-        if now.time() >= dtime(14, 28):
-            for name in exp:                       # remember OI once at ~2:30 (first look after 2:28)
-                if base[name] is None:
-                    try:
-                        _, _, near = snapshot(d, IDX[name], exp[name])
-                        base[name] = {**{f"CE{k}": int(v) for k, v in near.ce_oi.items()},
-                                      **{f"PE{k}": int(v) for k, v in near.pe_oi.items()}}
-                        print(name, "baseline at", now.time())
-                    except Exception as e:
-                        print(name, "baseline error", d._clean(str(e))[:120])
-        time.sleep(20)
-    for name in exp:                               # ONE message per expiring index
-        cfg = IDX[name]
-        try:
-            spot, ch, near = snapshot(d, cfg, exp[name])
-            df = _yahoo(cfg["yahoo"], "1d", "1m")
-            closes = df[df.t.dt.date == now.date()].set_index("t").c
-            msg = decide(name, cfg, exp[name], spot, ch, near, base[name], closes)
-        except Exception as e:
-            msg = f"💥 GAMMA BLAST — {name}: data nahi mila ({d._clean(str(e))[:80]}) — SKIP"
-        print(msg)
-        telegram(msg + "\n(Not financial advice)")
+        for name in exp:
+            cfg = IDX[name]
+            try:
+                spot, ch, near = snapshot(d, cfg, exp[name])
+            except Exception as e:
+                print(name, "chain error", d._clean(str(e))[:120])
+                continue
+            record(rows, name, spot, ch, now)
+            if base[name] is None and now.time() >= dtime(14, 28):          # OI noted once at ~2:30
+                base[name] = {**{f"CE{k}": int(v) for k, v in near.ce_oi.items()},
+                              **{f"PE{k}": int(v) for k, v in near.pe_oi.items()}}
+            if not sent and now.time() >= dtime(14, 55):                  # ONE decision message at 2:55
+                try:
+                    df = _yahoo(cfg["yahoo"], "1d", "1m")
+                    closes = df[df.t.dt.date == now.date()].set_index("t").c
+                    msg = decide(name, cfg, exp[name], spot, ch, near, base[name], closes)
+                except Exception as e:
+                    msg = f"💥 GAMMA BLAST — {name}: data nahi mila ({d._clean(str(e))[:80]}) — SKIP"
+                print(msg)
+                telegram(msg + "\n(Not financial advice)")
+        if now.time() >= dtime(14, 55):
+            sent = True
+        time.sleep(max(5, 60 - datetime.now().second))
+    save_records(rows, datetime.now(IST).date())
 
 
 if __name__ == "__main__":

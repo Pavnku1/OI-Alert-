@@ -1,15 +1,17 @@
 name: Gamma blast (expiry days)
 on:
   schedule:
-    - cron: "8 9 * * 1-5"      # 14:38 IST; script exits at once unless an index expires today
+    - cron: "28 8 * * 1-5"     # 13:58 IST; exits at once unless an index expires today; records 2:00-3:30
   workflow_dispatch: {}
+permissions:
+  contents: write
 concurrency:
   group: gamma
   cancel-in-progress: false
 jobs:
   gamma:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,3 +22,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+      - name: Save recorded expiry data
+        if: always()
+        run: |
+          git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
+          git add research/data || true
+          git diff --cached --quiet || (git commit -m "expiry data $(date -u +%F)" && git pull --rebase && git push)
