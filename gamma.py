@@ -4,14 +4,13 @@ Runs once a day from its own workflow at ~14:40 IST and loops every minute until
 Does nothing unless one of the indices expires TODAY (checked from Dhan's expiry list). Needs DHAN secrets.
 
 Rules (Pavan, 12 Dec 2026):
-  window   entries 14:45-15:15, everything closed by 15:20
-  trigger  two 1-minute closes beyond a big OI wall (>= 40% of max OI within +-1.5% of spot),
-           that strike's OI down >= 10% since we started watching (writers covering),
-           and fresh writing on the other side (nearest opposite strike OI up >= 10%)
-  room     next wall far enough (NIFTY 40, BANKNIFTY 100, SENSEX 120 points)
-  strike   nearest OTM whose premium is about 0.01%-0.06% of the index (NIFTY ~3-15)
-  exit     premium 3x: book half · 5x: book rest · -50%: SL · no move in 10 min: exit · 15:20: exit all
-  one trade per index per expiry
+  ONE message at 2:55 PM per expiring index: which option to buy, or SKIP.
+  OI is noted at ~2:30; at 2:55 six checks score CE vs PE:
+    price vs day average · last-10-min momentum · position in day range ·
+    unwinding at the nearest wall · fresh writing on the other side · PCR change since 2:30
+  Pick a side only if it scores >= 4/6 and beats the other side by >= 2; else SKIP.
+  Strike: nearest OTM with premium ~0.01-0.06% of the index (NIFTY ~Rs 3-15).
+  Plan in the same message: target 3x, SL -50%, exit everything by 3:20.
 """
 import os
 import time
@@ -27,8 +26,6 @@ IDX = {
     "SENSEX":    {"dhan": 51, "yahoo": "^BSESN",   "step": 100, "buf": 15, "room": 120},
 }
 BAND = 0.015
-UNWIND = 0.90      # broken strike OI <= 90% of baseline
-WRITE = 1.10       # opposite strike OI >= 110% of baseline
 
 
 def chain(d, cfg, expiry):
@@ -65,86 +62,77 @@ def pick_strike(ch, spot, side, cfg):
     return None, None
 
 
-def step(now, name, cfg, expiry, d, S, send, closes):
-    """One check for one index. closes: today's 1-minute index closes (Series)."""
+def snapshot(d, cfg, expiry):
     spot, ch = chain(d, cfg, expiry)
-    if ch.empty or not spot:
-        return
     near = ch[(ch.index > spot * (1 - BAND)) & (ch.index < spot * (1 + BAND))]
-    base = S.setdefault("base", {})
-    for k, r in near.iterrows():                       # baseline = first OI we see this afternoon
-        base.setdefault(f"CE{k}", r.ce_oi)
-        base.setdefault(f"PE{k}", r.pe_oi)
-    tr = S.get("trade")
+    return spot, ch, near
 
-    # ---- manage the open trade
-    if tr and not tr.get("closed"):
-        col = "ce_ltp" if tr["side"] == "CE" else "pe_ltp"
-        p = float(ch.loc[tr["strike"], col]) if tr["strike"] in ch.index else 0
-        x = p / tr["prem"] if tr["prem"] else 0
-        label = f"{name} {fmt(tr['strike'])} {tr['side']}"
-        mins = (now - tr["t"]).total_seconds() / 60
-        if now.time() >= dtime(15, 20):
-            tr["closed"] = 1
-            send(f"⏰ EXIT {label} — 3:20, poora band karo @ ₹{p:.1f} ({x:.1f}x)")
-        elif x >= 5:
-            tr["closed"] = 1
-            send(f"✅ EXIT {label} — Target 2 hit (5x) @ ₹{p:.1f}\nPoora book karo")
-        elif x >= 3 and not tr.get("t1"):
-            tr["t1"] = 1
-            send(f"✅ EXIT {label} — Target hit (3x) @ ₹{p:.1f}\nAadha book karo. Baaki 5x ya 3:20 tak")
-        elif tr.get("t1") and x <= 1.5:
-            tr["closed"] = 1
-            send(f"🛑 EXIT {label} — SL hit (profit lock 1.5x) @ ₹{p:.1f}")
-        elif x <= 0.5 and not tr.get("t1"):
-            tr["closed"] = 1
-            send(f"🛑 EXIT {label} — SL hit (−50%) @ ₹{p:.1f}")
-        elif mins >= 10 and x < 1.2 and not tr.get("t1"):
-            tr["closed"] = 1
-            send(f"🛑 EXIT {label} — 10 min mein chaal nahi @ ₹{p:.1f}")
-        return
 
-    if tr or not (dtime(14, 45) <= now.time() <= dtime(15, 15)) or len(closes) < 3:
-        return
-    c1, c2 = float(closes.iloc[-1]), float(closes.iloc[-2])
+def decide(name, cfg, expiry, spot, ch, near, base, closes):
+    """One decision at 2:55. base: OI per strike seen at ~2:30 (None -> no comparison)."""
+    c = closes.astype(float)
+    last, c10 = float(c.iloc[-1]), float(c.iloc[-11]) if len(c) > 11 else float(c.iloc[0])
+    hi, lo = float(c.max()), float(c.min())
+    avg = float(c.mean())                                    # day average (index has no volume)
+    pos = (last - lo) / (hi - lo) if hi > lo else 0.5
+    mom = (last / c10 - 1) * 100
+    atm = round(spot / cfg["step"]) * cfg["step"]
     cw = sorted(near[near.ce_oi >= WALL_FRAC * near.ce_oi.max()].index)
     pw = sorted(near[near.pe_oi >= WALL_FRAC * near.pe_oi.max()].index)
-    for side in ("CE", "PE"):
-        up = side == "CE"
-        walls = cw if up else pw
-        # wall crossed by the last two 1-min closes (and not yet crossed 5 minutes ago)
-        prev = float(closes.iloc[-6]) if len(closes) >= 6 else float(closes.iloc[0])
-        if up:
-            hit = [k for k in walls if min(c1, c2) > k + cfg["buf"] and prev <= k]
-        else:
-            hit = [k for k in walls if max(c1, c2) < k - cfg["buf"] and prev >= k]
-        if not hit:
-            continue
-        k = max(hit) if up else min(hit)
-        oi_now = near.loc[k, "ce_oi" if up else "pe_oi"]
-        b = base.get(f"{side}{k}") or oi_now
-        if oi_now > b * UNWIND:                      # writers not covering yet
-            continue
-        # fresh writing on the other side, at the broken strike or one step behind it (puts for a CE move)
-        oside = "pe" if up else "ce"
-        cand = [x for x in (k, k - cfg["step"] if up else k + cfg["step"]) if x in near.index]
-        grew = [near.loc[x, f"{oside}_oi"] / (base.get(f"{oside.upper()}{x}") or near.loc[x, f"{oside}_oi"]) for x in cand]
-        if not grew or max(grew) < WRITE:
-            continue
-        nxt = [x for x in walls if (x > c1 if up else x < c1)]
-        n = (nxt[0] if up else nxt[-1]) if nxt else None
-        if n is not None and abs(n - c1) < cfg["room"]:
-            continue
-        strike, prem = pick_strike(ch, spot, side, cfg)
-        if strike is None:
-            continue
-        S["trade"] = {"side": side, "strike": strike, "prem": prem, "t": now}
-        send(f"💥 GAMMA BLAST — {name} {fmt(strike)} {side} (aaj expiry)\n"
-             f"Breached OI: {fmt(k)} {side} (OI {(oi_now / b - 1) * 100:+.0f}%)\n"
-             f"Entry: {'above' if up else 'below'} {fmt(c1)} · Premium ~₹{prem:.1f}\n"
-             f"Target: ₹{prem * 3:.1f} (3x) · Next OI wall: {fmt(n) if n else 'Nahi'}\n"
-             f"SL: ₹{prem * 0.5:.1f} / 10 min mein chaal nahi / 3:20 exit")
-        return
+
+    def chg(side, k):
+        if base is None or f"{side}{k}" not in base or not base[f"{side}{k}"] or k not in near.index:
+            return 0.0
+        return (near.loc[k, f"{side.lower()}_oi"] / base[f"{side}{k}"] - 1) * 100
+
+    ce_up = [k for k in cw if k >= spot - cfg["step"] / 2]
+    pe_dn = [k for k in pw if k <= spot + cfg["step"] / 2]
+    kc = ce_up[0] if ce_up else None                         # call wall just above / at price
+    kp = pe_dn[-1] if pe_dn else None                        # put wall just below / at price
+    pcr_now = near.pe_oi.sum() / max(1, near.ce_oi.sum())
+    pcr_base = (sum(v for k, v in base.items() if k.startswith("PE")) / max(1, sum(v for k, v in base.items() if k.startswith("CE")))) if base else pcr_now
+
+    sc = {"CE": 0, "PE": 0}
+    why = {"CE": [], "PE": []}
+    if last > avg: sc["CE"] += 1; why["CE"].append("price din ke avg se upar")
+    else: sc["PE"] += 1; why["PE"].append("price din ke avg se neeche")
+    if mom >= 0.05: sc["CE"] += 1; why["CE"].append(f"10 min mein {mom:+.2f}%")
+    if mom <= -0.05: sc["PE"] += 1; why["PE"].append(f"10 min mein {mom:+.2f}%")
+    if pos >= 0.7: sc["CE"] += 1; why["CE"].append("din ke high ke paas")
+    if pos <= 0.3: sc["PE"] += 1; why["PE"].append("din ke low ke paas")
+    if kc is not None and chg("CE", kc) <= -5: sc["CE"] += 1; why["CE"].append(f"{fmt(kc)} CE unwinding {chg('CE', kc):+.0f}%")
+    if kp is not None and chg("PE", kp) <= -5: sc["PE"] += 1; why["PE"].append(f"{fmt(kp)} PE unwinding {chg('PE', kp):+.0f}%")
+    if chg("PE", atm) >= 5 or (kp is not None and chg("PE", kp) >= 5): sc["CE"] += 1; why["CE"].append("neeche put writing")
+    if chg("CE", atm) >= 5 or (kc is not None and chg("CE", kc) >= 5): sc["PE"] += 1; why["PE"].append("upar call writing")
+    if pcr_now - pcr_base >= 0.1: sc["CE"] += 1; why["CE"].append(f"PCR {pcr_base:.2f}→{pcr_now:.2f}")
+    if pcr_base - pcr_now >= 0.1: sc["PE"] += 1; why["PE"].append(f"PCR {pcr_base:.2f}→{pcr_now:.2f}")
+
+    side = "CE" if sc["CE"] > sc["PE"] else "PE"
+    other = "PE" if side == "CE" else "CE"
+    head = f"💥 GAMMA BLAST — {name} (aaj expiry · 2:55)"
+    if sc[side] < 4 or sc[side] - sc[other] < 2:
+        return (f"{head}\nAaj setup saaf nahi — SKIP\n"
+                f"CE {sc['CE']}/6 · PE {sc['PE']}/6 · {name} {fmt(last)}")
+    up = side == "CE"
+    strike, prem = pick_strike(ch, spot, side, cfg)
+    if strike is None:
+        return f"{head}\n{side} side strong ({sc[side]}/6) par sahi premium ka strike nahi mila — SKIP"
+    wall = kc if up else kp
+    nxt = [x for x in (cw if up else pw) if (x > spot if up else x < spot)]
+    n = (nxt[0] if up else nxt[-1]) if nxt else None
+    if n is not None and wall is not None and n == wall and len(nxt) > 1:
+        n = nxt[1] if up else nxt[-2]
+    if wall:
+        lab = "Breached OI" if (wall < spot if up else wall > spot) else "Near OI wall"
+        oi_line = f"{lab}: {fmt(wall)} {side}" + (f" ({chg(side, wall):+.0f}% since 2:30)" if base else "")
+    else:
+        oi_line = "Breached OI: Koi wall nahi"
+    return (f"💥 GAMMA BLAST — {name} {fmt(strike)} {side} (aaj expiry · 2:55)\n"
+            f"{oi_line}\n"
+            f"Entry: abhi · Premium ~₹{prem:.1f}\n"
+            f"Target: ₹{prem * 3:.1f} (3x) · Next OI wall: {fmt(n) if n else 'Nahi'}\n"
+            f"SL: ₹{prem * 0.5:.1f} (−50%) · 3:20 tak sab exit\n"
+            f"Score {side} {sc[side]}/6: " + ", ".join(why[side]))
 
 
 def main():
@@ -157,22 +145,33 @@ def main():
         print("aaj kisi index ki expiry nahi")
         return
     print("expiry today:", exp)
-    telegram("💥 Gamma watch ON — aaj expiry: " + ", ".join(exp) + " · 2:45–3:15 alert, 3:20 exit")
-    state = {n: {} for n in exp}
+    base = {n: None for n in exp}
     while True:
         now = datetime.now(IST).replace(tzinfo=None)
-        if now.time() > dtime(15, 21):
+        if now.time() >= dtime(14, 55):
             break
-        if now.time() >= dtime(14, 30):
-            for name in exp:
-                cfg = IDX[name]
-                try:
-                    df = _yahoo(cfg["yahoo"], "1d", "1m")
-                    closes = df[df.t.dt.date == now.date()].set_index("t").c if df is not None else pd.Series(dtype=float)
-                    step(now, name, cfg, exp[name], d, state[name], telegram, closes)
-                except Exception as e:
-                    print(name, "error", d._clean(str(e))[:150])
-        time.sleep(max(5, 60 - datetime.now().second))
+        if now.time() >= dtime(14, 28):
+            for name in exp:                       # remember OI once at ~2:30 (first look after 2:28)
+                if base[name] is None:
+                    try:
+                        _, _, near = snapshot(d, IDX[name], exp[name])
+                        base[name] = {**{f"CE{k}": int(v) for k, v in near.ce_oi.items()},
+                                      **{f"PE{k}": int(v) for k, v in near.pe_oi.items()}}
+                        print(name, "baseline at", now.time())
+                    except Exception as e:
+                        print(name, "baseline error", d._clean(str(e))[:120])
+        time.sleep(20)
+    for name in exp:                               # ONE message per expiring index
+        cfg = IDX[name]
+        try:
+            spot, ch, near = snapshot(d, cfg, exp[name])
+            df = _yahoo(cfg["yahoo"], "1d", "1m")
+            closes = df[df.t.dt.date == now.date()].set_index("t").c
+            msg = decide(name, cfg, exp[name], spot, ch, near, base[name], closes)
+        except Exception as e:
+            msg = f"💥 GAMMA BLAST — {name}: data nahi mila ({d._clean(str(e))[:80]}) — SKIP"
+        print(msg)
+        telegram(msg + "\n(Not financial advice)")
 
 
 if __name__ == "__main__":
