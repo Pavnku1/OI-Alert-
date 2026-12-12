@@ -1,0 +1,22 @@
+name: Gamma blast (expiry days)
+on:
+  schedule:
+    - cron: "8 9 * * 1-5"      # 14:38 IST; script exits at once unless an index expires today
+  workflow_dispatch: {}
+concurrency:
+  group: gamma
+  cancel-in-progress: false
+jobs:
+  gamma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt && python gamma.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}

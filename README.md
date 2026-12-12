@@ -29,6 +29,13 @@ ENTRY tab: wall tooti + VWAP sahi side + live OI us strike pe badh na raha ho + 
 60 (Nifty) / 150 (BankNifty) / 200 (Sensex) point aur reward >= risk. Expiry ke din agla expiry suggest hota hai.
 Ek index pe ek hi khula trade.
 
+## 💥 Gamma blast (expiry ke din, alag workflow)
+14:38 IST pe chalta hai; agar aaj NIFTY/BANKNIFTY/SENSEX ki expiry nahi to turant band. Expiry ho to har 1 minute
+(Dhan live OI + premium): 2:45–3:15 entry, 3:20 sab exit. Trigger: 2 one-minute close badi OI wall ke paar,
+us strike ka OI −10% (writers bhaag rahe), doosri side fresh writing +10%, agli wall tak room
+(NIFTY 40 / BANKNIFTY 100 / SENSEX 120 point). Strike: sabse paas ka OTM, premium ~0.01–0.06% of index (NIFTY ~₹3–15).
+Exit: 3x aadha, 5x poora, −50% SL, 10 min mein chaal nahi to bahar, 3:20 exit. Dhan token ke bina nahi chalta.
+
 ## Saare numbers `common.py` ke upar hain
 WALL_FRAC 0.40 · REL_STRENGTH 0.8 · DAY_VOL 1.5 · RUNNER_ROOM 5 · SCALP_ROOM 3 · AIR_MOVE 2.5 · OI_JUMP 0.20
 
