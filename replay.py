@@ -27,11 +27,7 @@ while t <= end:
     t += timedelta(minutes=5)
 os.remove(sfile) if os.path.exists(sfile) else None
 
-lines = []
-for t, m in log:
-    for blk in m.split("\n\n")[1:-1]:
-        first = blk.split("\n")
-        lines.append(f"{t:%H:%M} " + " | ".join(x.strip() for x in first[:3 if 'ENTRY' in first[0] or 'AIR' in first[0] else 1]))
+lines = [f"{t:%H:%M} " + m.replace("\n", " | ") for t, m in log]
 head = f"🔁 EQUITY REPLAY {day:%d-%b} (OI: bhavcopy {bh[0]:%d-%b}, Dhan live off)\n{len(lines)} alerts\n"
 msg = head + "\n".join(lines) + "\n\n(Replay test · Not financial advice)"
 print(msg)

@@ -23,6 +23,17 @@ def classify(room):
     return "SCALP" if room >= SCALP_ROOM else "TIGHT"   # TIGHT entries are not sent
 
 
+def card(side, s, breached, entry, target, nxt, sl):
+    """The simple ENTRY message Pavan asked for."""
+    ce = side == "CE"
+    return (f"{'🟢' if ce else '🔴'} BUY {side} — {s}\n"
+            f"Breached OI: {breached}\n"
+            f"Entry: {'above' if ce else 'below'} {fmt(entry)}\n"
+            f"Target: {fmt(target)}\n"
+            f"Next OI wall: {fmt(nxt) if nxt else 'Nahi (runner, trail karo)'}\n"
+            f"SL: {fmt(sl)}")
+
+
 def split_days(df, today):
     td = df[df.t.dt.date == today].reset_index(drop=True)
     pv = df[df.t.dt.date < today]
@@ -69,17 +80,15 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         best = hi if ce else lo
         if not tr.get("t1_hit") and ((ce and best >= tr["t1"]) or (not ce and best <= tr["t1"])):
             tr["t1_hit"] = True
-            msgs.append(f"✅ T1 {tr['sym']} {tr['side']} @ {fmt(tr['t1'])}\n"
-                        f"Aadha book karo. Baaki ka stop entry ({fmt(tr['entry'])}) pe."
-                        + (" RUNNER: trail karo, pichli 15-min candle ke "
-                           + ("low" if ce else "high") + " ke paar close pe bahar." if tr["kind"] == "RUNNER" else ""))
+            msgs.append(f"✅ EXIT {tr['sym']} {tr['side']} — Target hit @ {fmt(tr['t1'])}\n"
+                        f"Aadha book karo. Baaki ka SL ab {fmt(tr['entry'])}")
         if tr.get("t2") and ((ce and best >= tr["t2"]) or (not ce and best <= tr["t2"])):
             walls = W[tr["sym"]]["ce_walls" if ce else "pe_walls"] if tr["sym"] in W else []
             nxt = [x for x in walls if (x > tr["t2"] * 1.004 if ce else x < tr["t2"] * 0.996)]
             n = (nxt[0] if ce else nxt[-1]) if nxt else None
-            msgs.append(f"🎯 {tr['sym']} {tr['side']} agli wall {fmt(tr['t2'])} pahunch gaya. Zyada hissa book karo; "
-                        + (f"wall tooti to runner {fmt(n)} tak" if n else "aage koi wall nahi, runner trail karo")
-                        + f". Stop ab {fmt(tr['t1'])}.")
+            msgs.append(f"✅ EXIT {tr['sym']} {tr['side']} — Next OI wall hit @ {fmt(tr['t2'])}\n"
+                        + (f"Zyada book karo. Baaki: Target {fmt(n)} · SL {fmt(tr['t1'])}" if n
+                           else f"Zyada book karo. Aage wall nahi, baaki trail · SL {fmt(tr['t1'])}"))
             tr["stop"] = tr["entry"] = tr["t1"]
             tr["t1_hit"], tr["kind"] = True, "RUNNER"
             tr["t1"], tr["t2"] = tr["t2"], (n * (0.997 if ce else 1.003) if n else None)
@@ -90,8 +99,8 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             stop = max(stop, trail) if ce else min(stop, trail)
         if (ce and last < stop) or (not ce and last > stop):
             tr["closed"] = "stop"
-            msgs.append(f"🛑 EXIT {tr['sym']} {tr['side']}: 5-min close {fmt(last)} "
-                        f"{'neeche' if ce else 'upar'} stop {fmt(stop)}. Bahar nikal jao.")
+            msgs.append(f"🛑 EXIT {tr['sym']} {tr['side']} — SL hit @ {fmt(last)}"
+                        + (" (profit lock)" if tr.get("t1_hit") else ""))
             continue
         # live OI shift (needs Dhan)
         if dhan.ok and not tr.get("oi_warned"):
@@ -106,8 +115,8 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                         tr["oi_base"][str(k)] = oi
                     elif base > 0 and oi >= base * (1 + OI_JUMP):
                         tr["oi_warned"] = True
-                        msgs.append(f"⚠️ OI SHIFT {tr['sym']}: {fmt(k)} {'CE' if ce else 'PE'} pe naya OI "
-                                    f"{(oi / base - 1) * 100:+.0f}% (writers deewar bana rahe). Profit book karo.")
+                        msgs.append(f"⚠️ EXIT {tr['sym']} {tr['side']} — Nayi OI wall ban rahi @ {fmt(last)}\n"
+                                    f"{fmt(k)} {'CE' if ce else 'PE'} OI {(oi / base - 1) * 100:+.0f}%. Profit book karo")
 
     # ------------------------------------------------ new signals
     entries_allowed = now.time() <= dtime(14, 30)
@@ -157,12 +166,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                 score = vol_x * abs(rel) * (2 if kind == "RUNNER" else 1)
                 trade = ({"sym": s, "side": "CE", "wall": k, "kind": kind, "time": str(bar.t), "entry": round(entry, 2),
                                      "stop": stop, "t1": round(t1, 2), "t2": round(t2, 2) if t2 else None, "room": room})
-                ent.append((score, key, trade, f"🔼 ENTRY CE · {s} · {kind}\n"
-                            f"{fmt(k)} CE wall tooti (OI {oi/1e5:.1f}L, kal {oic/1e5:+.1f}L) · LTP {fmt(C)} ({chg:+.1f}%, Nifty se {rel:+.1f}%)\n"
-                            f"Volume {vol_x:.1f}x · VWAP {fmt(vwap)}\n"
-                            f"Entry > {fmt(entry)} · Stop {fmt(stop)} · T1 {fmt(t1)} · "
-                            + (f"T2 {fmt(t2)} (agli wall {fmt(n)}, {room:.1f}%)" if n else "agli wall nahi: runner, trail karo")
-                            + (f"\nLot {w['lot']}" if w["lot"] else "")))
+                ent.append((score, key, trade, card("CE", s, f"{fmt(k)} CE ({oi/1e5:.1f}L)", entry, t1, n, stop)))
                 break
         # ENTRY: PE
         for k in sorted(pe_w):
@@ -185,12 +189,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                 score = vol_x * abs(rel) * (2 if kind == "RUNNER" else 1)
                 trade = ({"sym": s, "side": "PE", "wall": k, "kind": kind, "time": str(bar.t), "entry": round(entry, 2),
                                      "stop": stop, "t1": round(t1, 2), "t2": round(t2, 2) if t2 else None, "room": room})
-                ent.append((score, key, trade, f"🔻 ENTRY PE · {s} · {kind}\n"
-                            f"{fmt(k)} PE wall tooti (OI {oi/1e5:.1f}L, kal {oic/1e5:+.1f}L) · LTP {fmt(C)} ({chg:+.1f}%, Nifty se {rel:+.1f}%)\n"
-                            f"Volume {vol_x:.1f}x · VWAP {fmt(vwap)}\n"
-                            f"Entry < {fmt(entry)} · Stop {fmt(stop)} · T1 {fmt(t1)} · "
-                            + (f"T2 {fmt(t2)} (agli wall {fmt(n)}, {room:.1f}%)" if n else "neeche wall nahi: runner, trail karo")
-                            + (f"\nLot {w['lot']}" if w["lot"] else "")))
+                ent.append((score, key, trade, card("PE", s, f"{fmt(k)} PE ({oi/1e5:.1f}L)", entry, t1, n, stop)))
                 break
         # AIR POCKET: no wall at all in the direction of a strong move (PI Industries 11 Dec type)
         for side in ("CE", "PE"):
@@ -210,12 +209,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             trade = {"sym": s, "side": side, "wall": None, "kind": "RUNNER", "time": str(bar.t), "entry": round(entry, 2),
                      "stop": stop, "t1": round(t1, 2), "t2": None, "room": None}
             ent.append((vol_x * abs(rel) * 3, key, trade,
-                        f"{'🚀' if ce_ else '🕳️'} AIR POCKET {side} · {s} · RUNNER\n"
-                        f"{'Upar koi call wall nahi' if ce_ else 'Neeche koi put wall nahi'} · LTP {fmt(C)} ({chg:+.1f}%, Nifty se {rel:+.1f}%) · "
-                        f"volume {vol_x:.1f}x · VWAP {fmt(vwap)}\n"
-                        f"Entry {'>' if ce_ else '<'} {fmt(entry)} · Stop {fmt(stop)} · T1 {fmt(t1)} (aadha) · baaki trail, "
-                        f"15-min candle {'low' if ce_ else 'high'} ke paar close pe bahar"
-                        + (f"\nLot {w['lot']}" if w["lot"] else "")))
+                        card(side, s, "Koi wall nahi (air pocket)", entry, t1, None, stop)))
         # TAIYAAR (near a wall, volume picking up)
         v3 = td.v.iloc[-3:].mean() / avg5
         if entries_allowed and v3 >= NEAR_VOL:
@@ -227,9 +221,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                 room_after = (nxt[0] / k - 1) * 100 if nxt else None
                 key = f"N|{s}|CE|{k}"
                 if d <= NEAR_PCT and (room_after is None or room_after >= 3) and key not in sent:
-                    near.append((v3 * (room_after or 10), key, f"👀 TAIYAAR CE · {s} {fmt(C)} · {fmt(k)} CE wall {d:.1f}% door · volume {v3:.1f}x\n"
-                                f"Dhan alert: {fmt(k * 1.002)} · tootne ke baad agli wall "
-                                + (f"{fmt(nxt[0])} ({room_after:.1f}%)" if nxt else "nahi")))
+                    near.append((v3 * (room_after or 10), key, f"👀 WATCH CE — {s}\n"
+                                f"OI wall: {fmt(k)} CE ({d:.1f}% door)\n"
+                                f"Alert lagao: {fmt(k * 1.002)}\n"
+                                f"Next OI wall: {fmt(nxt[0]) if nxt else 'Nahi'}"))
             dn = [x for x in pe_w if x < C]
             if dn and C < vwap and rel < 0:
                 k = dn[-1]
@@ -238,9 +233,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                 room_after = (1 - nxt[-1] / k) * 100 if nxt else None
                 key = f"N|{s}|PE|{k}"
                 if d <= NEAR_PCT and (room_after is None or room_after >= 3) and key not in sent:
-                    near.append((v3 * (room_after or 10), key, f"👀 TAIYAAR PE · {s} {fmt(C)} · {fmt(k)} PE wall {d:.1f}% neeche · volume {v3:.1f}x\n"
-                                f"Dhan alert: {fmt(k * 0.998)} · tootne ke baad agli wall "
-                                + (f"{fmt(nxt[-1])} ({room_after:.1f}%)" if nxt else "nahi")))
+                    near.append((v3 * (room_after or 10), key, f"👀 WATCH PE — {s}\n"
+                                f"OI wall: {fmt(k)} PE ({d:.1f}% neeche)\n"
+                                f"Alert lagao: {fmt(k * 0.998)}\n"
+                                f"Next OI wall: {fmt(nxt[-1]) if nxt else 'Nahi'}"))
 
     open_now = {(t["sym"], t["side"]) for t in st["trades"] if not t.get("closed")}
     ent = [e for e in ent if (e[2]["sym"], e[2]["side"]) not in open_now]
@@ -255,14 +251,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     if now.time() >= dtime(15, 10) and not st["reminder"]:
         st["reminder"] = True
         open_tr = [t for t in st["trades"] if not t.get("closed")]
-        msgs.append("⏰ 3:10 - saare intraday trade band karo." +
-                    (" Khule: " + ", ".join(f"{t['sym']} {t['side']}" for t in open_tr) if open_tr else ""))
+        msgs.append("⏰ EXIT ALL — 3:10, saare intraday trade band karo" +
+                    ("\n" + ", ".join(f"{t['sym']} {t['side']}" for t in open_tr) if open_tr else ""))
 
     st["sent"] = sorted(sent)
     save(sfile, st)
-    if msgs:
-        head = f"Nifty {fmt(nt.c.iloc[-1])} ({nchg:+.2f}%) · {now:%H:%M} · OI: bhavcopy {bday:%d-%b}" + (" + Dhan live" if dhan.ok else "")
-        send(head + "\n\n" + "\n\n".join(msgs) + "\n\n(Not financial advice)")
+    for m in msgs:
+        send(m)
     return msgs
 
 
