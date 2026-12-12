@@ -39,7 +39,8 @@ Dhan token zaroori.
 ## 🪙 Crypto PAPER agent (nakli paisa, koi exchange account nahi)
 BTC/ETH perpetual, OKX public data, har 4 ghante. Daily candle: 30-din high/low breakout + 200-din avg ki disha,
 SL 2×ATR, exit 15-din low/high pe, risk 2%/trade, max 3x. Backtest: Dec24–25 +1%, Dec25–26 +37%, max girawat ~7–12%.
-Har entry/exit Telegram pe, Sunday ko hafte ka hisaab. State: state/crypto.json
+Saath mein [4H] book: 4-ghante candle, 20/10 breakout (zyada trade ~2/hafta, girawat ~40% tak ho sakti hai).
+Har entry/exit Telegram pe, Sunday ko hafte ka hisaab. State: state/crypto.json, state/crypto_4h.json
 
 ## Saare numbers `common.py` ke upar hain
 WALL_FRAC 0.40 · REL_STRENGTH 0.8 · DAY_VOL 1.5 · RUNNER_ROOM 5 · SCALP_ROOM 3 · AIR_MOVE 2.5 · OI_JUMP 0.20
