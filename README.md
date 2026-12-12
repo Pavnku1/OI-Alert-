@@ -22,6 +22,13 @@ Agli wall 3% se kam → ENTRY alert nahi aata.
 
 Ek run mein max 2 ENTRY aur 3 TAIYAAR (sabse strong pehle). Ek stock + side pe ek hi khula trade.
 
+
+## Index (NIFTY, BANKNIFTY, SENSEX)
+OI walls Dhan live chain se aati hain (token na ho to kal ki bhavcopy se; SENSEX sirf Dhan se).
+ENTRY tab: wall tooti + VWAP sahi side + live OI us strike pe badh na raha ho + agli wall tak kam se kam
+60 (Nifty) / 150 (BankNifty) / 200 (Sensex) point aur reward >= risk. Expiry ke din agla expiry suggest hota hai.
+Ek index pe ek hi khula trade.
+
 ## Saare numbers `common.py` ke upar hain
 WALL_FRAC 0.40 · REL_STRENGTH 0.8 · DAY_VOL 1.5 · RUNNER_ROOM 5 · SCALP_ROOM 3 · AIR_MOVE 2.5 · OI_JUMP 0.20
 

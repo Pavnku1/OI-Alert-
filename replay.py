@@ -14,7 +14,7 @@ from common import IST, bhavcopy, candles, telegram, walls_from_bhav, STATE
 day = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(IST).date()
 bh = bhavcopy(day)
 syms = sorted(walls_from_bhav(bh[1], day))
-data = candles(syms + [bot.NIFTY], rng="5d", interval="5m")
+data = candles(syms + bot.INDEX_YAHOO, rng="5d", interval="5m")
 log = []
 t = datetime.combine(day, datetime.min.time()).replace(hour=9, minute=20)
 end = t.replace(hour=15, minute=15)

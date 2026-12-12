@@ -15,6 +15,7 @@ from common import (IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM
                     Dhan, bhavcopy, candles, fmt, load, now_ist, save, telegram, walls_from_bhav)
 
 NIFTY = "^NSEI"
+INDEX_YAHOO = ["^NSEI", "^NSEBANK", "^BSESN"]
 
 
 def classify(room):
@@ -49,7 +50,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     bday, bh = bhav if bhav is not None else bhavcopy(today)
     W = walls_from_bhav(bh, today)
     syms = sorted(W)
-    data = data or candles(syms + [NIFTY])
+    data = data or candles(syms + INDEX_YAHOO)
     if NIFTY not in data or not (data[NIFTY].t.dt.date == today).any():
         print("no data for today (holiday?)")
         return []
@@ -248,11 +249,19 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         sent.add(key)
         msgs.append(m)
 
+    # ------------------------------------------------ index (NIFTY / BANKNIFTY / SENSEX)
+    try:
+        import index_oi
+        index_oi.run(now, data, bh, today, st, msgs, dhan)
+    except Exception as e:
+        print("index error:", repr(e)[:200])
+
     if now.time() >= dtime(15, 10) and not st["reminder"]:
         st["reminder"] = True
-        open_tr = [t for t in st["trades"] if not t.get("closed")]
+        open_tr = [f"{t['sym']} {t['side']}" for t in st["trades"] if not t.get("closed")]
+        open_tr += [f"{t['name']} {fmt(t['strike'])} {t['side']}" for t in st.get("index", {}).get("trades", []) if not t.get("closed")]
         msgs.append("⏰ EXIT ALL — 3:10, saare intraday trade band karo" +
-                    ("\n" + ", ".join(f"{t['sym']} {t['side']}" for t in open_tr) if open_tr else ""))
+                    ("\n" + ", ".join(open_tr) if open_tr else ""))
 
     st["sent"] = sorted(sent)
     save(sfile, st)

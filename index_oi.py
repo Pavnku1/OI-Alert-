@@ -1,0 +1,205 @@
+"""Index OI wall-break alerts: NIFTY, BANKNIFTY, SENSEX. Called from bot.main every 5 minutes.
+
+OI walls: Dhan live option chain (nearest expiry) when DHAN secrets are set; otherwise yesterday's NSE bhavcopy
+(NIFTY / BANKNIFTY only - SENSEX needs Dhan). Price: Yahoo 5-min index candles.
+VWAP: Dhan index-futures 5-min candles when available, else the day's average price (index has no volume).
+
+CE entry: a call wall between yesterday's close and LTP, 5-min close above it + buffer, price above VWAP,
+          and (live) that strike's CE OI not rising since our first look today. Room to next call wall >= MIN_ROOM.
+PE entry: mirror. Same simple Telegram card as stocks. One open trade per index.
+"""
+from datetime import datetime, time as dtime, timedelta, date
+
+import pandas as pd
+import requests
+
+from common import IST, WALL_FRAC, Dhan, fmt, load, save
+
+IDX = {
+    "NIFTY":     {"yahoo": "^NSEI",    "dhan": 13, "step": 50,  "buf": 10, "min_room": 60,  "sl": 30,  "fut": "NIFTY"},
+    "BANKNIFTY": {"yahoo": "^NSEBANK", "dhan": 25, "step": 100, "buf": 25, "min_room": 150, "sl": 80,  "fut": "BANKNIFTY"},
+    "SENSEX":    {"yahoo": "^BSESN",   "dhan": 51, "step": 100, "buf": 30, "min_room": 200, "sl": 100, "fut": None},
+}
+BAND = 0.03          # only strikes within 3% of spot count
+
+
+def walls_bhav(bh, name, today):
+    o = bh[(bh.FinInstrmTp == "IDO") & (bh.TckrSymb == name)]
+    if o.empty:
+        return None
+    exps = sorted(e for e in o.XpryDt.unique() if e >= str(today))
+    exp = exps[1] if exps[0][:10] == str(today) and len(exps) > 1 else exps[0]      # no expiry-day (0 DTE) buys
+    o = o[o.XpryDt == exp]
+    ce = o[o.OptnTp == "CE"].groupby("StrkPric").OpnIntrst.sum()
+    pe = o[o.OptnTp == "PE"].groupby("StrkPric").OpnIntrst.sum()
+    return {"expiry": exp, "ce": ce, "pe": pe, "live": False}
+
+
+def walls_dhan(d, cfg):
+    try:
+        exps = d._post("/optionchain/expirylist", {"UnderlyingScrip": cfg["dhan"], "UnderlyingSeg": "IDX_I"})
+        today = datetime.now(IST).date().isoformat()
+        exps = sorted(e for e in exps if e >= today)
+        exp = exps[1] if exps[0][:10] == today and len(exps) > 1 else exps[0]
+        j = d._post("/optionchain", {"UnderlyingScrip": cfg["dhan"], "UnderlyingSeg": "IDX_I", "Expiry": exp})
+        ce, pe = {}, {}
+        for k, v in (j.get("oc") or {}).items():
+            ce[float(k)] = int((v.get("ce") or {}).get("oi") or 0)
+            pe[float(k)] = int((v.get("pe") or {}).get("oi") or 0)
+        if not ce:
+            return None
+        return {"expiry": exp, "ce": pd.Series(ce).sort_index(), "pe": pd.Series(pe).sort_index(), "live": True}
+    except Exception:
+        return None
+
+
+def fut_vwap(d, name, today):
+    """VWAP from the near index future's 5-min candles (Dhan). None if unavailable."""
+    if not d.ok:
+        return None
+    try:
+        import os
+        from common import CACHE
+        p = os.path.join(CACHE, f"scrip_{datetime.now(IST):%Y%m%d}.csv")
+        if not os.path.exists(p):
+            open(p, "wb").write(requests.get("https://images.dhan.co/api-data/api-scrip-master.csv", timeout=90).content)
+        m = pd.read_csv(p, low_memory=False)
+        f = m[(m.SEM_EXM_EXCH_ID == "NSE") & (m.SEM_INSTRUMENT_NAME == "FUTIDX") &
+              (m.SEM_TRADING_SYMBOL.str.split("-").str[0] == name) & (m.SEM_EXPIRY_DATE.str[:10] >= str(today))]
+        sid = int(f.sort_values("SEM_EXPIRY_DATE").iloc[0].SEM_SMST_SECURITY_ID)
+        r = requests.post(d.BASE + "/charts/intraday", timeout=30,
+                          headers={"access-token": d.tok, "client-id": d.cid, "Content-Type": "application/json"},
+                          json={"securityId": str(sid), "exchangeSegment": "NSE_FNO", "instrument": "FUTIDX", "interval": "5",
+                                "oi": False, "fromDate": f"{today} 09:15:00", "toDate": f"{today} 15:30:00"})
+        j = r.json()
+        c, v = pd.Series(j["close"]), pd.Series(j["volume"])
+        return float((c * v).sum() / v.sum()) if v.sum() > 0 else None
+    except Exception:
+        return None
+
+
+def card(side, name, strike, expiry, breached, entry, target, nxt, sl):
+    ce = side == "CE"
+    return (f"{'🟢' if ce else '🔴'} BUY {side} — {name} {fmt(strike)} {side} ({expiry[5:]})\n"
+            f"Breached OI: {breached}\n"
+            f"Entry: {'above' if ce else 'below'} {fmt(entry)}\n"
+            f"Target: {fmt(target)}\n"
+            f"Next OI wall: {fmt(nxt) if nxt else 'Nahi (runner, trail karo)'}\n"
+            f"SL: {fmt(sl)}")
+
+
+def run(now, data, bh, today, st, msgs, dhan=None):
+    """data: dict yahoo-symbol -> 5-min DataFrame (closed candles only). st: shared day state (mutated)."""
+    dhan = dhan or Dhan()
+    ix = st.setdefault("index", {"sent": [], "trades": [], "oi0": {}})
+    sent = set(ix["sent"])
+    for name, cfg in IDX.items():
+        df = data.get(cfg["yahoo"])
+        if df is None:
+            continue
+        td = df[df.t.dt.date == today]
+        pv = df[df.t.dt.date < today]
+        if len(td) < 3 or pv.empty:
+            continue
+        C, bar, pdc = float(td.c.iloc[-1]), td.iloc[-1], float(pv.c.iloc[-1])
+        W = walls_dhan(dhan, cfg) if dhan.ok else None
+        if W is None and bh is not None and name != "SENSEX":
+            W = walls_bhav(bh, name, today)
+        if W is None:
+            continue
+        vwap = fut_vwap(dhan, cfg["fut"], today) if (dhan.ok and cfg["fut"]) else None
+        if vwap is None:
+            vwap = float(((td.h + td.l + td.c) / 3).mean())
+        ce, pe = W["ce"], W["pe"]
+        ce, pe = ce[(ce.index > C * (1 - BAND)) & (ce.index < C * (1 + BAND))], pe[(pe.index > C * (1 - BAND)) & (pe.index < C * (1 + BAND))]
+        if ce.empty or pe.empty:
+            continue
+        cw = sorted(ce[ce >= WALL_FRAC * ce.max()].index)
+        pw = sorted(pe[pe >= WALL_FRAC * pe.max()].index)
+        # first live OI we saw today per strike, to tell writing from unwinding
+        oi0 = ix["oi0"].setdefault(name, {})
+        if W["live"]:
+            for k in cw:
+                oi0.setdefault(f"CE{k}", int(ce[k]))
+            for k in pw:
+                oi0.setdefault(f"PE{k}", int(pe[k]))
+
+        # ---- manage open trade
+        for tr in ix["trades"]:
+            if tr["name"] != name or tr.get("closed"):
+                continue
+            after = td[td.t > datetime.fromisoformat(tr["time"])]
+            if after.empty:
+                continue
+            up = tr["side"] == "CE"
+            best = after.h.max() if up else after.l.min()
+            last = float(after.c.iloc[-1])
+            if not tr.get("t1_hit") and ((up and best >= tr["t1"]) or (not up and best <= tr["t1"])):
+                tr["t1_hit"] = True
+                tr["stop"] = tr["entry"]
+                msgs.append(f"✅ EXIT {name} {fmt(tr['strike'])} {tr['side']} — Target hit @ {fmt(tr['t1'])}\n"
+                            f"Aadha book karo. Baaki ka SL ab {fmt(tr['entry'])}")
+            if tr.get("next") and ((up and best >= tr["next"]) or (not up and best <= tr["next"])):
+                tr["closed"] = "target"
+                msgs.append(f"✅ EXIT {name} {fmt(tr['strike'])} {tr['side']} — Next OI wall hit @ {fmt(tr['next'])}\nPoora book karo")
+                continue
+            if (up and last < tr["stop"]) or (not up and last > tr["stop"]):
+                tr["closed"] = "stop"
+                msgs.append(f"🛑 EXIT {name} {fmt(tr['strike'])} {tr['side']} — SL hit @ {fmt(last)}"
+                            + (" (profit lock)" if tr.get("t1_hit") else ""))
+                continue
+            # live: fresh writing at the next strike ahead -> book
+            if W["live"] and not tr.get("oi_warned"):
+                ks = [k for k in (cw if up else pw) if (k > last if up else k < last)]
+                if ks:
+                    k = ks[0] if up else ks[-1]
+                    base = oi0.get(f"{tr['side']}{k}")
+                    cur = int((ce if up else pe).get(k, 0))
+                    if base and cur >= base * 1.2 and k != tr.get("next"):
+                        tr["oi_warned"] = True
+                        msgs.append(f"⚠️ EXIT {name} {fmt(tr['strike'])} {tr['side']} — Nayi OI wall ban rahi @ {fmt(last)}\n"
+                                    f"{fmt(k)} {tr['side']} OI {(cur / base - 1) * 100:+.0f}%. Profit book karo")
+
+        # ---- new entry
+        if now.time() < dtime(9, 25) or now.time() > dtime(14, 45):
+            continue
+        if any(t["name"] == name and not t.get("closed") for t in ix["trades"]):
+            continue
+        for side in ("CE", "PE"):
+            up = side == "CE"
+            if up:
+                broken = [k for k in cw if pdc * 0.998 < k and k + cfg["buf"] < C]
+                ok = broken and C > vwap
+            else:
+                broken = [k for k in pw if k < pdc * 1.002 and k - cfg["buf"] > C]
+                ok = broken and C < vwap
+            if not ok:
+                continue
+            k = max(broken) if up else min(broken)
+            key = f"{name}|{side}|{k}"
+            if key in sent:
+                continue
+            if W["live"]:
+                base = oi0.get(f"{side}{k}")
+                cur = int((ce if up else pe).get(k, 0))
+                if base and cur > base * 1.05:          # writers still adding at the broken strike: no entry
+                    continue
+            if abs(C - k) > cfg["min_room"]:              # wall broke long ago / gap: late, don't chase
+                continue
+            nxt = [x for x in (cw if up else pw) if (x > C if up else x < C)]
+            n = (nxt[0] if up else nxt[-1]) if nxt else None
+            entry = float(bar.h if up else bar.l) + (2 if up else -2)
+            sl = k - cfg["sl"] if up else k + cfg["sl"]
+            risk = abs(entry - sl)
+            room = abs(n - entry) if n else None
+            if room is not None and (room < cfg["min_room"] or room < risk):   # too little room, or reward < risk
+                continue
+            t1 = (entry + (n - entry) / 2) if (up and n) else (entry - (entry - n) / 2) if n else (entry + 1.5 * risk if up else entry - 1.5 * risk)
+            strike = round(C / cfg["step"]) * cfg["step"]
+            oi_txt = f"{fmt(k)} {side} ({(ce if up else pe)[k] / 1e5:.1f}L{', live' if W['live'] else ''})"
+            sent.add(key)
+            ix["trades"].append({"name": name, "side": side, "strike": strike, "time": str(bar.t), "entry": round(entry, 2),
+                                 "stop": round(sl, 2), "t1": round(t1, 2), "next": n})
+            msgs.append(card(side, name, strike, W["expiry"], oi_txt, entry, t1, n, sl))
+            break
+    ix["sent"] = sorted(sent)
