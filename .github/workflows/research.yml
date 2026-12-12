@@ -1,0 +1,26 @@
+name: Research fetch (gamma)
+on:
+  push:
+    paths: ["research/fetch.trigger"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt && python research/gamma_fetch.py
+        env:
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DAYS: "370"
+      - name: Save data
+        if: always()
+        run: |
+          git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
+          git add research/data || true
+          git diff --cached --quiet || (git commit -m "research data $(date -u +%F)" && git pull --rebase && git push)
