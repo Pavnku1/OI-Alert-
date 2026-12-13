@@ -9,6 +9,7 @@ Bullish holding (long CE, short PE, long future):
 Bearish holding (long PE, short CE, short future): exact mirror.
 Each warning is sent once per strike, and again only if that OI grows another 20%.
 """
+import os
 import re
 
 import pandas as pd
@@ -24,13 +25,54 @@ MIN_SHARE = 0.10
 UNWIND = 0.20
 
 
-def positions(d):
+def dhan_positions(d):
     r = requests.get(d.BASE + "/positions", timeout=20,
                      headers={"access-token": d.tok, "client-id": d.cid, "Accept": "application/json"})
     if r.status_code != 200:
-        raise RuntimeError(d._clean(f"positions HTTP {r.status_code} {r.text[:120]}"))
+        raise RuntimeError(d._clean(f"Dhan positions HTTP {r.status_code} {r.text[:120]}"))
     j = r.json()
     return j if isinstance(j, list) else j.get("data", [])
+
+
+def ind_positions():
+    """INDmoney / INDstocks open derivative positions (read-only). Token in secret INDSTOCKS_TOKEN (expires 7 AM daily)."""
+    tok = "".join((os.environ.get("INDSTOCKS_TOKEN") or "").split())
+    if not tok:
+        return []
+    out = []
+    for product in ("intraday", "margin"):
+        r = requests.get("https://api.indstocks.com/portfolio/positions", timeout=20,
+                         params={"segment": "derivative", "product": product},
+                         headers={"Authorization": tok, "Accept": "application/json"})
+        if r.status_code != 200:
+            raise RuntimeError(f"INDstocks positions HTTP {r.status_code} {r.text[:120].replace(tok, '***')}")
+        for p in (r.json().get("data") or []):
+            opt = str(p.get("drv_option_type") or "").upper()
+            sym = str(p.get("symbol") or "").upper()
+            m = re.match(r"[A-Z&]+", sym.replace("-", ""))
+            out.append({
+                "exchangeSegment": "BSE_FNO" if str(p.get("exchange", "")).upper() == "BSE" else "NSE_FNO",
+                "tradingSymbol": (m.group(0) if m else sym) + "-" + sym,
+                "netQty": p.get("net_qty") or 0,
+                "drvOptionType": "CALL" if opt in ("CE", "CALL") else "PUT" if opt in ("PE", "PUT") else "NA",
+                "drvStrikePrice": p.get("drv_strike_price") or 0,
+                "drvExpiryDate": str(p.get("drv_expiry_date") or "")[:10],
+                "buyAvg": p.get("buy_avg") or p.get("avg_price") or 0,
+                "sellAvg": p.get("sell_avg") or p.get("avg_price") or 0,
+                "multiplier": 0,
+                "src": "INDmoney",
+            })
+    return out
+
+
+def positions(d):
+    out = []
+    for name, fn in (("INDmoney", ind_positions), ("Dhan", lambda: dhan_positions(d) if d.ok else [])):
+        try:
+            out += fn()
+        except Exception as e:
+            print(name, "positions error", str(e)[:150])
+    return out
 
 
 def describe(p):
@@ -53,8 +95,12 @@ def describe(p):
     label = f"{und} {fmt(strike)} {kind}" if kind != "FUT" else f"{und} FUT"
     lot = int(p.get("multiplier") or 0)
     size = f"{abs(qty) // lot} lot" if lot > 1 and abs(qty) % lot == 0 else f"{abs(qty)} qty"
-    label += f" ({'BUY' if long_ else 'SELL'} {size})"
-    exp = str(p.get("drvExpiryDate", ""))[:10]
+    label += f" ({'BUY' if long_ else 'SELL'} {size})" + (" · INDmoney" if p.get("src") == "INDmoney" else "")
+    exp = str(p.get("drvExpiryDate", ""))[:11]
+    try:
+        exp = pd.to_datetime(exp, dayfirst=not exp[:4].isdigit()).strftime("%Y-%m-%d")
+    except Exception:
+        exp = ""
     return {"key": f"{sym}|{qty > 0}", "und": und, "label": label, "bull": bull, "expiry": exp if exp[:2] == "20" else None,
             "avg": float(p.get("buyAvg") if long_ else p.get("sellAvg") or 0)}
 
@@ -85,12 +131,12 @@ def lakh(x):
 
 
 def run(d, st, msgs):
-    if not d.ok:
+    if not d.ok:          # OI comes from Dhan's live option chain
         return
     S = st.setdefault("mypos", {"seen": {}, "warned": {}})
     try:
         plist = [x for x in (describe(p) for p in positions(d)) if x]
-    except Exception as e:
+    except Exception as e:  # noqa
         print("positions error", repr(e)[:150])
         return
     live = {p["key"]: p for p in plist}

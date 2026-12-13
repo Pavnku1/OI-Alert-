@@ -12,4 +12,11 @@ if d.ok:
         dhan_msg = f"ON ✅ (RELIANCE chain: {len(ch)} strikes)" if ch else f"❌ Dhan bola: {d.err}"
     except Exception as e:
         dhan_msg = f"❌ {type(e).__name__}: {d._clean(str(e))[:150]}"
-telegram(f"Client ID length {len(d.cid)}, token length {len(d.tok)}\n✅ OI Alert Bot connected.\nDhan live OI: {dhan_msg}\n(Not financial advice)")
+import os, mypos
+ind_msg = "secret nahi"
+if os.environ.get("INDSTOCKS_TOKEN"):
+    try:
+        ind_msg = f"ON ✅ ({len(mypos.ind_positions())} open F&O positions)"
+    except Exception as e:
+        ind_msg = f"❌ {str(e)[:120]}"
+telegram(f"INDmoney positions: {ind_msg}\n" + f"Client ID length {len(d.cid)}, token length {len(d.tok)}\n✅ OI Alert Bot connected.\nDhan live OI: {dhan_msg}\n(Not financial advice)")

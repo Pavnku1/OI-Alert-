@@ -43,7 +43,7 @@ Saath mein [4H] book: 4-ghante candle, 20/10 breakout (zyada trade ~2/hafta, gir
 Har entry/exit Telegram pe, Sunday ko hafte ka hisaab. State: state/crypto.json, state/crypto_4h.json
 
 ## 📌 Meri positions pe live OI (Dhan se, sirf padhna)
-Har 5 minute Dhan GET /v2/positions padhta hai (koi order nahi). Har open F&O position ke underlying ka live option chain:
+Har 5 minute INDmoney (secret INDSTOCKS_TOKEN, roz 7 AM ke baad naya) aur Dhan se open positions padhta hai (koi order nahi). OI Dhan ke live option chain se. Har open F&O position ke underlying ka live option chain:
 - ⚠️ WALL BAN RAHI: price ke aage (4% tak) kisi strike pe aaj +20% fresh OI, aur wo badi OI ka 10%+ ho → profit book / SL tight
 - ⚠️ WALL PAAS AAYI: sabse paas wali badi wall pehle se kareeb aa gayi (jaise 420 → 410)
 - ⚠️ SUPPORT HAT RAHA: peeche ki badi wall ka OI −20% (writers bhaag rahe)

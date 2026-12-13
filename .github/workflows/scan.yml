@@ -31,6 +31,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}
         run: python bot.py
       - name: Save alert state (dedupe + scorecard log)
         run: |
