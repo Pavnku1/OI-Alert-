@@ -49,6 +49,12 @@ Har 5 minute INDmoney (secret INDSTOCKS_TOKEN, roz 7 AM ke baad naya) aur Dhan s
 - ⚠️ SUPPORT HAT RAHA: peeche ki badi wall ka OI −20% (writers bhaag rahe)
 - 📌 POSITION MILI / ✅ POSITION BAND jab position khule/band ho
 
+## 💥 HERO-ZERO chance (stock options)
+Sirf un stocks pe jinpe bot pehle se nazar rakh raha hai (ENTRY/WATCH alert + aapki positions), monthly expiry se
+4–10 trading din pehle. Dhan live chain: price badi call wall pe/paar, us wall ka OI −10%+ (writers bhaag rahe),
+peeche put writing +10%+, agli wall 3%+ door. Suggest: pehla OTM strike jiska premium price ka 0.15–1% ho.
+Target 3x/5x, expiry se 2 din pehle bahar. PE ulta. Backtest: aise option zyaadatar zero, ~10 mein 1 5x.
+
 ## Saare numbers `common.py` ke upar hain
 WALL_FRAC 0.40 · REL_STRENGTH 0.8 · DAY_VOL 1.5 · RUNNER_ROOM 5 · SCALP_ROOM 3 · AIR_MOVE 2.5 · OI_JUMP 0.20
 

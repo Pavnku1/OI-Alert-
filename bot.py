@@ -256,6 +256,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     except Exception as e:
         print("mypos error:", repr(e)[:200])
 
+    # ------------------------------------------------ hero-zero chance on tracked stocks (3-10 days to expiry)
+    try:
+        import herozero
+        herozero.run(now, W, st, msgs, dhan)
+    except Exception as e:
+        print("herozero error:", repr(e)[:200])
+
     # ------------------------------------------------ index (NIFTY / BANKNIFTY / SENSEX)
     try:
         import index_oi
