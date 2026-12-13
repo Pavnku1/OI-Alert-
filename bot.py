@@ -249,6 +249,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         sent.add(key)
         msgs.append(m)
 
+    # ------------------------------------------------ Pavan's own Dhan positions: live OI watch (read-only)
+    try:
+        import mypos
+        mypos.run(dhan, st, msgs)
+    except Exception as e:
+        print("mypos error:", repr(e)[:200])
+
     # ------------------------------------------------ index (NIFTY / BANKNIFTY / SENSEX)
     try:
         import index_oi

@@ -232,4 +232,6 @@ def fmt(x):
     if x is None:
         return "-"
     x = float(x)
+    if x >= 100 and x.is_integer():
+        return f"{x:,.0f}"
     return f"{x:,.0f}" if x >= 1000 else (f"{x:,.1f}" if x >= 100 else f"{x:,.2f}")

@@ -42,6 +42,13 @@ SL 2×ATR, exit 15-din low/high pe, risk 2%/trade, max 3x. Backtest: Dec24–25 
 Saath mein [4H] book: 4-ghante candle, 20/10 breakout (zyada trade ~2/hafta, girawat ~40% tak ho sakti hai).
 Har entry/exit Telegram pe, Sunday ko hafte ka hisaab. State: state/crypto.json, state/crypto_4h.json
 
+## 📌 Meri positions pe live OI (Dhan se, sirf padhna)
+Har 5 minute Dhan GET /v2/positions padhta hai (koi order nahi). Har open F&O position ke underlying ka live option chain:
+- ⚠️ WALL BAN RAHI: price ke aage (4% tak) kisi strike pe aaj +20% fresh OI, aur wo badi OI ka 10%+ ho → profit book / SL tight
+- ⚠️ WALL PAAS AAYI: sabse paas wali badi wall pehle se kareeb aa gayi (jaise 420 → 410)
+- ⚠️ SUPPORT HAT RAHA: peeche ki badi wall ka OI −20% (writers bhaag rahe)
+- 📌 POSITION MILI / ✅ POSITION BAND jab position khule/band ho
+
 ## Saare numbers `common.py` ke upar hain
 WALL_FRAC 0.40 · REL_STRENGTH 0.8 · DAY_VOL 1.5 · RUNNER_ROOM 5 · SCALP_ROOM 3 · AIR_MOVE 2.5 · OI_JUMP 0.20
 
