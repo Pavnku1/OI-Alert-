@@ -7,7 +7,9 @@
   "E|GLENMARK|PE|3000.0",
   "E|GMRAIRPORT|PE|95.0",
   "E|GODREJPROP|CE|1900.0",
+  "E|HDFCLIFE|CE|600.0",
   "E|HEROMOTOCO|PE|5300.0",
+  "E|INOXWIND|PE|50.0",
   "E|IRFC|PE|80.0",
   "E|KFINTECH|CE|1000.0",
   "E|LODHA|CE|1200.0",
@@ -18,6 +20,7 @@
   "E|UNOMINDA|CE|1440.0",
   "N|ANGELONE|CE|400.0",
   "N|COLPAL|PE|1700.0",
+  "N|CROMPTON|CE|210.0",
   "N|DIVISLAB|CE|13000.0",
   "N|GLENMARK|PE|3000.0",
   "N|HDFCLIFE|CE|600.0",
@@ -57,7 +60,8 @@
    "room": 6.567203942986555,
    "oi_base": {
     "7500.0": 217750
-   }
+   },
+   "closed": "stop"
   },
   {
    "sym": "FORCEMOT",
@@ -152,7 +156,8 @@
    "room": 3.0165190503907646,
    "oi_base": {
     "3000.0": 315750,
-    "3020.0": 27000
+    "3020.0": 27000,
+    "2980.0": 52125
    }
   },
   {
@@ -225,7 +230,10 @@
    "stop": 992.45,
    "t1": 1060.12,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "1020.0": 209875
+   }
   },
   {
    "sym": "KFINTECH",
@@ -239,7 +247,8 @@
    "t2": null,
    "room": null,
    "oi_base": {
-    "1040.0": 190325
+    "1040.0": 190325,
+    "1020.0": 209875
    }
   },
   {
@@ -252,7 +261,10 @@
    "stop": 1287.0,
    "t1": 1359.36,
    "t2": 1395.8,
-   "room": 6.391061176808255
+   "room": 6.391061176808255,
+   "oi_base": {
+    "1320.0": 248000
+   }
   },
   {
    "sym": "GODREJPROP",
@@ -264,7 +276,34 @@
    "stop": 1886.7,
    "t1": 1961.66,
    "t2": 1994.0,
-   "room": 4.362344736010848
+   "room": 4.362344736010848,
+   "oi_base": {
+    "1920.0": 101075
+   }
+  },
+  {
+   "sym": "HDFCLIFE",
+   "side": "CE",
+   "wall": 600.0,
+   "kind": "SCALP",
+   "time": "2026-12-14 10:00:00",
+   "entry": 603.95,
+   "stop": 595.8,
+   "t1": 616.98,
+   "t2": 628.11,
+   "room": 4.860188548654465
+  },
+  {
+   "sym": "INOXWIND",
+   "side": "PE",
+   "wall": 50.0,
+   "kind": "RUNNER",
+   "time": "2026-12-14 10:00:00",
+   "entry": 49.81,
+   "stop": 50.5,
+   "t1": 48.78,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
