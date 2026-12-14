@@ -77,6 +77,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         if after.empty:
             continue
         ce = tr["side"] == "CE"
+        # only manage the trade once price actually crossed the entry level
+        trig = after[after.h >= tr["entry"]] if ce else after[after.l <= tr["entry"]]
+        if trig.empty:
+            continue
+        after = after[after.t >= trig.t.iloc[0]]
         hi, lo, last = after.h.max(), after.l.min(), after.c.iloc[-1]
         best = hi if ce else lo
         if not tr.get("t1_hit") and ((ce and best >= tr["t1"]) or (not ce and best <= tr["t1"])):
@@ -241,6 +246,8 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
 
     open_now = {(t["sym"], t["side"]) for t in st["trades"] if not t.get("closed")}
     ent = [e for e in ent if (e[2]["sym"], e[2]["side"]) not in open_now]
+    seen = set()                                   # one alert per stock+side per scan (AIR and ENTRY can both fire)
+    ent = [e for e in sorted(ent, key=lambda x: -x[0]) if not ((e[2]["sym"], e[2]["side"]) in seen or seen.add((e[2]["sym"], e[2]["side"])))]
     for score, key, trade, m in sorted(ent, key=lambda x: -x[0])[:MAX_ENTRY]:
         sent.add(key)
         st["trades"].append(trade)
