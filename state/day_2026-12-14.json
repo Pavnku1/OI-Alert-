@@ -39,6 +39,7 @@
   "N|HEROMOTOCO|PE|5200.0",
   "N|INOXWIND|PE|50.0",
   "N|KFINTECH|CE|1000.0",
+  "N|MANKIND|CE|2800.0",
   "N|MAXHEALTH|CE|1100.0",
   "N|NATIONALUM|CE|300.0",
   "N|PAGEIND|CE|32000.0",
@@ -210,7 +211,8 @@
    "oi_base": {
     "1120.0": 272350,
     "1100.0": 104000
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "ANGELONE",
