@@ -19,10 +19,13 @@
   "E|NBCC|CE|75.0",
   "E|PAGEIND|CE|32000.0",
   "E|PAYTM|PE|1700.0",
+  "E|PHOENIXLTD|CE|2300.0",
   "E|PNBHOUSING|PE|1120.0",
   "E|PNB|PE|150.0",
   "E|UNOMINDA|CE|1440.0",
   "N|ANGELONE|CE|400.0",
+  "N|APOLLOHOSP|CE|9500.0",
+  "N|COFORGE|CE|2300.0",
   "N|COLPAL|PE|1700.0",
   "N|CROMPTON|CE|210.0",
   "N|DIVISLAB|CE|13000.0",
@@ -176,7 +179,8 @@
    "t2": 1296.1,
    "room": 6.079151366789071,
    "oi_base": {
-    "1240.0": 203750
+    "1240.0": 203750,
+    "1260.0": 163125
    }
   },
   {
@@ -362,7 +366,10 @@
    "stop": 1089.0,
    "t1": 1121.75,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "1110.0": 130725
+   }
   },
   {
    "sym": "PAYTM",
@@ -374,7 +381,22 @@
    "stop": 1711.9,
    "t1": 1635.76,
    "t2": 1604.8,
-   "room": 4.4662077052399995
+   "room": 4.4662077052399995,
+   "oi_base": {
+    "1660.0": 226200
+   }
+  },
+  {
+   "sym": "PHOENIXLTD",
+   "side": "CE",
+   "wall": 2300.0,
+   "kind": "SCALP",
+   "time": "2026-12-14 10:15:00",
+   "entry": 2320.02,
+   "stop": 2283.9,
+   "t1": 2360.01,
+   "t2": 2392.8,
+   "room": 3.564343710065354
   }
  ],
  "reminder": false,
