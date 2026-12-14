@@ -487,6 +487,7 @@
  "herozero": [],
  "index": {
   "sent": [
+   "BANKNIFTY|PE|64000.0",
    "BANKNIFTY|PE|64500.0",
    "SENSEX|PE|84500.0"
   ],
@@ -512,6 +513,16 @@
     "stop": 84600.0,
     "t1": 84184.11,
     "next": 84000.0
+   },
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 63900,
+    "time": "2026-12-14 12:10:00",
+    "entry": 63918.85,
+    "stop": 64080.0,
+    "t1": 63709.43,
+    "next": 63500.0
    }
   ],
   "oi0": {
