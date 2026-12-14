@@ -82,8 +82,8 @@ def scan(d, m, sym, st, msgs, now):
     key = f"{sym}|{side}|{k}"
     if key in sent:
         return
-    if not C_.verdict(C, stop, n, chg, pos, side == "CE").startswith("\n✅"):
-        return                                            # tight room / bad risk-reward / late -> no alert
+    if C_.verdict(C, stop, n, chg, pos, side == "CE").startswith("\n⛔"):
+        return                                            # tight room / bad risk-reward -> no alert (no 3% "late" rule for MCX)
     ce = side == "CE"
     entry = float(bar.h) * 1.0005 if ce else float(bar.l) * 0.9995
     risk = abs(entry - stop)
