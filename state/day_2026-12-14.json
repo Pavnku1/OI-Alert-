@@ -27,6 +27,7 @@
   "E|SOLARINDS|PE|20000.0",
   "E|UNOMINDA|CE|1440.0",
   "N|ABB|CE|7500.0",
+  "N|ALKEM|CE|5250.0",
   "N|ANGELONE|CE|400.0",
   "N|APOLLOHOSP|CE|9500.0",
   "N|BAJAJFINSV|CE|1900.0",
@@ -516,7 +517,8 @@
     "stop": 84368.22,
     "t1": 84184.11,
     "next": 84000.0,
-    "t1_hit": true
+    "t1_hit": true,
+    "closed": "stop"
    },
    {
     "name": "BANKNIFTY",
