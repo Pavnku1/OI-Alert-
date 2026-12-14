@@ -422,7 +422,8 @@
    "oi_base": {
     "1660.0": 226200,
     "1640.0": 235625
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "PHOENIXLTD",
