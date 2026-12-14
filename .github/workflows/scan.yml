@@ -1,7 +1,14 @@
 name: OI alert scan
 on:
   schedule:
-    - cron: "*/5 3-10 * * 1-5"     # every 5 min, 08:30-16:25 IST; bot.py itself only acts 09:20-15:25 IST
+    # One long job loops bot.py every 5 min (loop.sh). Several start times as backup,
+    # because GitHub often drops/delays schedules; extra ones queue and continue later.
+    - cron: "38 3 * * 1-5"    # 09:08 IST
+    - cron: "52 3 * * 1-5"    # 09:22 IST
+    - cron: "17 4 * * 1-5"    # 09:47 IST
+    - cron: "47 5 * * 1-5"    # 11:17 IST
+    - cron: "47 6 * * 1-5"    # 12:17 IST
+    - cron: "17 8 * * 1-5"    # 13:47 IST
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -11,7 +18,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,10 +39,4 @@ jobs:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
           INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}
-        run: python bot.py
-      - name: Save alert state (dedupe + scorecard log)
-        run: |
-          git config user.name "oi-bot"
-          git config user.email "oi-bot@users.noreply.github.com"
-          git add state/*.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "state $(date -u +%H:%M)" && git pull --rebase && git push)
+        run: ./loop.sh

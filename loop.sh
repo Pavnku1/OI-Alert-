@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Runs bot.py every 5 minutes inside ONE GitHub job (GitHub's */5 cron is unreliable).
+# Stops at 15:30 IST or after ~5h45m (job limit is 6h); a queued backup run continues after.
+set -u
+git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
+start=$(date +%s)
+close=$(TZ=Asia/Kolkata date -d "15:30" +%s)
+while :; do
+  now=$(date +%s)
+  [ "$now" -ge "$close" ] && break
+  [ $((now - start)) -ge 20700 ] && break
+  python bot.py || echo "bot.py error (continuing)"
+  git add state/*.json 2>/dev/null || true
+  git diff --cached --quiet || (git commit -qm "state $(date -u +%H:%M)" && git pull -q --rebase && git push -q) || echo "state push failed"
+  # sleep to next 5-minute boundary (+20s so 5m candles are closed)
+  now=$(date +%s); next=$(( (now/300 + 1)*300 + 20 )); sleep $(( next - now ))
+done
+echo "loop done"
