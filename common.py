@@ -22,7 +22,7 @@ os.makedirs(CACHE, exist_ok=True)
 # --- the rulebook in numbers (see RULES.md) ---
 WALL_FRAC = 0.40        # a strike is a "wall" if its OI >= 40% of the biggest OI on that side
 RUNNER_ROOM = 5.0       # next wall >= 5% away (or none) -> RUNNER, hold half with trailing stop
-SCALP_ROOM = 3.0        # 3-5% -> SCALP; < 3% -> TIGHT (no ENTRY alert: too little room)
+SCALP_ROOM = 5.0        # user rule 14 Dec: entry only if next wall >= 5% away or no wall; < 5% -> TIGHT (not sent)
 NEAR_PCT = 0.6          # "taiyaar raho" when price is within 0.6% of a wall
 BREAK_VOL = 1.5         # break candle volume >= 1.5x normal 5-min volume
 REL_STRENGTH = 0.8      # stock must beat (CE) / lag (PE) Nifty by >= 0.8%

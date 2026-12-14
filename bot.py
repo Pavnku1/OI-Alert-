@@ -221,7 +221,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                 nxt = [x for x in ce_w if x > k * 1.002]
                 room_after = (nxt[0] / k - 1) * 100 if nxt else None
                 key = f"N|{s}|CE|{k}"
-                if d <= NEAR_PCT and (room_after is None or room_after >= 3) and key not in sent:
+                if d <= NEAR_PCT and (room_after is None or room_after >= SCALP_ROOM) and key not in sent:
                     near.append((v3 * (room_after or 10), key, f"👀 WATCH CE — {s}\n"
                                 f"OI wall: {fmt(k)} CE ({d:.1f}% door)\n"
                                 f"Alert lagao: {fmt(k * 1.002)}\n"
@@ -233,7 +233,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                 nxt = [x for x in pe_w if x < k * 0.998]
                 room_after = (1 - nxt[-1] / k) * 100 if nxt else None
                 key = f"N|{s}|PE|{k}"
-                if d <= NEAR_PCT and (room_after is None or room_after >= 3) and key not in sent:
+                if d <= NEAR_PCT and (room_after is None or room_after >= SCALP_ROOM) and key not in sent:
                     near.append((v3 * (room_after or 10), key, f"👀 WATCH PE — {s}\n"
                                 f"OI wall: {fmt(k)} PE ({d:.1f}% neeche)\n"
                                 f"Alert lagao: {fmt(k * 0.998)}\n"
