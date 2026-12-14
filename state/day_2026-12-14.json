@@ -4,6 +4,7 @@
   "A|KFINTECH|CE",
   "E|ABB|CE|7500.0",
   "E|ASHOKLEY|PE|150.0",
+  "E|BAJAJFINSV|CE|1880.0",
   "E|FORCEMOT|CE|25000.0",
   "E|GLENMARK|PE|3000.0",
   "E|GMRAIRPORT|PE|95.0",
@@ -22,9 +23,11 @@
   "E|PHOENIXLTD|CE|2300.0",
   "E|PNBHOUSING|PE|1120.0",
   "E|PNB|PE|150.0",
+  "E|SOLARINDS|PE|20000.0",
   "E|UNOMINDA|CE|1440.0",
   "N|ANGELONE|CE|400.0",
   "N|APOLLOHOSP|CE|9500.0",
+  "N|BAJAJFINSV|CE|1900.0",
   "N|COFORGE|CE|2300.0",
   "N|COLPAL|PE|1700.0",
   "N|CROMPTON|CE|210.0",
@@ -34,8 +37,10 @@
   "N|HEROMOTOCO|PE|5200.0",
   "N|INOXWIND|PE|50.0",
   "N|KFINTECH|CE|1000.0",
+  "N|MAXHEALTH|CE|1100.0",
   "N|NATIONALUM|CE|300.0",
-  "N|PAGEIND|CE|32000.0"
+  "N|PAGEIND|CE|32000.0",
+  "N|SUNPHARMA|CE|2000.0"
  ],
  "trades": [
   {
@@ -278,7 +283,8 @@
    "oi_base": {
     "1320.0": 248000,
     "1300.0": 1230700
-   }
+   },
+   "closed": "stop"
   },
   {
    "sym": "GODREJPROP",
@@ -368,7 +374,8 @@
    "t2": null,
    "room": null,
    "oi_base": {
-    "1110.0": 130725
+    "1110.0": 130725,
+    "1100.0": 1195425
    }
   },
   {
@@ -396,7 +403,34 @@
    "stop": 2283.9,
    "t1": 2360.01,
    "t2": 2392.8,
-   "room": 3.564343710065354
+   "room": 3.564343710065354,
+   "oi_base": {
+    "2320.0": 27300
+   }
+  },
+  {
+   "sym": "BAJAJFINSV",
+   "side": "CE",
+   "wall": 1880.0,
+   "kind": "SCALP",
+   "time": "2026-12-14 10:20:00",
+   "entry": 1902.1,
+   "stop": 1866.84,
+   "t1": 1931.05,
+   "t2": 1954.12,
+   "room": 3.1741880495879116
+  },
+  {
+   "sym": "SOLARINDS",
+   "side": "PE",
+   "wall": 20000.0,
+   "kind": "SCALP",
+   "time": "2026-12-14 10:20:00",
+   "entry": 19630.35,
+   "stop": 20140.0,
+   "t1": 19315.18,
+   "t2": 19057.0,
+   "room": 3.30788804071247
   }
  ],
  "reminder": false,
