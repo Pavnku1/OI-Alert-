@@ -11,7 +11,7 @@ Alerts (Telegram):
 import sys
 from datetime import time as dtime, datetime
 
-from common import (MAX_CHG, PAST_MIN, PAST_MAX, IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM, SCALP_ROOM, MAX_ENTRY, MAX_NEAR, NEAR_VOL, DAY_VOL, AIR_MOVE,
+from common import (MKT_FILTER, MAX_CHG, PAST_MIN, PAST_MAX, IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM, SCALP_ROOM, MAX_ENTRY, MAX_NEAR, NEAR_VOL, DAY_VOL, AIR_MOVE,
                     Dhan, bhavcopy, candles, fmt, load, now_ist, save, telegram, walls_from_bhav)
 
 NIFTY = "^NSEI"
@@ -62,8 +62,9 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     nt, npv = split_days(data[NIFTY], today)
     nchg = (nt.c.iloc[-1] / npv.c.iloc[-1] - 1) * 100
     n_avg = nt.c.mean()                                   # index has no volume -> day's average price as VWAP
-    mkt_up = nchg > 0 and nt.c.iloc[-1] > n_avg           # 14 Dec rule: CE only when Nifty > prev close AND > VWAP
-    mkt_dn = nchg < 0 and nt.c.iloc[-1] < n_avg           #              PE only when Nifty < prev close AND < VWAP
+    # Market-direction filter (CE only when Nifty up & above VWAP, PE mirror) — switched OFF on Pavan's call (14 Dec)
+    mkt_up = (nchg > 0 and nt.c.iloc[-1] > n_avg) if MKT_FILTER else True
+    mkt_dn = (nchg < 0 and nt.c.iloc[-1] < n_avg) if MKT_FILTER else True
 
     sfile = f"day_{today}{state_suffix}.json"
     st = load(sfile, {"sent": [], "trades": [], "reminder": False})
