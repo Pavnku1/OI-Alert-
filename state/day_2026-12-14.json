@@ -508,7 +508,7 @@
    }
   }
  ],
- "reminder": false,
+ "reminder": true,
  "mypos": {
   "seen": {},
   "warned": {}
