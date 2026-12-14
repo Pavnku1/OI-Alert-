@@ -34,6 +34,7 @@
   "N|DELHIVERY|CE|480.0",
   "N|DIVISLAB|CE|13000.0",
   "N|GLENMARK|PE|3000.0",
+  "N|GODFRYPHLP|PE|1700.0",
   "N|HDFCLIFE|CE|600.0",
   "N|HEROMOTOCO|PE|5200.0",
   "N|INOXWIND|PE|50.0",
@@ -373,7 +374,8 @@
    "t2": 145.43,
    "room": 3.268841958638191,
    "oi_base": {
-    "150.0": 14340000
+    "150.0": 14340000,
+    "147.5": 3820000
    }
   },
   {
