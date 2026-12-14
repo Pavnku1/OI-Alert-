@@ -11,7 +11,7 @@ Alerts (Telegram):
 import sys
 from datetime import time as dtime, datetime
 
-from common import (IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM, SCALP_ROOM, MAX_ENTRY, MAX_NEAR, NEAR_VOL, DAY_VOL, AIR_MOVE,
+from common import (MAX_CHG, PAST_MIN, PAST_MAX, IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM, SCALP_ROOM, MAX_ENTRY, MAX_NEAR, NEAR_VOL, DAY_VOL, AIR_MOVE,
                     Dhan, bhavcopy, candles, fmt, load, now_ist, save, telegram, walls_from_bhav)
 
 NIFTY = "^NSEI"
@@ -61,6 +61,9 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
 
     nt, npv = split_days(data[NIFTY], today)
     nchg = (nt.c.iloc[-1] / npv.c.iloc[-1] - 1) * 100
+    n_avg = nt.c.mean()                                   # index has no volume -> day's average price as VWAP
+    mkt_up = nchg > 0 and nt.c.iloc[-1] > n_avg           # 14 Dec rule: CE only when Nifty > prev close AND > VWAP
+    mkt_dn = nchg < 0 and nt.c.iloc[-1] < n_avg           #              PE only when Nifty < prev close AND < VWAP
 
     sfile = f"day_{today}{state_suffix}.json"
     st = load(sfile, {"sent": [], "trades": [], "reminder": False})
@@ -156,7 +159,9 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             key = f"E|{s}|CE|{k}"
             if key in sent or not entries_allowed or now.time() < dtime(9, 25):
                 continue
-            if pdc * 0.995 < k < C and C > vwap and rel >= REL_STRENGTH and pos >= 0.55 and vol_x >= DAY_VOL:
+            past = (C / k - 1) * 100
+            if (pdc * 0.995 < k < C and C > vwap and rel >= REL_STRENGTH and pos >= 0.55 and vol_x >= DAY_VOL
+                    and mkt_up and chg < MAX_CHG and PAST_MIN <= past <= PAST_MAX):
                 nxt = [x for x in ce_w if x > C * 1.002]
                 n = nxt[0] if nxt else None
                 room = (n / C - 1) * 100 if n else None
@@ -179,7 +184,9 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             key = f"E|{s}|PE|{k}"
             if key in sent or not entries_allowed or now.time() < dtime(9, 25):
                 continue
-            if C < k < pdc * 1.005 and C < vwap and rel <= -REL_STRENGTH and pos <= 0.45 and vol_x >= DAY_VOL:
+            past = (1 - C / k) * 100
+            if (C < k < pdc * 1.005 and C < vwap and rel <= -REL_STRENGTH and pos <= 0.45 and vol_x >= DAY_VOL
+                    and mkt_dn and chg > -MAX_CHG and PAST_MIN <= past <= PAST_MAX):
                 nxt = [x for x in pe_w if x < C * 0.998]
                 n = nxt[-1] if nxt else None
                 room = (1 - n / C) * 100 if n else None
@@ -205,7 +212,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             ce_ = side == "CE"
             walls_ahead = [x for x in (ce_w if ce_ else pe_w) if (x > C if ce_ else x < C)]
             strong = (rel >= AIR_MOVE and C > vwap and pos >= 0.7) if ce_ else (rel <= -AIR_MOVE and C < vwap and pos <= 0.3)
-            if walls_ahead or not strong or vol_x < DAY_VOL:
+            if walls_ahead or not strong or vol_x < DAY_VOL or not (mkt_up if ce_ else mkt_dn):
                 continue
             last3 = td.iloc[-3:]
             stop = round(max(vwap, last3.h.max()) if not ce_ else min(vwap, last3.l.min()), 2)
@@ -220,7 +227,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         v3 = td.v.iloc[-3:].mean() / avg5
         if entries_allowed and v3 >= NEAR_VOL:
             up = [x for x in ce_w if x > C]
-            if up and C > vwap and rel > 0:
+            if up and C > vwap and rel > 0 and mkt_up:
                 k = up[0]
                 d = (k / C - 1) * 100
                 nxt = [x for x in ce_w if x > k * 1.002]
@@ -232,7 +239,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                                 f"Alert lagao: {fmt(k * 1.002)}\n"
                                 f"Next OI wall: {fmt(nxt[0]) if nxt else 'Nahi'}"))
             dn = [x for x in pe_w if x < C]
-            if dn and C < vwap and rel < 0:
+            if dn and C < vwap and rel < 0 and mkt_dn:
                 k = dn[-1]
                 d = (1 - k / C) * 100
                 nxt = [x for x in pe_w if x < k * 0.998]

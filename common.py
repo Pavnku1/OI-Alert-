@@ -22,7 +22,9 @@ os.makedirs(CACHE, exist_ok=True)
 # --- the rulebook in numbers (see RULES.md) ---
 WALL_FRAC = 0.40        # a strike is a "wall" if its OI >= 40% of the biggest OI on that side
 RUNNER_ROOM = 5.0       # next wall >= 5% away (or none) -> RUNNER, hold half with trailing stop
-SCALP_ROOM = 5.0        # user rule 14 Dec: entry only if next wall >= 5% away or no wall; < 5% -> TIGHT (not sent)
+SCALP_ROOM = 3.0        # next wall < 3% away -> TIGHT (not sent). (Was 5% on 14 Dec morning; back to 3% after review: 3 of 4 targets had 3-5% room)
+MAX_CHG = 3.0           # 14 Dec review: skip if stock already moved >= 3% on the day at entry (chasing)
+PAST_MIN, PAST_MAX = 0.2, 1.5   # price must be 0.2%..1.5% beyond the broken wall (not just touching, not late)
 NEAR_PCT = 0.6          # "taiyaar raho" when price is within 0.6% of a wall
 BREAK_VOL = 1.5         # break candle volume >= 1.5x normal 5-min volume
 REL_STRENGTH = 0.8      # stock must beat (CE) / lag (PE) Nifty by >= 0.8%
