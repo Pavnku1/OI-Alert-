@@ -150,7 +150,8 @@
     "93.0": 690525,
     "94.0": 774225
    },
-   "oi_warned": true
+   "oi_warned": true,
+   "t1_hit": true
   },
   {
    "sym": "IRFC",
@@ -201,7 +202,8 @@
    "oi_base": {
     "1240.0": 203750,
     "1260.0": 163125
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "PNBHOUSING",
