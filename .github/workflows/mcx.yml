@@ -1,0 +1,36 @@
+name: MCX live (evening)
+on:
+  schedule:
+    # Day session is covered inside the stock loop (loop.sh). Evening loop + backups (extra ones queue and continue).
+    - cron: "5 10 * * 1-5"     # 15:35 IST
+    - cron: "20 10 * * 1-5"    # 15:50 IST
+    - cron: "35 11 * * 1-5"    # 17:05 IST
+    - cron: "30 15 * * 1-5"    # 21:00 IST (continues after the first run hits the 6h limit)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: mcx
+  cancel-in-progress: false
+jobs:
+  mcx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Cache scrip master
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: mcx-${{ github.run_id }}
+          restore-keys: mcx-
+      - name: Run MCX loop
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: ./mcx_loop.sh

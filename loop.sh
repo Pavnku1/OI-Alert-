@@ -10,6 +10,7 @@ while :; do
   [ "$now" -ge "$close" ] && break
   [ $((now - start)) -ge 20700 ] && break
   python bot.py || echo "bot.py error (continuing)"
+  python commodity_live.py || echo "mcx error (continuing)"
   git add state/*.json 2>/dev/null || true
   git diff --cached --quiet || (git commit -qm "state $(date -u +%H:%M)" && git pull -q --rebase && git push -q) || echo "state push failed"
   # sleep to next 5-minute boundary (+20s so 5m candles are closed)
