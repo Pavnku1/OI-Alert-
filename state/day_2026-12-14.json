@@ -6,10 +6,12 @@
   "E|FORCEMOT|CE|25000.0",
   "E|GLENMARK|PE|3000.0",
   "E|GMRAIRPORT|PE|95.0",
+  "E|GODREJPROP|CE|1900.0",
   "E|HEROMOTOCO|PE|5300.0",
   "E|IRFC|PE|80.0",
   "E|KFINTECH|CE|1000.0",
   "E|LODHA|CE|1200.0",
+  "E|MOTILALOFS|CE|1300.0",
   "E|NBCC|CE|75.0",
   "E|PAGEIND|CE|32000.0",
   "E|PNBHOUSING|PE|1120.0",
@@ -235,7 +237,34 @@
    "stop": 990.0,
    "t1": 1063.8,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "1040.0": 190325
+   }
+  },
+  {
+   "sym": "MOTILALOFS",
+   "side": "CE",
+   "wall": 1300.0,
+   "kind": "RUNNER",
+   "time": "2026-12-14 09:55:00",
+   "entry": 1318.72,
+   "stop": 1287.0,
+   "t1": 1359.36,
+   "t2": 1395.8,
+   "room": 6.391061176808255
+  },
+  {
+   "sym": "GODREJPROP",
+   "side": "CE",
+   "wall": 1900.0,
+   "kind": "SCALP",
+   "time": "2026-12-14 09:55:00",
+   "entry": 1923.32,
+   "stop": 1886.7,
+   "t1": 1961.66,
+   "t2": 1994.0,
+   "room": 4.362344736010848
   }
  ],
  "reminder": false,
