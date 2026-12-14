@@ -5,14 +5,17 @@
   "E|GLENMARK|PE|3000.0",
   "E|GMRAIRPORT|PE|95.0",
   "E|IRFC|PE|80.0",
+  "E|LODHA|CE|1200.0",
   "E|NBCC|CE|75.0",
   "E|PAGEIND|CE|32000.0",
+  "E|PNBHOUSING|PE|1120.0",
   "E|UNOMINDA|CE|1440.0",
   "N|ANGELONE|CE|400.0",
   "N|COLPAL|PE|1700.0",
   "N|GLENMARK|PE|3000.0",
   "N|HDFCLIFE|CE|600.0",
   "N|KFINTECH|CE|1000.0",
+  "N|NATIONALUM|CE|300.0",
   "N|PAGEIND|CE|32000.0"
  ],
  "trades": [
@@ -119,7 +122,10 @@
    "stop": 80.8,
    "t1": 76.96,
    "t2": 75.22,
-   "room": 5.183310433896504
+   "room": 5.183310433896504,
+   "oi_base": {
+    "78.0": 1752275
+   }
   },
   {
    "sym": "GLENMARK",
@@ -131,7 +137,34 @@
    "stop": 3043.06,
    "t1": 2943.6,
    "t2": 2908.7,
-   "room": 3.0165190503907646
+   "room": 3.0165190503907646,
+   "oi_base": {
+    "3000.0": 315750
+   }
+  },
+  {
+   "sym": "LODHA",
+   "side": "CE",
+   "wall": 1200.0,
+   "kind": "RUNNER",
+   "time": "2026-12-14 09:40:00",
+   "entry": 1226.83,
+   "stop": 1188.0,
+   "t1": 1263.41,
+   "t2": 1296.1,
+   "room": 6.079151366789071
+  },
+  {
+   "sym": "PNBHOUSING",
+   "side": "PE",
+   "wall": 1120.0,
+   "kind": "RUNNER",
+   "time": "2026-12-14 09:40:00",
+   "entry": 1114.48,
+   "stop": 1131.2,
+   "t1": 1077.24,
+   "t2": 1043.12,
+   "room": 6.776620405197731
   }
  ],
  "reminder": false,
