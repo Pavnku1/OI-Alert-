@@ -515,6 +515,7 @@
   "sent": [
    "BANKNIFTY|PE|64000.0",
    "BANKNIFTY|PE|64500.0",
+   "SENSEX|PE|84400.0",
    "SENSEX|PE|84500.0"
   ],
   "trades": [
@@ -552,6 +553,16 @@
     "t1": 63709.43,
     "next": 63500.0,
     "closed": "stop"
+   },
+   {
+    "name": "SENSEX",
+    "side": "PE",
+    "strike": 84300,
+    "time": "2026-12-14 14:20:25",
+    "entry": 84272.82,
+    "stop": 84500.0,
+    "t1": 84136.41,
+    "next": 84000.0
    }
   ],
   "oi0": {
