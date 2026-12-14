@@ -270,6 +270,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     except Exception as e:
         print("index error:", repr(e)[:200])
 
+    # ------------------------------------------------ BTST / STBT candidates (one message ~3:15)
+    try:
+        import btst
+        btst.run(now, data, W, st, msgs, split_days, today, nchg)
+    except Exception as e:
+        print("btst error:", repr(e)[:200])
+
     if now.time() >= dtime(15, 10) and not st["reminder"]:
         st["reminder"] = True
         open_tr = [f"{t['sym']} {t['side']}" for t in st["trades"] if not t.get("closed")]
