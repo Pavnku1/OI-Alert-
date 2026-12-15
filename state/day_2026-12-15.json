@@ -2,6 +2,7 @@
  "sent": [
   "A|MPHASIS|CE",
   "A|RADICO|PE",
+  "A|VMM|PE",
   "E|APARINDS|CE|15000.0",
   "E|APLAPOLLO|CE|1600.0",
   "E|APOLLOHOSP|CE|9500.0",
@@ -16,10 +17,12 @@
   "N|BANKBARODA|CE|300.0",
   "N|COFORGE|CE|2300.0",
   "N|CONCOR|PE|400.0",
+  "N|COROMANDEL|CE|2100.0",
   "N|GODFRYPHLP|PE|1700.0",
   "N|MPHASIS|CE|2500.0",
   "N|OIL|PE|420.0",
   "N|SUPREMEIND|PE|3000.0",
+  "N|TATAPOWER|CE|330.0",
   "N|TATASTEEL|PE|160.0",
   "N|UNOMINDA|PE|1400.0",
   "N|VEDL|PE|230.0",
@@ -169,6 +172,18 @@
    "t1": 410.04,
    "t2": 401.2,
    "room": 4.931669637551995
+  },
+  {
+   "sym": "VMM",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-15 11:10:00",
+   "entry": 79.75,
+   "stop": 80.71,
+   "t1": 78.31,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
