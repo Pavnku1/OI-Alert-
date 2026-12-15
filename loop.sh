@@ -4,6 +4,8 @@
 set -u
 git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
 start=$(date +%s)
+# a late/ghost schedule before 9:00 IST would hold yesterday's Dhan token all day -> exit, a later run picks the new one
+[ "$(TZ=Asia/Kolkata date +%H%M)" -lt 0900 ] && { echo "too early"; exit 0; }
 close=$(TZ=Asia/Kolkata date -d "15:30" +%s)
 while :; do
   now=$(date +%s)

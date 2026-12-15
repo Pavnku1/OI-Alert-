@@ -3,7 +3,7 @@ on:
   schedule:
     # One long job loops bot.py every 5 min (loop.sh). Several start times as backup,
     # because GitHub often drops/delays schedules; extra ones queue and continue later.
-    - cron: "38 3 * * 1-5"    # 09:08 IST
+    - cron: "48 3 * * 1-5"    # 09:18 IST (after the morning Dhan token update)
     - cron: "52 3 * * 1-5"    # 09:22 IST
     - cron: "17 4 * * 1-5"    # 09:47 IST
     - cron: "47 5 * * 1-5"    # 11:17 IST
