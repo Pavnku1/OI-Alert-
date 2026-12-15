@@ -1,5 +1,6 @@
 {
  "sent": [
+  "E|APARINDS|CE|15000.0",
   "E|APLAPOLLO|CE|1600.0",
   "E|APOLLOHOSP|CE|9500.0",
   "E|BANDHANBNK|PE|157.5",
@@ -115,6 +116,18 @@
    "t1": 1666.22,
    "t2": 1694.9,
    "room": 4.679802955665036
+  },
+  {
+   "sym": "APARINDS",
+   "side": "CE",
+   "wall": 15000.0,
+   "kind": "RUNNER",
+   "time": "2026-12-15 10:45:00",
+   "entry": 15080.06,
+   "stop": 14850.0,
+   "t1": 15540.03,
+   "t2": 15952.0,
+   "room": 6.269925611052063
   }
  ],
  "reminder": false,
