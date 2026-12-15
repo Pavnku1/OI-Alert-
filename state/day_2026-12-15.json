@@ -2,8 +2,10 @@
  "sent": [
   "E|APOLLOHOSP|CE|9500.0",
   "E|BANDHANBNK|PE|157.5",
+  "E|GODFRYPHLP|PE|1700.0",
   "E|JINDALSTEL|PE|1100.0",
   "E|LUPIN|PE|2100.0",
+  "E|PRESTIGE|PE|1780.0",
   "E|VEDL|PE|230.0",
   "N|BANDHANBNK|PE|155.0",
   "N|BANKBARODA|CE|300.0",
@@ -75,6 +77,30 @@
    "t1": 152.56,
    "t2": 150.45,
    "room": 3.412751415073345
+  },
+  {
+   "sym": "GODFRYPHLP",
+   "side": "PE",
+   "wall": 1700.0,
+   "kind": "RUNNER",
+   "time": "2026-12-15 10:10:00",
+   "entry": 1689.41,
+   "stop": 1717.0,
+   "t1": 1648.02,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "PRESTIGE",
+   "side": "PE",
+   "wall": 1780.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 10:10:00",
+   "entry": 1743.26,
+   "stop": 1792.46,
+   "t1": 1721.63,
+   "t2": 1705.1,
+   "room": 3.1780411935497854
   }
  ],
  "reminder": false,
