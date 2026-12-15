@@ -1,5 +1,6 @@
 {
  "sent": [
+  "A|COROMANDEL|CE",
   "A|MPHASIS|CE",
   "A|RADICO|PE",
   "A|VMM|PE",
@@ -182,6 +183,18 @@
    "entry": 79.75,
    "stop": 80.71,
    "t1": 78.31,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "COROMANDEL",
+   "side": "CE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-15 11:25:00",
+   "entry": 2124.82,
+   "stop": 2074.81,
+   "t1": 2199.84,
    "t2": null,
    "room": null
   }
