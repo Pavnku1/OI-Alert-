@@ -27,6 +27,7 @@
   "N|HINDPETRO|CE|400.0",
   "N|MFSL|CE|1440.0",
   "N|MPHASIS|CE|2500.0",
+  "N|NAM-INDIA|PE|1040.0",
   "N|OIL|PE|420.0",
   "N|SUPREMEIND|PE|3000.0",
   "N|TATAPOWER|CE|330.0",
@@ -238,6 +239,7 @@
  "index": {
   "sent": [
    "BANKNIFTY|PE|64000.0",
+   "NIFTY|CE|25900.0",
    "NIFTY|PE|25900.0"
   ],
   "trades": [
@@ -261,7 +263,18 @@
     "entry": 63958.65,
     "stop": 64080.0,
     "t1": 63729.32,
-    "next": 63500.0
+    "next": 63500.0,
+    "closed": "stop"
+   },
+   {
+    "name": "NIFTY",
+    "side": "CE",
+    "strike": 25900,
+    "time": "2026-12-15 12:15:00",
+    "entry": 25914.25,
+    "stop": 25870.0,
+    "t1": 25957.12,
+    "next": 26000.0
    }
   ],
   "oi0": {
