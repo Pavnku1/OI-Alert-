@@ -9,11 +9,13 @@
   "E|GODFRYPHLP|PE|1700.0",
   "E|JINDALSTEL|PE|1100.0",
   "E|LUPIN|PE|2100.0",
+  "E|OIL|PE|425.0",
   "E|PRESTIGE|PE|1780.0",
   "E|VEDL|PE|230.0",
   "N|BANDHANBNK|PE|155.0",
   "N|BANKBARODA|CE|300.0",
   "N|COFORGE|CE|2300.0",
+  "N|CONCOR|PE|400.0",
   "N|GODFRYPHLP|PE|1700.0",
   "N|MPHASIS|CE|2500.0",
   "N|OIL|PE|420.0",
@@ -155,6 +157,18 @@
    "t1": 4328.07,
    "t2": null,
    "room": null
+  },
+  {
+   "sym": "OIL",
+   "side": "PE",
+   "wall": 425.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 11:00:00",
+   "entry": 420.08,
+   "stop": 427.97,
+   "t1": 410.04,
+   "t2": 401.2,
+   "room": 4.931669637551995
   }
  ],
  "reminder": false,
