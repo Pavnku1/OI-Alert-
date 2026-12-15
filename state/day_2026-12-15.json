@@ -1,6 +1,37 @@
 {
- "sent": [],
- "trades": [],
+ "sent": [
+  "E|APOLLOHOSP|CE|9500.0",
+  "E|JINDALSTEL|PE|1100.0",
+  "N|BANKBARODA|CE|300.0",
+  "N|COFORGE|CE|2300.0",
+  "N|VEDL|PE|230.0"
+ ],
+ "trades": [
+  {
+   "sym": "APOLLOHOSP",
+   "side": "CE",
+   "wall": 9500.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 09:25:00",
+   "entry": 9556.55,
+   "stop": 9433.5,
+   "t1": 9778.27,
+   "t2": 9970.0,
+   "room": 4.964836779678805
+  },
+  {
+   "sym": "JINDALSTEL",
+   "side": "PE",
+   "wall": 1100.0,
+   "kind": "RUNNER",
+   "time": "2026-12-15 09:25:00",
+   "entry": 1089.91,
+   "stop": 1111.0,
+   "t1": 1058.27,
+   "t2": null,
+   "room": null
+  }
+ ],
  "reminder": false,
  "mypos": {
   "seen": {},
@@ -10,7 +41,10 @@
  "index": {
   "sent": [],
   "trades": [],
-  "oi0": {}
+  "oi0": {
+   "NIFTY": {},
+   "BANKNIFTY": {}
+  }
  },
  "btst": {}
 }
