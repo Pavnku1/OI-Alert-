@@ -3,6 +3,8 @@
   "E|APOLLOHOSP|CE|9500.0",
   "E|JINDALSTEL|PE|1100.0",
   "E|LUPIN|PE|2100.0",
+  "E|VEDL|PE|230.0",
+  "N|BANDHANBNK|PE|155.0",
   "N|BANKBARODA|CE|300.0",
   "N|COFORGE|CE|2300.0",
   "N|GODFRYPHLP|PE|1700.0",
@@ -47,6 +49,18 @@
    "t1": 2045.5,
    "t2": 2006.0,
    "room": 4.489016236867238
+  },
+  {
+   "sym": "VEDL",
+   "side": "PE",
+   "wall": 230.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 09:50:00",
+   "entry": 228.89,
+   "stop": 231.61,
+   "t1": 224.45,
+   "t2": 220.66,
+   "room": 3.9888275351288804
   }
  ],
  "reminder": false,
@@ -66,9 +80,10 @@
     "strike": 25900,
     "time": "2026-12-15 09:45:00",
     "entry": 25879.05,
-    "stop": 25930.0,
+    "stop": 25879.05,
     "t1": 25839.53,
-    "next": 25800.0
+    "next": 25800.0,
+    "t1_hit": true
    }
   ],
   "oi0": {
