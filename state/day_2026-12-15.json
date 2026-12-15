@@ -2,6 +2,7 @@
  "sent": [
   "A|COROMANDEL|CE",
   "A|MPHASIS|CE",
+  "A|PATANJALI|PE",
   "A|RADICO|PE",
   "A|VMM|PE",
   "E|APARINDS|CE|15000.0",
@@ -28,6 +29,7 @@
   "N|MFSL|CE|1440.0",
   "N|MPHASIS|CE|2500.0",
   "N|NAM-INDIA|PE|1040.0",
+  "N|NAUKRI|CE|1300.0",
   "N|OIL|PE|420.0",
   "N|SUPREMEIND|PE|3000.0",
   "N|TATAPOWER|CE|330.0",
@@ -228,6 +230,18 @@
    "t1": 8653.25,
    "t2": 8773.6,
    "room": 3.5720590831518795
+  },
+  {
+   "sym": "PATANJALI",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-15 13:25:00",
+   "entry": 327.02,
+   "stop": 337.28,
+   "t1": 311.64,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
