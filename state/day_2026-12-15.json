@@ -12,6 +12,7 @@
   "E|JINDALSTEL|PE|1100.0",
   "E|LUPIN|PE|2100.0",
   "E|OIL|PE|425.0",
+  "E|PREMIERENE|PE|800.0",
   "E|PRESTIGE|PE|1780.0",
   "E|VEDL|PE|230.0",
   "N|BANDHANBNK|PE|155.0",
@@ -19,6 +20,7 @@
   "N|COFORGE|CE|2300.0",
   "N|CONCOR|PE|400.0",
   "N|COROMANDEL|CE|2100.0",
+  "N|EICHERMOT|CE|8500.0",
   "N|GODFRYPHLP|PE|1700.0",
   "N|MPHASIS|CE|2500.0",
   "N|OIL|PE|420.0",
@@ -197,6 +199,18 @@
    "t1": 2199.84,
    "t2": null,
    "room": null
+  },
+  {
+   "sym": "PREMIERENE",
+   "side": "PE",
+   "wall": 800.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 11:30:00",
+   "entry": 785.96,
+   "stop": 805.6,
+   "t1": 772.98,
+   "t2": 762.28,
+   "room": 3.5900023127237723
   }
  ],
  "reminder": false,
