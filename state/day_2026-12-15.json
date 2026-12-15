@@ -2,11 +2,14 @@
  "sent": [
   "E|APOLLOHOSP|CE|9500.0",
   "E|JINDALSTEL|PE|1100.0",
+  "E|LUPIN|PE|2100.0",
   "N|BANKBARODA|CE|300.0",
   "N|COFORGE|CE|2300.0",
   "N|GODFRYPHLP|PE|1700.0",
   "N|MPHASIS|CE|2500.0",
-  "N|VEDL|PE|230.0"
+  "N|SUPREMEIND|PE|3000.0",
+  "N|VEDL|PE|230.0",
+  "N|VMM|PE|80.0"
  ],
  "trades": [
   {
@@ -32,6 +35,18 @@
    "t1": 1058.27,
    "t2": null,
    "room": null
+  },
+  {
+   "sym": "LUPIN",
+   "side": "PE",
+   "wall": 2100.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 09:40:00",
+   "entry": 2091.01,
+   "stop": 2114.7,
+   "t1": 2045.5,
+   "t2": 2006.0,
+   "room": 4.489016236867238
   }
  ],
  "reminder": false,
