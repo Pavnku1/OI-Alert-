@@ -1,5 +1,7 @@
 {
  "sent": [
+  "A|MPHASIS|CE",
+  "A|RADICO|PE",
   "E|APARINDS|CE|15000.0",
   "E|APLAPOLLO|CE|1600.0",
   "E|APOLLOHOSP|CE|9500.0",
@@ -128,6 +130,30 @@
    "t1": 15540.03,
    "t2": 15952.0,
    "room": 6.269925611052063
+  },
+  {
+   "sym": "MPHASIS",
+   "side": "CE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-15 10:50:00",
+   "entry": 2507.91,
+   "stop": 2484.7,
+   "t1": 2542.71,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "RADICO",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-15 10:50:00",
+   "entry": 4445.55,
+   "stop": 4523.87,
+   "t1": 4328.07,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
@@ -150,7 +176,8 @@
     "stop": 25879.05,
     "t1": 25839.53,
     "next": 25800.0,
-    "t1_hit": true
+    "t1_hit": true,
+    "closed": "stop"
    }
   ],
   "oi0": {
