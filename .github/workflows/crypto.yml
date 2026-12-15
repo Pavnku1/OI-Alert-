@@ -1,7 +1,7 @@
 name: Crypto paper agent
 on:
   schedule:
-    - cron: "7 */4 * * *"       # every 4h; 00:07 UTC = 5:37 AM IST right after the daily candle closes
+    - cron: "11 * * * *"   # hourly (GitHub drops many schedules; new 4h candle is acted on at the first run after it closes)       # every 4h; 00:07 UTC = 5:37 AM IST right after the daily candle closes
   workflow_dispatch: {}
 permissions:
   contents: write
