@@ -1,27 +1,35 @@
 name: Crypto paper agent
 on:
   schedule:
-    - cron: "11 * * * *"   # hourly (GitHub drops many schedules; new 4h candle is acted on at the first run after it closes)       # every 4h; 00:07 UTC = 5:37 AM IST right after the daily candle closes
+    - cron: "11 */3 * * *"   # backup only; the job loops ~5.5h and re-starts itself (GitHub drops many schedules)
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: crypto
   cancel-in-progress: false
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip }
-      - run: pip install -r requirements.txt && python crypto_paper.py
+      - run: pip install -r requirements.txt
+      - name: Paper loop (every 15 min, ~5.5h, then re-start itself)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      - name: Save paper state
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
-          git add state/crypto*.json
-          git diff --cached --quiet || (git commit -m "crypto paper $(date -u +%F-%H)" && git pull --rebase && git push)
+          start=$(date +%s)
+          while [ $(( $(date +%s) - start )) -lt 19800 ]; do
+            python crypto_paper.py || echo "crypto error (continuing)"
+            git add state/crypto*.json
+            git diff --cached --quiet || (git commit -qm "crypto paper $(date -u +%F-%H%M)" && git pull -q --rebase && git push -q) || echo "push failed"
+            now=$(date +%s); sleep $(( (now/900 + 1)*900 + 120 - now ))
+          done
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/crypto.yml/dispatches -f ref=main || echo "re-start failed"

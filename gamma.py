@@ -165,6 +165,10 @@ def main():
         print("aaj kisi index ki expiry nahi")
         return
     print("expiry today:", exp)
+    # GitHub sometimes fires the schedule hours early -> wait for 1:55 PM instead of burning the job time limit
+    import time as _t
+    while datetime.now(IST).time() < dtime(13, 55):
+        _t.sleep(60)
     base = {n: None for n in exp}
     rows, sent = {}, False
     while True:

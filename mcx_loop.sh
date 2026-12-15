@@ -6,7 +6,7 @@ start=$(date +%s); close=$(TZ=Asia/Kolkata date -d "23:25" +%s)
 while :; do
   now=$(date +%s)
   [ "$now" -ge "$close" ] && break
-  [ $((now - start)) -ge 20700 ] && break
+  [ $((now - start)) -ge 19800 ] && break
   python commodity_live.py || echo "mcx error (continuing)"
   git add state/*.json 2>/dev/null || true
   git diff --cached --quiet || (git commit -qm "mcx state $(date -u +%H:%M)" && git pull -q --rebase && git push -q) || echo "state push failed"

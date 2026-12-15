@@ -10,7 +10,7 @@ close=$(TZ=Asia/Kolkata date -d "15:30" +%s)
 while :; do
   now=$(date +%s)
   [ "$now" -ge "$close" ] && break
-  [ $((now - start)) -ge 20700 ] && break
+  [ $((now - start)) -ge 19800 ] && break
   python bot.py || echo "bot.py error (continuing)"
   python commodity_live.py || echo "mcx error (continuing)"
   git add state/*.json 2>/dev/null || true

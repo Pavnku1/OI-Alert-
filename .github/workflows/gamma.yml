@@ -2,6 +2,8 @@ name: Gamma blast (expiry days)
 on:
   schedule:
     - cron: "28 8 * * 1-5"     # 13:58 IST; exits at once unless an index expires today; records 2:00-3:30
+    - cron: "17 6 * * 1-5"     # 11:47 IST backup (waits until 1:55 PM); GitHub drops/shifts schedules
+    - cron: "47 7 * * 1-5"     # 13:17 IST backup
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -11,7 +13,7 @@ concurrency:
 jobs:
   gamma:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
