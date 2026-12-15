@@ -1,6 +1,7 @@
 {
  "sent": [
   "E|APOLLOHOSP|CE|9500.0",
+  "E|BANDHANBNK|PE|157.5",
   "E|JINDALSTEL|PE|1100.0",
   "E|LUPIN|PE|2100.0",
   "E|VEDL|PE|230.0",
@@ -62,6 +63,18 @@
    "t1": 224.45,
    "t2": 220.66,
    "room": 3.9888275351288804
+  },
+  {
+   "sym": "BANDHANBNK",
+   "side": "PE",
+   "wall": 157.5,
+   "kind": "SCALP",
+   "time": "2026-12-15 10:05:00",
+   "entry": 155.11,
+   "stop": 158.6,
+   "t1": 152.56,
+   "t2": 150.45,
+   "room": 3.412751415073345
   }
  ],
  "reminder": false,
