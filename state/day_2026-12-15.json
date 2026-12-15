@@ -1,5 +1,6 @@
 {
  "sent": [
+  "E|APLAPOLLO|CE|1600.0",
   "E|APOLLOHOSP|CE|9500.0",
   "E|BANDHANBNK|PE|157.5",
   "E|GODFRYPHLP|PE|1700.0",
@@ -101,6 +102,18 @@
    "t1": 1721.63,
    "t2": 1705.1,
    "room": 3.1780411935497854
+  },
+  {
+   "sym": "APLAPOLLO",
+   "side": "CE",
+   "wall": 1600.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 10:20:00",
+   "entry": 1632.43,
+   "stop": 1588.8,
+   "t1": 1666.22,
+   "t2": 1694.9,
+   "room": 4.679802955665036
   }
  ],
  "reminder": false,
