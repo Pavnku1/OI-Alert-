@@ -8,6 +8,7 @@
   "E|APLAPOLLO|CE|1600.0",
   "E|APOLLOHOSP|CE|9500.0",
   "E|BANDHANBNK|PE|157.5",
+  "E|EICHERMOT|CE|8400.0",
   "E|GODFRYPHLP|PE|1700.0",
   "E|JINDALSTEL|PE|1100.0",
   "E|LUPIN|PE|2100.0",
@@ -22,6 +23,7 @@
   "N|COROMANDEL|CE|2100.0",
   "N|EICHERMOT|CE|8500.0",
   "N|GODFRYPHLP|PE|1700.0",
+  "N|HINDPETRO|CE|400.0",
   "N|MPHASIS|CE|2500.0",
   "N|OIL|PE|420.0",
   "N|SUPREMEIND|PE|3000.0",
@@ -211,6 +213,18 @@
    "t1": 772.98,
    "t2": 762.28,
    "room": 3.5900023127237723
+  },
+  {
+   "sym": "EICHERMOT",
+   "side": "CE",
+   "wall": 8400.0,
+   "kind": "SCALP",
+   "time": "2026-12-15 11:45:00",
+   "entry": 8506.5,
+   "stop": 8341.2,
+   "t1": 8653.25,
+   "t2": 8773.6,
+   "room": 3.5720590831518795
   }
  ],
  "reminder": false,
@@ -221,6 +235,7 @@
  "herozero": [],
  "index": {
   "sent": [
+   "BANKNIFTY|PE|64000.0",
    "NIFTY|PE|25900.0"
   ],
   "trades": [
@@ -235,6 +250,16 @@
     "next": 25800.0,
     "t1_hit": true,
     "closed": "stop"
+   },
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 64000,
+    "time": "2026-12-15 11:45:00",
+    "entry": 63958.65,
+    "stop": 64080.0,
+    "t1": 63729.32,
+    "next": 63500.0
    }
   ],
   "oi0": {
