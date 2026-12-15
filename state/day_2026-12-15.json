@@ -56,8 +56,21 @@
  },
  "herozero": [],
  "index": {
-  "sent": [],
-  "trades": [],
+  "sent": [
+   "NIFTY|PE|25900.0"
+  ],
+  "trades": [
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25900,
+    "time": "2026-12-15 09:45:00",
+    "entry": 25879.05,
+    "stop": 25930.0,
+    "t1": 25839.53,
+    "next": 25800.0
+   }
+  ],
   "oi0": {
    "NIFTY": {},
    "BANKNIFTY": {}
