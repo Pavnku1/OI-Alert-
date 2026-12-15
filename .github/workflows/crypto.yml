@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # queued runs otherwise get an old commit (detached) and cannot push state
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip }
       - run: pip install -r requirements.txt
@@ -29,7 +30,7 @@ jobs:
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
             python crypto_paper.py || echo "crypto error (continuing)"
             git add state/crypto*.json
-            git diff --cached --quiet || (git commit -qm "crypto paper $(date -u +%F-%H%M)" && git pull -q --rebase && git push -q) || echo "push failed"
+            git diff --cached --quiet || (git commit -qm "crypto paper $(date -u +%F-%H%M)" && git pull -q --rebase origin main && git push -q origin HEAD:main) || echo "push failed"
             now=$(date +%s); sleep $(( (now/900 + 1)*900 + 120 - now ))
           done
           gh api -X POST repos/${{ github.repository }}/actions/workflows/crypto.yml/dispatches -f ref=main || echo "re-start failed"
