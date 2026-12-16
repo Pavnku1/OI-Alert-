@@ -1,6 +1,35 @@
 {
- "sent": [],
- "trades": [],
+ "sent": [
+  "A|MAHABANK|PE",
+  "E|INDIANB|PE|910.0",
+  "N|WAAREEENER|CE|2400.0"
+ ],
+ "trades": [
+  {
+   "sym": "MAHABANK",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-16 09:25:00",
+   "entry": 96.1,
+   "stop": 102.8,
+   "t1": 86.06,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "INDIANB",
+   "side": "PE",
+   "wall": 910.0,
+   "kind": "RUNNER",
+   "time": "2026-12-16 09:25:00",
+   "entry": 898.1,
+   "stop": 919.1,
+   "t1": 874.05,
+   "t2": 852.55,
+   "room": 5.450500556173521
+  }
+ ],
  "reminder": false,
  "mypos": {
   "seen": {},
@@ -10,7 +39,10 @@
  "index": {
   "sent": [],
   "trades": [],
-  "oi0": {}
+  "oi0": {
+   "NIFTY": {},
+   "BANKNIFTY": {}
+  }
  },
  "btst": {}
 }
