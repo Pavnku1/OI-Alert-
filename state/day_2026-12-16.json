@@ -8,6 +8,7 @@
   "E|INDIANB|PE|910.0",
   "E|MAXHEALTH|CE|1100.0",
   "E|MUTHOOTFIN|CE|2500.0",
+  "E|PAGEIND|PE|31000.0",
   "E|SAGILITY|PE|44.0",
   "E|SBIN|PE|1100.0",
   "E|UNIONBANK|PE|200.0",
@@ -201,6 +202,18 @@
     "26250.0": 4500,
     "26000.0": 28125
    }
+  },
+  {
+   "sym": "PAGEIND",
+   "side": "PE",
+   "wall": 31000.0,
+   "kind": "SCALP",
+   "time": "2026-12-16 10:35:00",
+   "entry": 30869.1,
+   "stop": 31217.0,
+   "t1": 30434.55,
+   "t2": 30090.0,
+   "room": 3.0067895247332665
   }
  ],
  "reminder": false,
