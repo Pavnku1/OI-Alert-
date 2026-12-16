@@ -1,5 +1,17 @@
 {
- "sent": [],
- "trades": [],
+ "sent": [
+  "GOLDM|PE|125000.0"
+ ],
+ "trades": [
+  {
+   "sym": "GOLDM",
+   "side": "PE",
+   "wall": 125000.0,
+   "time": "2026-12-16 13:40:00",
+   "entry": 124837.55,
+   "stop": 125233.68,
+   "t1": 122418.77
+  }
+ ],
  "exit_all": false
 }
