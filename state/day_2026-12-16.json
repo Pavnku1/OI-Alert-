@@ -10,6 +10,7 @@
   "E|GODREJCP|CE|900.0",
   "E|INDIANB|PE|910.0",
   "E|MAXHEALTH|CE|1100.0",
+  "E|MFSL|CE|1440.0",
   "E|MUTHOOTFIN|CE|2500.0",
   "E|PAGEIND|PE|31000.0",
   "E|SAGILITY|PE|44.0",
@@ -296,7 +297,22 @@
    "stop": 353.5,
    "t1": 341.88,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "345.0": 116400
+   }
+  },
+  {
+   "sym": "MFSL",
+   "side": "CE",
+   "wall": 1440.0,
+   "kind": "SCALP",
+   "time": "2026-12-16 13:40:00",
+   "entry": 1454.95,
+   "stop": 1429.92,
+   "t1": 1477.48,
+   "t2": 1495.5,
+   "room": 3.626943005181338
   }
  ],
  "reminder": false,
@@ -304,7 +320,9 @@
   "seen": {},
   "warned": {}
  },
- "herozero": [],
+ "herozero": [
+  "MFSL|2026-12-16"
+ ],
  "index": {
   "sent": [
    "BANKNIFTY|PE|63500.0"
