@@ -2,6 +2,7 @@
  "sent": [
   "A|MAHABANK|PE",
   "A|RADICO|PE",
+  "E|AMBUJACEM|PE|350.0",
   "E|APARINDS|PE|15000.0",
   "E|ETERNAL|CE|410.0",
   "E|FORCEMOT|CE|26000.0",
@@ -283,6 +284,18 @@
    "oi_base": {
     "225.0": 618700
    }
+  },
+  {
+   "sym": "AMBUJACEM",
+   "side": "PE",
+   "wall": 350.0,
+   "kind": "RUNNER",
+   "time": "2026-12-16 13:15:00",
+   "entry": 348.85,
+   "stop": 353.5,
+   "t1": 341.88,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
