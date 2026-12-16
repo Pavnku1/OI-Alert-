@@ -30,6 +30,7 @@
   "N|SIEMENS|CE|3800.0",
   "N|TIINDIA|PE|2100.0",
   "N|TRENT|PE|3100.0",
+  "N|VEDL|PE|230.0",
   "N|WAAREEENER|CE|2400.0"
  ],
  "trades": [
@@ -240,7 +241,10 @@
    "stop": 4324.53,
    "t1": 4147.56,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "4250.0": 17850
+   }
   }
  ],
  "reminder": false,
