@@ -12,6 +12,7 @@
   "E|SBIN|PE|1100.0",
   "E|UNIONBANK|PE|200.0",
   "E|WAAREEENER|CE|2400.0",
+  "N|AMBUJACEM|PE|350.0",
   "N|BANDHANBNK|PE|150.0",
   "N|DIVISLAB|CE|13000.0",
   "N|IDFCFIRSTB|PE|80.0",
@@ -162,7 +163,10 @@
    "stop": 1089.0,
    "t1": 1139.27,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "1120.0": 228900
+   }
   },
   {
    "sym": "SBIN",
@@ -186,7 +190,10 @@
    "stop": 25818.0,
    "t1": 26573.06,
    "t2": 26919.0,
-   "room": 3.527607361963181
+   "room": 3.527607361963181,
+   "oi_base": {
+    "26500.0": 12050
+   }
   }
  ],
  "reminder": false,
