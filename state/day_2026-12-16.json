@@ -2,11 +2,15 @@
  "sent": [
   "A|MAHABANK|PE",
   "E|ETERNAL|CE|410.0",
+  "E|GODFRYPHLP|PE|1700.0",
   "E|INDIANB|PE|910.0",
   "E|MUTHOOTFIN|CE|2500.0",
+  "E|SAGILITY|PE|44.0",
   "E|UNIONBANK|PE|200.0",
   "E|WAAREEENER|CE|2400.0",
+  "N|BANDHANBNK|PE|150.0",
   "N|DIVISLAB|CE|13000.0",
+  "N|IDFCFIRSTB|PE|80.0",
   "N|NESTLEIND|CE|1300.0",
   "N|SBIN|PE|1100.0",
   "N|WAAREEENER|CE|2400.0"
@@ -26,7 +30,8 @@
    "oi_base": {
     "95.0": 3542500,
     "94.0": 1456000
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "INDIANB",
@@ -41,7 +46,8 @@
    "room": 5.450500556173521,
    "oi_base": {
     "890.0": 191000
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "WAAREEENER",
@@ -89,7 +95,34 @@
    "stop": 201.4,
    "t1": 194.36,
    "t2": 190.57,
-   "room": 4.527408047602577
+   "room": 4.527408047602577,
+   "oi_base": {
+    "197.5": 601800
+   }
+  },
+  {
+   "sym": "SAGILITY",
+   "side": "PE",
+   "wall": 44.0,
+   "kind": "RUNNER",
+   "time": "2026-12-16 09:40:00",
+   "entry": 43.51,
+   "stop": 44.44,
+   "t1": 42.11,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "GODFRYPHLP",
+   "side": "PE",
+   "wall": 1700.0,
+   "kind": "RUNNER",
+   "time": "2026-12-16 09:40:00",
+   "entry": 1686.31,
+   "stop": 1717.0,
+   "t1": 1643.16,
+   "t2": 1604.8,
+   "room": 5.291820949574644
   }
  ],
  "reminder": false,
@@ -99,8 +132,21 @@
  },
  "herozero": [],
  "index": {
-  "sent": [],
-  "trades": [],
+  "sent": [
+   "BANKNIFTY|PE|63500.0"
+  ],
+  "trades": [
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 63400,
+    "time": "2026-12-16 09:40:00",
+    "entry": 63416.7,
+    "stop": 63580.0,
+    "t1": 63208.35,
+    "next": 63000.0
+   }
+  ],
   "oi0": {
    "NIFTY": {
     "CE25800.0": 4950790,
@@ -122,7 +168,8 @@
     "PE25850.0": 3489980,
     "PE25900.0": 4204395,
     "PE26000.0": 4546035,
-    "PE25000.0": 5642650
+    "PE25000.0": 5642650,
+    "PE25750.0": 3257735
    },
    "BANKNIFTY": {
     "CE64000.0": 1049190,
