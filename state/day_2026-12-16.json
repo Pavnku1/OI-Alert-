@@ -14,6 +14,7 @@
   "E|SAGILITY|PE|44.0",
   "E|SBIN|PE|1100.0",
   "E|UNIONBANK|PE|200.0",
+  "E|VEDL|PE|230.0",
   "E|WAAREEENER|CE|2400.0",
   "N|AMBUJACEM|PE|350.0",
   "N|ANANDRATHI|PE|2400.0",
@@ -258,6 +259,18 @@
    "t1": 917.53,
    "t2": 927.21,
    "room": 3.0585078500921403
+  },
+  {
+   "sym": "VEDL",
+   "side": "PE",
+   "wall": 230.0,
+   "kind": "SCALP",
+   "time": "2026-12-16 12:00:00",
+   "entry": 227.71,
+   "stop": 231.61,
+   "t1": 223.86,
+   "t2": 220.66,
+   "room": 3.508771929824561
   }
  ],
  "reminder": false,
