@@ -1,6 +1,7 @@
 {
  "sent": [
   "A|MAHABANK|PE",
+  "A|RADICO|PE",
   "E|APARINDS|PE|15000.0",
   "E|ETERNAL|CE|410.0",
   "E|FORCEMOT|CE|26000.0",
@@ -22,6 +23,7 @@
   "N|KAYNES|PE|2600.0",
   "N|NESTLEIND|CE|1300.0",
   "N|PIIND|PE|1300.0",
+  "N|POLICYBZR|PE|1180.0",
   "N|RELIANCE|PE|1250.0",
   "N|SBIN|PE|1100.0",
   "N|SIEMENS|CE|3800.0",
@@ -225,6 +227,18 @@
    "oi_base": {
     "30500.0": 6580
    }
+  },
+  {
+   "sym": "RADICO",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-16 11:35:00",
+   "entry": 4253.74,
+   "stop": 4324.53,
+   "t1": 4147.56,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
