@@ -6,6 +6,7 @@
   "E|ETERNAL|CE|410.0",
   "E|FORCEMOT|CE|26000.0",
   "E|GODFRYPHLP|PE|1700.0",
+  "E|GODREJCP|CE|900.0",
   "E|INDIANB|PE|910.0",
   "E|MAXHEALTH|CE|1100.0",
   "E|MUTHOOTFIN|CE|2500.0",
@@ -245,6 +246,18 @@
    "oi_base": {
     "4250.0": 17850
    }
+  },
+  {
+   "sym": "GODREJCP",
+   "side": "CE",
+   "wall": 900.0,
+   "kind": "SCALP",
+   "time": "2026-12-16 11:50:00",
+   "entry": 905.05,
+   "stop": 893.7,
+   "t1": 917.53,
+   "t2": 927.21,
+   "room": 3.0585078500921403
   }
  ],
  "reminder": false,
