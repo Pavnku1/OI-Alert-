@@ -3,12 +3,16 @@
   "E|ABB|CE|7500.0",
   "E|APARINDS|CE|15000.0",
   "E|BSE|PE|4000.0",
+  "E|GODREJPROP|PE|1900.0",
   "E|MARUTI|PE|13500.0",
+  "E|RECLTD|PE|280.0",
   "E|SHRIRAMFIN|PE|880.0",
   "N|ABB|CE|7600.0",
   "N|ATHERENERG|CE|2100.0",
   "N|BANDHANBNK|PE|150.0",
+  "N|ENRIN|CE|3500.0",
   "N|GODREJPROP|CE|1900.0",
+  "N|ICICILIFE|PE|450.0",
   "N|INDUSTOWER|CE|380.0",
   "N|RVNL|PE|180.0",
   "N|SIEMENS|CE|4000.0"
@@ -70,7 +74,10 @@
    "stop": 4028.0,
    "t1": 3880.67,
    "t2": 3811.4,
-   "room": 4.286936508616835
+   "room": 4.286936508616835,
+   "oi_base": {
+    "3950.0": 170400
+   }
   },
   {
    "sym": "MARUTI",
@@ -83,6 +90,30 @@
    "t1": 13183.31,
    "t2": 13039.0,
    "room": 3.021260723610597
+  },
+  {
+   "sym": "RECLTD",
+   "side": "PE",
+   "wall": 280.0,
+   "kind": "RUNNER",
+   "time": "2026-12-17 09:40:00",
+   "entry": 277.72,
+   "stop": 282.8,
+   "t1": 270.1,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "GODREJPROP",
+   "side": "PE",
+   "wall": 1900.0,
+   "kind": "SCALP",
+   "time": "2026-12-17 09:40:00",
+   "entry": 1869.63,
+   "stop": 1913.3,
+   "t1": 1834.81,
+   "t2": 1805.4,
+   "room": 3.851288741316894
   }
  ],
  "reminder": false,
