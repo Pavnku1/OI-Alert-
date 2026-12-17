@@ -5,6 +5,7 @@
   "E|APARINDS|CE|15000.0",
   "E|APLAPOLLO|CE|1600.0",
   "E|BSE|PE|4000.0",
+  "E|COCHINSHIP|PE|1100.0",
   "E|GODREJPROP|PE|1900.0",
   "E|KAYNES|PE|2600.0",
   "E|LAURUSLABS|CE|2700.0",
@@ -139,7 +140,8 @@
    "room": 3.851288741316894,
    "oi_base": {
     "1860.0": 86125,
-    "1840.0": 88075
+    "1840.0": 88075,
+    "1880.0": 79950
    }
   },
   {
@@ -240,6 +242,18 @@
    "t1": 2534.76,
    "t2": 2507.5,
    "room": 3.025601241272302
+  },
+  {
+   "sym": "COCHINSHIP",
+   "side": "PE",
+   "wall": 1100.0,
+   "kind": "RUNNER",
+   "time": "2026-12-17 10:45:00",
+   "entry": 1081.42,
+   "stop": 1111.0,
+   "t1": 1037.04,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
@@ -255,6 +269,7 @@
  "index": {
   "sent": [
    "BANKNIFTY|PE|63000.0",
+   "NIFTY|CE|25600.0",
    "NIFTY|PE|25500.0",
    "NIFTY|PE|25550.0"
   ],
@@ -292,6 +307,16 @@
     "next": 25400.0,
     "oi_warned": true,
     "closed": "stop"
+   },
+   {
+    "name": "NIFTY",
+    "side": "CE",
+    "strike": 25600,
+    "time": "2026-12-17 10:45:00",
+    "entry": 25620.5,
+    "stop": 25570.0,
+    "t1": 25660.25,
+    "next": 25700.0
    }
   ],
   "oi0": {
