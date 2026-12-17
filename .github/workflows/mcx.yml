@@ -9,6 +9,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: mcx
   cancel-in-progress: false
@@ -35,3 +36,12 @@ jobs:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
         run: ./mcx_loop.sh
+      - name: Re-start itself if the market is still open (GitHub schedules arrive hours late)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(TZ=Asia/Kolkata date +%H%M)
+          if [ "$now" -ge 0900 ] && [ "$now" -lt 2320 ]; then
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/mcx.yml/dispatches -f ref=main && echo "re-started"
+          fi
