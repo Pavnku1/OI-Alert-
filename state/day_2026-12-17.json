@@ -11,6 +11,7 @@
   "E|NESTLEIND|PE|1300.0",
   "E|PRESTIGE|PE|1700.0",
   "E|RECLTD|PE|280.0",
+  "E|RVNL|PE|180.0",
   "E|SHRIRAMFIN|PE|880.0",
   "N|ABB|CE|7600.0",
   "N|ADANIENSOL|PE|1300.0",
@@ -212,6 +213,18 @@
    "oi_base": {
     "2740.0": 291550
    }
+  },
+  {
+   "sym": "RVNL",
+   "side": "PE",
+   "wall": 180.0,
+   "kind": "SCALP",
+   "time": "2026-12-17 10:20:00",
+   "entry": 178.62,
+   "stop": 181.26,
+   "t1": 174.31,
+   "t2": 170.51,
+   "room": 4.964224418838736
   }
  ],
  "reminder": false,
