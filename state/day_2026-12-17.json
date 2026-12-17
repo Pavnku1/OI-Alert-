@@ -63,7 +63,8 @@
     "15500.0": 27550
    },
    "t1_hit": true,
-   "oi_warned": true
+   "oi_warned": true,
+   "closed": "stop"
   },
   {
    "sym": "SHRIRAMFIN",
