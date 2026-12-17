@@ -1,6 +1,7 @@
 {
  "sent": [
   "A|SIEMENS|CE",
+  "A|SUPREMEIND|PE",
   "E|ABB|CE|7500.0",
   "E|APARINDS|CE|15000.0",
   "E|APLAPOLLO|CE|1600.0",
@@ -16,6 +17,7 @@
   "E|PRESTIGE|PE|1700.0",
   "E|RECLTD|PE|280.0",
   "E|RVNL|PE|180.0",
+  "E|SHREECEM|PE|23000.0",
   "E|SHRIRAMFIN|PE|880.0",
   "E|SYRMA|CE|1600.0",
   "N|ABB|CE|7600.0",
@@ -312,6 +314,30 @@
     "1660.0": 63700,
     "1640.0": 52000
    }
+  },
+  {
+   "sym": "SUPREMEIND",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-17 11:35:00",
+   "entry": 2878.12,
+   "stop": 2913.11,
+   "t1": 2825.63,
+   "t2": null,
+   "room": null
+  },
+  {
+   "sym": "SHREECEM",
+   "side": "PE",
+   "wall": 23000.0,
+   "kind": "RUNNER",
+   "time": "2026-12-17 11:35:00",
+   "entry": 22877.1,
+   "stop": 23230.0,
+   "t1": 22313.55,
+   "t2": 21815.25,
+   "room": 5.042567125081865
   }
  ],
  "reminder": false,
