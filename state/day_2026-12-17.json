@@ -20,6 +20,7 @@
   "E|SYRMA|CE|1600.0",
   "N|ABB|CE|7600.0",
   "N|ADANIENSOL|PE|1300.0",
+  "N|ANANDRATHI|CE|2500.0",
   "N|ATHERENERG|CE|2100.0",
   "N|BANDHANBNK|PE|150.0",
   "N|ENRIN|CE|3500.0",
@@ -191,7 +192,8 @@
    "oi_base": {
     "1640.0": 305550,
     "1660.0": 265650
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "PRESTIGE",
@@ -291,7 +293,8 @@
    "room": 5.1772576228088285,
    "oi_base": {
     "560.0": 495225
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "SYRMA",
@@ -303,7 +306,10 @@
    "stop": 1584.0,
    "t1": 1665.01,
    "t2": 1694.9,
-   "room": 5.003088326127236
+   "room": 5.003088326127236,
+   "oi_base": {
+    "1660.0": 63700
+   }
   }
  ],
  "reminder": false,
