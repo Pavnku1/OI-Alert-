@@ -11,7 +11,7 @@ Alerts (Telegram):
 import sys
 from datetime import time as dtime, datetime
 
-from common import (MKT_FILTER, MAX_CHG, PAST_MIN, PAST_MAX, IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM, SCALP_ROOM, MAX_ENTRY, MAX_NEAR, NEAR_VOL, DAY_VOL, AIR_MOVE,
+from common import (MAX_VOL, MKT_FILTER, MAX_CHG, PAST_MIN, PAST_MAX, IST, BREAK_VOL, NEAR_PCT, OI_JUMP, REL_STRENGTH, RUNNER_ROOM, SCALP_ROOM, MAX_ENTRY, MAX_NEAR, NEAR_VOL, DAY_VOL, AIR_MOVE,
                     Dhan, bhavcopy, candles, fmt, load, now_ist, save, telegram, walls_from_bhav)
 
 NIFTY = "^NSEI"
@@ -161,7 +161,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             if key in sent or not entries_allowed or now.time() < dtime(9, 25):
                 continue
             past = (C / k - 1) * 100
-            if (pdc * 0.995 < k < C and C > vwap and rel >= REL_STRENGTH and pos >= 0.55 and vol_x >= DAY_VOL
+            if (pdc * 0.995 < k < C and C > vwap and rel >= REL_STRENGTH and pos >= 0.55 and DAY_VOL <= vol_x <= MAX_VOL
                     and mkt_up and chg < MAX_CHG and PAST_MIN <= past <= PAST_MAX):
                 nxt = [x for x in ce_w if x > C * 1.002]
                 n = nxt[0] if nxt else None
@@ -186,7 +186,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             if key in sent or not entries_allowed or now.time() < dtime(9, 25):
                 continue
             past = (1 - C / k) * 100
-            if (C < k < pdc * 1.005 and C < vwap and rel <= -REL_STRENGTH and pos <= 0.45 and vol_x >= DAY_VOL
+            if (C < k < pdc * 1.005 and C < vwap and rel <= -REL_STRENGTH and pos <= 0.45 and DAY_VOL <= vol_x <= MAX_VOL
                     and mkt_dn and chg > -MAX_CHG and PAST_MIN <= past <= PAST_MAX):
                 nxt = [x for x in pe_w if x < C * 0.998]
                 n = nxt[-1] if nxt else None
@@ -213,7 +213,8 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             ce_ = side == "CE"
             walls_ahead = [x for x in (ce_w if ce_ else pe_w) if (x > C if ce_ else x < C)]
             strong = (rel >= AIR_MOVE and C > vwap and pos >= 0.7) if ce_ else (rel <= -AIR_MOVE and C < vwap and pos <= 0.3)
-            if walls_ahead or not strong or vol_x < DAY_VOL or not (mkt_up if ce_ else mkt_dn):
+            if (walls_ahead or not strong or not (DAY_VOL <= vol_x <= MAX_VOL) or abs(chg) >= MAX_CHG
+                    or not (mkt_up if ce_ else mkt_dn)):
                 continue
             last3 = td.iloc[-3:]
             stop = round(max(vwap, last3.h.max()) if not ce_ else min(vwap, last3.l.min()), 2)

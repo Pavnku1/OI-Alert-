@@ -25,7 +25,8 @@ RUNNER_ROOM = 5.0       # next wall >= 5% away (or none) -> RUNNER, hold half wi
 SCALP_ROOM = 3.0        # next wall < 3% away -> TIGHT (not sent). (Was 5% on 14 Dec morning; back to 3% after review: 3 of 4 targets had 3-5% room)
 MKT_FILTER = False      # trade only with Nifty direction (off by Pavan's choice)
 MAX_CHG = 3.0           # 14 Dec review: skip if stock already moved >= 3% on the day at entry (chasing)
-PAST_MIN, PAST_MAX = 0.2, 1.5   # price must be 0.2%..1.5% beyond the broken wall (not just touching, not late)
+PAST_MIN, PAST_MAX = 0.8, 1.5   # 17 Dec review: price 0.8%..1.5% beyond the broken wall (0.8%+ hit target 58% vs 32%)
+MAX_VOL = 3.0           # 17 Dec review: day volume > 3x normal = climax, 0 of 6 hit target -> skip (also for air pocket)
 NEAR_PCT = 0.6          # "taiyaar raho" when price is within 0.6% of a wall
 BREAK_VOL = 1.5         # break candle volume >= 1.5x normal 5-min volume
 REL_STRENGTH = 0.8      # stock must beat (CE) / lag (PE) Nifty by >= 0.8%
