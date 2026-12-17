@@ -322,7 +322,8 @@
     "1640.0": 52000,
     "1680.0": 92625
    },
-   "t1_hit": true
+   "t1_hit": true,
+   "closed": "stop"
   },
   {
    "sym": "SUPREMEIND",
