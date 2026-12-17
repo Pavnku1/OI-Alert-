@@ -6,12 +6,14 @@
   "E|APLAPOLLO|CE|1600.0",
   "E|BSE|PE|4000.0",
   "E|GODREJPROP|PE|1900.0",
+  "E|LAURUSLABS|CE|2700.0",
   "E|MARUTI|PE|13500.0",
   "E|NESTLEIND|PE|1300.0",
   "E|PRESTIGE|PE|1700.0",
   "E|RECLTD|PE|280.0",
   "E|SHRIRAMFIN|PE|880.0",
   "N|ABB|CE|7600.0",
+  "N|ADANIENSOL|PE|1300.0",
   "N|ATHERENERG|CE|2100.0",
   "N|BANDHANBNK|PE|150.0",
   "N|ENRIN|CE|3500.0",
@@ -149,7 +151,8 @@
    "room": null,
    "oi_base": {
     "4050.0": 107275
-   }
+   },
+   "closed": "stop"
   },
   {
    "sym": "NESTLEIND",
@@ -173,7 +176,10 @@
    "stop": 1588.8,
    "t1": 1663.56,
    "t2": 1694.9,
-   "room": 4.718490478869186
+   "room": 4.718490478869186,
+   "oi_base": {
+    "1640.0": 305550
+   }
   },
   {
    "sym": "PRESTIGE",
@@ -185,7 +191,22 @@
    "stop": 1717.0,
    "t1": 1647.35,
    "t2": 1604.8,
-   "room": 5.693739064954051
+   "room": 5.693739064954051,
+   "oi_base": {
+    "1680.0": 33750
+   }
+  },
+  {
+   "sym": "LAURUSLABS",
+   "side": "CE",
+   "wall": 2700.0,
+   "kind": "SCALP",
+   "time": "2026-12-17 10:10:00",
+   "entry": 2712.91,
+   "stop": 2681.1,
+   "t1": 2756.46,
+   "t2": 2791.6,
+   "room": 3.324849658776108
   }
  ],
  "reminder": false,
@@ -193,7 +214,9 @@
   "seen": {},
   "warned": {}
  },
- "herozero": [],
+ "herozero": [
+  "ABB|2026-12-17"
+ ],
  "index": {
   "sent": [
    "BANKNIFTY|PE|63000.0",
