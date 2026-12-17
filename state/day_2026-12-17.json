@@ -16,6 +16,7 @@
   "N|GODREJPROP|CE|1900.0",
   "N|ICICILIFE|PE|450.0",
   "N|INDUSTOWER|CE|380.0",
+  "N|LAURUSLABS|CE|2700.0",
   "N|PRESTIGE|PE|1700.0",
   "N|RVNL|PE|180.0",
   "N|SIEMENS|CE|4000.0"
@@ -35,7 +36,8 @@
    "oi_base": {
     "7700.0": 44250
    },
-   "oi_warned": true
+   "oi_warned": true,
+   "t1_hit": true
   },
   {
    "sym": "APARINDS",
