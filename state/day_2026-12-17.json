@@ -3,10 +3,12 @@
   "A|SIEMENS|CE",
   "E|ABB|CE|7500.0",
   "E|APARINDS|CE|15000.0",
+  "E|APLAPOLLO|CE|1600.0",
   "E|BSE|PE|4000.0",
   "E|GODREJPROP|PE|1900.0",
   "E|MARUTI|PE|13500.0",
   "E|NESTLEIND|PE|1300.0",
+  "E|PRESTIGE|PE|1700.0",
   "E|RECLTD|PE|280.0",
   "E|SHRIRAMFIN|PE|880.0",
   "N|ABB|CE|7600.0",
@@ -43,12 +45,12 @@
    "sym": "APARINDS",
    "side": "CE",
    "wall": 15000.0,
-   "kind": "SCALP",
+   "kind": "RUNNER",
    "time": "2026-12-17 09:25:00",
-   "entry": 15049.03,
-   "stop": 14895.0,
-   "t1": 15274.52,
-   "t2": 15453.5,
+   "entry": 15274.52,
+   "stop": 15274.52,
+   "t1": 15453.5,
+   "t2": 15702.75,
    "room": 3.0996408141545917,
    "oi_base": {
     "15250.0": 3650,
@@ -160,6 +162,30 @@
    "t1": 1257.52,
    "t2": null,
    "room": null
+  },
+  {
+   "sym": "APLAPOLLO",
+   "side": "CE",
+   "wall": 1600.0,
+   "kind": "SCALP",
+   "time": "2026-12-17 10:05:00",
+   "entry": 1627.13,
+   "stop": 1588.8,
+   "t1": 1663.56,
+   "t2": 1694.9,
+   "room": 4.718490478869186
+  },
+  {
+   "sym": "PRESTIGE",
+   "side": "PE",
+   "wall": 1700.0,
+   "kind": "RUNNER",
+   "time": "2026-12-17 10:05:00",
+   "entry": 1694.7,
+   "stop": 1717.0,
+   "t1": 1647.35,
+   "t2": 1604.8,
+   "room": 5.693739064954051
   }
  ],
  "reminder": false,
@@ -171,7 +197,8 @@
  "index": {
   "sent": [
    "BANKNIFTY|PE|63000.0",
-   "NIFTY|PE|25500.0"
+   "NIFTY|PE|25500.0",
+   "NIFTY|PE|25550.0"
   ],
   "trades": [
    {
@@ -195,6 +222,16 @@
     "t1": 62699.05,
     "next": 62500.0,
     "closed": "stop"
+   },
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25500,
+    "time": "2026-12-17 10:05:00",
+    "entry": 25491.15,
+    "stop": 25580.0,
+    "t1": 25445.58,
+    "next": 25400.0
    }
   ],
   "oi0": {
