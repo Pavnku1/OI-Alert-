@@ -33,6 +33,7 @@
   "N|ICICILIFE|PE|450.0",
   "N|INDUSTOWER|CE|380.0",
   "N|LAURUSLABS|CE|2700.0",
+  "N|LUPIN|CE|2200.0",
   "N|PRESTIGE|PE|1700.0",
   "N|RVNL|PE|180.0",
   "N|SIEMENS|CE|4000.0",
@@ -288,7 +289,8 @@
     "2120.0": 85500,
     "2100.0": 468375
    },
-   "oi_warned": true
+   "oi_warned": true,
+   "t1_hit": true
   },
   {
    "sym": "KPITTECH",
@@ -398,6 +400,7 @@
  ],
  "index": {
   "sent": [
+   "BANKNIFTY|CE|63500.0",
    "BANKNIFTY|PE|63000.0",
    "NIFTY|CE|25600.0",
    "NIFTY|PE|25500.0",
@@ -448,6 +451,16 @@
     "t1": 25660.25,
     "next": 25700.0,
     "closed": "stop"
+   },
+   {
+    "name": "BANKNIFTY",
+    "side": "CE",
+    "strike": 63600,
+    "time": "2026-12-17 13:40:00",
+    "entry": 63587.45,
+    "stop": 63420.0,
+    "t1": 63793.72,
+    "next": 64000.0
    }
   ],
   "oi0": {
