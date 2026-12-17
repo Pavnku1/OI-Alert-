@@ -6,6 +6,7 @@
   "E|APLAPOLLO|CE|1600.0",
   "E|BSE|PE|4000.0",
   "E|GODREJPROP|PE|1900.0",
+  "E|KAYNES|PE|2600.0",
   "E|LAURUSLABS|CE|2700.0",
   "E|MARUTI|PE|13500.0",
   "E|NESTLEIND|PE|1300.0",
@@ -225,6 +226,18 @@
    "t1": 174.31,
    "t2": 170.51,
    "room": 4.964224418838736
+  },
+  {
+   "sym": "KAYNES",
+   "side": "PE",
+   "wall": 2600.0,
+   "kind": "SCALP",
+   "time": "2026-12-17 10:30:00",
+   "entry": 2569.53,
+   "stop": 2618.2,
+   "t1": 2534.76,
+   "t2": 2507.5,
+   "room": 3.025601241272302
   }
  ],
  "reminder": false,
@@ -234,7 +247,8 @@
  },
  "herozero": [
   "ABB|2026-12-17",
-  "BSE|2026-12-17"
+  "BSE|2026-12-17",
+  "SIEMENS|2026-12-17"
  ],
  "index": {
   "sent": [
@@ -274,7 +288,8 @@
     "stop": 25580.0,
     "t1": 25445.58,
     "next": 25400.0,
-    "oi_warned": true
+    "oi_warned": true,
+    "closed": "stop"
    }
   ],
   "oi0": {
