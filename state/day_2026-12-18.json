@@ -2,6 +2,7 @@
  "sent": [
   "E|COLPAL|PE|1700.0",
   "E|NAUKRI|PE|1260.0",
+  "E|POLICYBZR|PE|1200.0",
   "E|SUNPHARMA|CE|2080.0",
   "E|SWIGGY|CE|210.0",
   "N|CDSL|PE|1400.0",
@@ -68,6 +69,18 @@
    "oi_base": {
     "2120.0": 493500
    }
+  },
+  {
+   "sym": "POLICYBZR",
+   "side": "PE",
+   "wall": 1200.0,
+   "kind": "RUNNER",
+   "time": "2026-12-18 09:55:00",
+   "entry": 1188.11,
+   "stop": 1212.0,
+   "t1": 1144.06,
+   "t2": 1103.3,
+   "room": 7.508622312436353
   }
  ],
  "reminder": false,
