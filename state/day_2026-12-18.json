@@ -8,6 +8,7 @@
   "E|POLICYBZR|PE|1200.0",
   "E|SUNPHARMA|CE|2080.0",
   "E|SWIGGY|CE|210.0",
+  "E|UNOMINDA|PE|1400.0",
   "N|ATHERENERG|CE|2200.0",
   "N|BRITANNIA|PE|4800.0",
   "N|BSE|CE|4200.0",
@@ -16,6 +17,7 @@
   "N|KALYANKJIL|CE|720.0",
   "N|KALYANKJIL|PE|700.0",
   "N|MFSL|CE|1440.0",
+  "N|MUTHOOTFIN|CE|2500.0",
   "N|POLICYBZR|PE|1200.0",
   "N|SAGILITY|PE|43.0"
  ],
@@ -134,6 +136,18 @@
    "t1": 2001.15,
    "t2": null,
    "room": null
+  },
+  {
+   "sym": "UNOMINDA",
+   "side": "PE",
+   "wall": 1400.0,
+   "kind": "RUNNER",
+   "time": "2026-12-18 11:15:00",
+   "entry": 1384.91,
+   "stop": 1414.0,
+   "t1": 1341.28,
+   "t2": null,
+   "room": null
   }
  ],
  "reminder": false,
@@ -187,7 +201,8 @@
     "PE25650.0": 6054165,
     "CE26500.0": 13956410,
     "CE25750.0": 7321990,
-    "PE25800.0": 6478940
+    "PE25800.0": 6478940,
+    "PE25750.0": 6695585
    },
    "BANKNIFTY": {
     "CE63500.0": 648300,
