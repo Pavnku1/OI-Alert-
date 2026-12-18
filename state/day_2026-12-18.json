@@ -68,7 +68,8 @@
    "room": null,
    "oi_base": {
     "2120.0": 493500
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "POLICYBZR",
