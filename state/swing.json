@@ -1,0 +1,29 @@
+{
+ "open": [
+  {
+   "sym": "SUNPHARMA",
+   "date": "2026-12-14",
+   "entry": 1980.7,
+   "stop": 1980.7,
+   "target": 2178.77,
+   "be": true
+  },
+  {
+   "sym": "LT",
+   "date": "2026-12-15",
+   "entry": 4240.1,
+   "stop": 4028.1,
+   "target": 4664.11
+  }
+ ],
+ "closed": [
+  {
+   "sym": "HCLTECH",
+   "date": "2026-12-09",
+   "entry": 1600.2,
+   "stop": 1520.19,
+   "target": 1760.22,
+   "result": "stop"
+  }
+ ]
+}

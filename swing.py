@@ -1,0 +1,95 @@
+"""3:10 PM SWING scan on Telegram (same rules as the emailed '3:20 Swing Scan', backtested 2015-2026 on Nifty-50 names).
+BUY: market filter ON (Nifty > 200-SMA and > close 20 days ago) AND price > highest close of prior 20 days AND
+price > 200-SMA AND 50-EMA > 200-SMA AND volume so far >= 1.7x 20-day avg AND close in top 40% of day's range.
+Levels: stop -5%, breakeven at +5% (stop -> entry), target +10%, time exit 60 trading days.
+Also tracks every open swing pick (state/swing.json) and reports target / stop / breakeven hits."""
+import time
+from datetime import time as dtime
+from common import _yahoo, fmt, load, save
+
+UNIVERSE = ("RELIANCE TCS HDFCBANK ICICIBANK INFY HINDUNILVR ITC SBIN BHARTIARTL KOTAKBANK LT AXISBANK ASIANPAINT MARUTI "
+            "SUNPHARMA TITAN ULTRACEMCO BAJFINANCE NESTLEIND WIPRO HCLTECH POWERGRID NTPC ONGC TATASTEEL JSWSTEEL M&M "
+            "ADANIPORTS COALINDIA GRASIM TECHM INDUSINDBK DRREDDY CIPLA EICHERMOT BRITANNIA HEROMOTOCO BAJAJ-AUTO DIVISLAB "
+            "APOLLOHOSP TMPV HINDALCO BPCL SBILIFE HDFCLIFE TATACONSUM BAJAJFINSV SHRIRAMFIN TRENT BEL").split()
+
+
+def run(now, st, msgs):
+    sw = st.setdefault("swing", {})
+    if sw.get("sent") or not (dtime(15, 8) <= now.time() <= dtime(15, 25)):
+        return
+    sw["sent"] = True
+    book = load("swing.json", {"open": [], "closed": []})
+    today = now.date()
+    n = _yahoo("^NSEI", "2y", "1d")
+    mkt_on, ntxt = False, "Nifty data nahi mila"
+    if n is not None and len(n) > 210:
+        c = n.c
+        sma200 = c.iloc[-201:-1].mean()
+        mkt_on = c.iloc[-1] > sma200 and c.iloc[-1] > c.iloc[-21]
+        ntxt = (f"Nifty {fmt(c.iloc[-1])} | 200 DMA {fmt(sma200)} | 20 din {(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f}% | "
+                f"filter {'ON ✅' if mkt_on else 'OFF ❌'}")
+    buys, warns, px = [], [], {}
+    for s in UNIVERSE:
+        d = _yahoo(s, "2y", "1d")
+        time.sleep(0.2)
+        if d is None or len(d) < 210 or d.t.iloc[-1].date() != today:
+            continue
+        x, prev = d.iloc[-1], d.iloc[:-1]
+        px[s] = (x.h, x.l, x.c)
+        sma200 = prev.c.iloc[-200:].mean()
+        ema50 = prev.c.ewm(span=50).mean().iloc[-1]
+        volx = x.v / max(prev.v.iloc[-20:].mean(), 1)
+        pos = (x.c - x.l) / max(x.h - x.l, 1e-9)
+        if x.c > prev.c.iloc[-20:].max() and x.c > sma200 and ema50 > sma200 and volx >= 1.7 and pos >= 0.6:
+            buys.append((volx, s, x.c))
+        if x.c < prev.c.iloc[-20:].min() and x.c < sma200 and ema50 < sma200 and volx >= 1.7 and pos <= 0.4:
+            warns.append((volx, s, x.c, prev.c.iloc[-20:].min()))
+    # ---- update open swing picks
+    upd, keep = [], []
+    for t in book["open"]:
+        if t["sym"] not in px:
+            keep.append(t); continue
+        h, l, c = px[t["sym"]]
+        t["days"] = t.get("days", 0) + 1
+        if h >= t["target"]:
+            upd.append(f"🎯 {t['sym']} — TARGET {fmt(t['target'])} hit (+10%), entry {fmt(t['entry'])} ({t['date']})")
+            book["closed"].append(dict(t, result="target")); continue
+        if l <= t["stop"]:
+            r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit (−5%)"
+            upd.append(f"🛑 {t['sym']} — {r}, entry {fmt(t['entry'])} ({t['date']})")
+            book["closed"].append(dict(t, result="be" if t.get("be") else "stop")); continue
+        if not t.get("be") and h >= t["entry"] * 1.05:
+            t["be"], t["stop"] = True, t["entry"]
+            upd.append(f"🔒 {t['sym']} — +5% chhua: ab SL = entry {fmt(t['entry'])} (no-loss trade)")
+        if t["days"] >= 60:
+            upd.append(f"⏰ {t['sym']} — 60 din poore, {fmt(c)} pe bahar ({(c/t['entry']-1)*100:+.1f}%)")
+            book["closed"].append(dict(t, result="time")); continue
+        keep.append(t)
+    book["open"] = keep
+    lines = ["📊 SWING SCAN (3:10 PM) — 1 se 60 din ke liye", ntxt]
+    buys.sort(reverse=True)
+    if mkt_on and buys:
+        lines.append("\n🟢 BUY (breakout):")
+        for vx, s, c in buys[:5]:
+            lines.append(f"• {s} — {fmt(c)} · volume {vx:.1f}x\n  SL {fmt(c*0.95)} (−5%) · +5% pe SL entry pe · Target {fmt(c*1.10)} (+10%)\n"
+                         f"  ₹10k mein {int(10000 // c)} share")
+            if not any(t["sym"] == s for t in book["open"]):
+                book["open"].append({"sym": s, "date": str(today), "entry": round(float(c), 2), "stop": round(float(c) * 0.95, 2),
+                                     "target": round(float(c) * 1.10, 2)})
+    elif not mkt_on:
+        lines.append("\nMarket filter OFF — aaj koi naya BUY nahi.")
+    else:
+        lines.append("\nAaj koi BUY setup nahi — intezaar bhi ek trade hai.")
+    if warns:
+        lines.append("\n⚠️ Breakdown warning (naya BUY mat lo, short signal NAHI):")
+        for vx, s, c, lo in sorted(warns, reverse=True)[:5]:
+            lines.append(f"• {s} — {fmt(c)} · 20-din low {fmt(lo)} toda · volume {vx:.1f}x")
+    if upd:
+        lines.append("\n📌 Purane swing trades:")
+        lines += upd
+    if book["open"]:
+        lines.append("\nKhule swing trades: " + ", ".join(f"{t['sym']} ({fmt(t['entry'])}{', SL=entry' if t.get('be') else ''})"
+                                                       for t in book["open"]))
+    lines.append("\nBacktest: 10 mein ~4 target, ~6 stop — phir bhi plus (jeet haar se dugni). Stop-loss zaroori.\nYe financial advice nahi hai.")
+    save("swing.json", book)
+    msgs.append("\n".join(lines))

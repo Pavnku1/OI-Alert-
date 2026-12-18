@@ -338,6 +338,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     except Exception as e:
         print("btst error:", repr(e)[:200])
     try:
+        import swing
+        swing.run(now, st, msgs)
+    except Exception as e:
+        print("swing error:", repr(e)[:200])
+    try:
         import chartscan
         chartscan.run_live(now, data, W, st, msgs, dhan, split_days, today)
     except Exception as e:
