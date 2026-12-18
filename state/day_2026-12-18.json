@@ -216,7 +216,8 @@
    "level": 1096.6,
    "confirmed": true,
    "oi_base": {
-    "1080.0": 63050
+    "1080.0": 63050,
+    "1100.0": 130000
    }
   }
  ],
@@ -226,7 +227,8 @@
   "warned": {}
  },
  "herozero": [
-  "KALYANKJIL|2026-12-18"
+  "KALYANKJIL|2026-12-18",
+  "PNBHOUSING|2026-12-18"
  ],
  "index": {
   "sent": [
