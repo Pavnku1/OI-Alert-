@@ -339,7 +339,9 @@
   },
   "pending": []
  },
- "btst": {},
+ "btst": {
+  "sent": true
+ },
  "chart": {},
  "pending": [],
  "swing": {
