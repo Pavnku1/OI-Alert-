@@ -1,6 +1,7 @@
 {
  "sent": [
   "A|ATHERENERG|CE",
+  "E|AUROPHARMA|CE|1920.0",
   "E|COLPAL|PE|1700.0",
   "E|NAUKRI|PE|1260.0",
   "E|PHOENIXLTD|PE|2300.0",
@@ -90,7 +91,8 @@
    "t2": 1103.3,
    "room": 7.508622312436353,
    "oi_base": {
-    "1180.0": 323050
+    "1180.0": 323050,
+    "1160.0": 225400
    }
   },
   {
@@ -114,6 +116,21 @@
    "entry": 2218.22,
    "stop": 2177.47,
    "t1": 2279.34,
+   "t2": null,
+   "room": null,
+   "oi_base": {
+    "2240.0": 67500
+   }
+  },
+  {
+   "sym": "AUROPHARMA",
+   "side": "CE",
+   "wall": 1920.0,
+   "kind": "RUNNER",
+   "time": "2026-12-18 10:55:00",
+   "entry": 1940.94,
+   "stop": 1900.8,
+   "t1": 2001.15,
    "t2": null,
    "room": null
   }
