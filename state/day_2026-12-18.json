@@ -21,6 +21,7 @@
   "N|FORCEMOT|PE|25000.0",
   "N|HINDZINC|PE|540.0",
   "N|IDEA|PE|11.0",
+  "N|JINDALSTEL|PE|1100.0",
   "N|JIOFIN|PE|210.0",
   "N|KALYANKJIL|CE|720.0",
   "N|KALYANKJIL|PE|700.0",
@@ -213,7 +214,10 @@
    "t2": null,
    "room": null,
    "level": 1096.6,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1080.0": 63050
+   }
   }
  ],
  "reminder": false,
