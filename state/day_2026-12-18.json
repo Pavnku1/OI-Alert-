@@ -200,6 +200,20 @@
     "2240.0": 324275,
     "2260.0": 238000
    }
+  },
+  {
+   "sym": "PNBHOUSING",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-18 12:55:00",
+   "entry": 1096.5,
+   "stop": 1106.68,
+   "t1": 1081.49,
+   "t2": null,
+   "room": null,
+   "level": 1096.6,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -304,23 +318,6 @@
  },
  "btst": {},
  "chart": {},
- "pending": [
-  {
-   "trade": {
-    "sym": "PNBHOUSING",
-    "side": "PE",
-    "wall": null,
-    "kind": "RUNNER",
-    "time": "2026-12-18 12:45:00",
-    "entry": 1096.6,
-    "stop": 1106.68,
-    "t1": 1081.49,
-    "t2": null,
-    "room": null
-   },
-   "breached": "Koi wall nahi (air pocket)",
-   "next": "Nahi (runner, trail karo)"
-  }
- ],
+ "pending": [],
  "swing": {}
 }
