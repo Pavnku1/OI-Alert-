@@ -9,6 +9,7 @@
   "E|SUNPHARMA|CE|2080.0",
   "E|SWIGGY|CE|210.0",
   "E|UNOMINDA|PE|1400.0",
+  "N|ALKEM|CE|5400.0",
   "N|ATHERENERG|CE|2200.0",
   "N|BRITANNIA|PE|4800.0",
   "N|BSE|CE|4200.0",
@@ -135,7 +136,10 @@
    "stop": 1900.8,
    "t1": 2001.15,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "1960.0": 183700
+   }
   },
   {
    "sym": "UNOMINDA",
@@ -147,7 +151,10 @@
    "stop": 1414.0,
    "t1": 1341.28,
    "t2": null,
-   "room": null
+   "room": null,
+   "oi_base": {
+    "1380.0": 103950
+   }
   }
  ],
  "reminder": false,
