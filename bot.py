@@ -292,6 +292,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         btst.run(now, data, W, st, msgs, split_days, today, nchg)
     except Exception as e:
         print("btst error:", repr(e)[:200])
+    try:
+        import chartscan
+        chartscan.run_live(now, data, W, st, msgs, dhan, split_days, today)
+    except Exception as e:
+        print("chartscan error:", repr(e)[:200])
 
     if now.time() >= dtime(15, 10) and not st["reminder"]:
         st["reminder"] = True

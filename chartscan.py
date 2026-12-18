@@ -79,7 +79,67 @@ def run(today):
     telegram("\n".join(lines))
 
 
+def run_live(now, data, W, st, msgs, dhan, split_days, today):
+    """Same list at ~3:25 PM from live data. Futures-OI is not available intraday, so the OI check uses
+    Dhan's live option chain vs yesterday's bhavcopy: call writers leaving near price and/or put writing below."""
+    c = st.setdefault("chart", {})
+    if c.get("sent") or not (dtime(15, 20) <= now.time() <= dtime(15, 29)):
+        return
+    c["sent"] = True
+    picks = []
+    for s in W:
+        if s not in data:
+            continue
+        td, pv = split_days(data[s], today)
+        if len(td) < 30 or pv.empty:
+            continue
+        C, H, L, O = td.c.iloc[-1], td.h.max(), td.l.min(), td.o.iloc[0]
+        pos = (C - L) / max(H - L, 1e-9)
+        if pos < 0.75 or C <= pv.c.iloc[-1]:
+            continue
+        d = _yahoo(s, "1y", "1d")
+        time.sleep(0.3)
+        if d is None or len(d) < 60:
+            continue
+        d = d[d.t.dt.date < today].reset_index(drop=True)
+        p = d.iloc[-1]
+        hh50, hh250 = d.iloc[-50:].h.max(), d.h.max()
+        volx = td.v.sum() / max(d.v.iloc[-20:].mean() * 0.95, 1)
+        if not (C > hh50 and volx >= 1.5):
+            continue
+        gap = L > p.h
+        y_ce, y_pe = W[s]["ce"], W[s]["pe"]
+        ce_dn = pe_up = None
+        live = dhan.chain(s, W[s]["expiry"]) if dhan is not None and dhan.ok else None
+        if live:
+            lo, hi = C * 0.95, C * 1.05
+            yce = y_ce[(y_ce.StrkPric >= C) & (y_ce.StrkPric <= hi)].set_index("StrkPric").OpnIntrst
+            ype = y_pe[(y_pe.StrkPric <= C) & (y_pe.StrkPric >= lo)].set_index("StrkPric").OpnIntrst
+            ce_now = sum(live.get(k, (0, 0))[0] for k in yce.index); pe_now = sum(live.get(k, (0, 0))[1] for k in ype.index)
+            ce_dn = (ce_now / max(yce.sum(), 1) - 1) * 100
+            pe_up = (pe_now / max(ype.sum(), 1) - 1) * 100
+        oi_ok = (ce_dn is not None and ce_dn < 0 and pe_up > 0)
+        if not (gap or oi_ok):
+            continue
+        nxt = [k for k in W[s]["ce_walls"] if k > C]
+        score = (2 if gap else 0) + (1 if oi_ok else 0) + min(volx, 4) / 4
+        picks.append((score, s, C, hh50, hh250, volx, ce_dn, pe_up, gap, nxt[0] if nxt else None,
+                      candle_words(O, H, L, C, p.o, p.h, p.l, p.c)))
+    picks.sort(key=lambda r: -r[0])
+    if not picks:
+        msgs.append("📈 CHART + OI BREAKOUT (3:25) — aaj koi saaf breakout nahi mila.")
+        return
+    lines = [f"📈 CHART + OI BREAKOUT LIST — {today:%d %b}, 3:25 PM"]
+    for _, s, C, hh50, hh250, volx, ce_dn, pe_up, gap, n, cw in picks[:MAX_LIST]:
+        lvl, lv = ("52-week high", hh250) if C > hh250 else ("50-din high", hh50)
+        oi = (f"Call OI {ce_dn:+.0f}% (writers hat rahe) · Put OI {pe_up:+.0f}%" if ce_dn is not None else "Live OI nahi mila")
+        lines.append(f"\n• {s} — {fmt(C)}\n  {lvl} {fmt(lv)} toda · volume {volx:.1f}x\n  Candle: {cw}\n  OI: {oi}\n"
+                     f"  Next CE wall: {fmt(n) if n else 'Nahi'} · SL: {fmt(lv)} ke neeche close")
+    lines.append("\nGap-up breakout sabse majboot (backtest: 70% 5 din mein upar). Carry sirf chhoti quantity mein.\n"
+                 "Breakdown wale stock backtest mein zyada tar wapas uthe, isliye PE list nahi.\nYe financial advice nahi hai.")
+    msgs.append("\n".join(lines))
+
+
 if __name__ == "__main__":
     now = datetime.now(IST).replace(tzinfo=None)
-    if now.weekday() < 5 and now.time() >= dtime(18, 40):
-        run(now.date())
+    pass   # evening run replaced by run_live() at 3:25 PM inside bot.py (Pavan's choice, 18 Dec)
