@@ -1,6 +1,7 @@
 {
  "sent": [
   "E|COLPAL|PE|1700.0",
+  "E|NAUKRI|PE|1260.0",
   "E|SWIGGY|CE|210.0",
   "N|CDSL|PE|1400.0",
   "N|FORCEMOT|PE|25000.0",
@@ -33,8 +34,21 @@
    "t2": null,
    "room": null,
    "oi_base": {
-    "1680.0": 55550
+    "1680.0": 55550,
+    "1660.0": 60225
    }
+  },
+  {
+   "sym": "NAUKRI",
+   "side": "PE",
+   "wall": 1260.0,
+   "kind": "SCALP",
+   "time": "2026-12-18 09:40:00",
+   "entry": 1244.05,
+   "stop": 1268.82,
+   "t1": 1222.03,
+   "t2": 1203.6,
+   "room": 3.6454170165463373
   }
  ],
  "reminder": false,
