@@ -1,6 +1,7 @@
 {
  "sent": [
   "A|ATHERENERG|CE",
+  "A|PNBHOUSING|PE",
   "E|AUROPHARMA|CE|1920.0",
   "E|COLPAL|PE|1700.0",
   "E|LUPIN|CE|2200.0",
@@ -164,7 +165,8 @@
    "t2": null,
    "room": null,
    "oi_base": {
-    "1380.0": 103950
+    "1380.0": 103950,
+    "1360.0": 90750
    }
   },
   {
@@ -302,6 +304,23 @@
  },
  "btst": {},
  "chart": {},
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "PNBHOUSING",
+    "side": "PE",
+    "wall": null,
+    "kind": "RUNNER",
+    "time": "2026-12-18 12:45:00",
+    "entry": 1096.6,
+    "stop": 1106.68,
+    "t1": 1081.49,
+    "t2": null,
+    "room": null
+   },
+   "breached": "Koi wall nahi (air pocket)",
+   "next": "Nahi (runner, trail karo)"
+  }
+ ],
  "swing": {}
 }
