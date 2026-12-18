@@ -28,9 +28,12 @@ jobs:
           git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
           start=$(date +%s)
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
-            python crypto_paper.py || echo "crypto error (continuing)"
-            git add state/crypto*.json
-            git diff --cached --quiet || (git commit -qm "crypto paper $(date -u +%F-%H%M)" && git pull -q --rebase origin main && git push -q origin HEAD:main) || echo "push failed"
-            now=$(date +%s); sleep $(( (now/900 + 1)*900 + 120 - now ))
+            ./watchdog.sh || true
+            if [ $(( 10#$(date -u +%M) % 15 )) -lt 5 ]; then
+              python crypto_paper.py || echo "crypto error (continuing)"
+              git add state/crypto*.json
+              git diff --cached --quiet || (git commit -qm "crypto paper $(date -u +%F-%H%M)" && git pull -q --rebase origin main && git push -q origin HEAD:main) || echo "push failed"
+            fi
+            now=$(date +%s); sleep $(( (now/300 + 1)*300 + 60 - now ))
           done
           gh api -X POST repos/${{ github.repository }}/actions/workflows/crypto.yml/dispatches -f ref=main || echo "re-start failed"
