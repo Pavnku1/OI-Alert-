@@ -124,6 +124,32 @@ def run(now, data, bh, today, st, msgs, dhan=None):
             for k in pw:
                 oi0.setdefault(f"PE{k}", int(pe[k]))
 
+        # ---- confirm pending signal: a closed 5-min candle beyond the entry level -> BUY call now
+        keep = []
+        for p in ix.get("pending", []):
+            if p["name"] != name:
+                keep.append(p); continue
+            up_ = p["side"] == "CE"
+            aft = td[td.t > datetime.fromisoformat(p["time"])]
+            done = False
+            for i, (_, b) in enumerate(aft.iterrows()):
+                if ((b.l <= p["stop"]) if up_ else (b.h >= p["stop"])) or b.t.time() > dtime(14, 50) or \
+                   ((b.c >= p["entry"] + (p["t1"] - p["entry"]) * 0.5) if up_ else (b.c <= p["entry"] - (p["entry"] - p["t1"]) * 0.5)):
+                    done = True; break
+                if (b.c > p["entry"]) if up_ else (b.c < p["entry"]):
+                    done = True
+                    if i >= len(aft) - 2 and not any(t["name"] == name and not t.get("closed") for t in ix["trades"]):
+                        ix["trades"].append({"name": name, "side": p["side"], "strike": p["strike"], "time": str(b.t),
+                                             "entry": round(float(b.c), 2), "stop": p["stop"], "t1": p["t1"], "next": p["next"]})
+                        m = card(p["side"], name, p["strike"], p["expiry"], p["oi_txt"], float(b.c), p["t1"], p["next"], p["stop"])
+                        m = m.replace("\n", "  (ab lo ✅)\n", 1).replace(f"Entry: {'above' if up_ else 'below'} {fmt(float(b.c))}",
+                              f"Entry: {fmt(float(b.c))} — 5-min candle {fmt(p['entry'])} ke {'upar' if up_ else 'neeche'} band hui")
+                        msgs.append(m)
+                    break
+            if not done and len(aft) < 6:
+                keep.append(p)
+        ix["pending"] = keep
+
         # ---- manage open trade
         for tr in ix["trades"]:
             if tr["name"] != name or tr.get("closed"):
@@ -198,8 +224,9 @@ def run(now, data, bh, today, st, msgs, dhan=None):
             strike = round(C / cfg["step"]) * cfg["step"]
             oi_txt = f"{fmt(k)} {side} ({(ce if up else pe)[k] / 1e5:.1f}L{', live' if W['live'] else ''})"
             sent.add(key)
-            ix["trades"].append({"name": name, "side": side, "strike": strike, "time": str(bar.t), "entry": round(entry, 2),
-                                 "stop": round(sl, 2), "t1": round(t1, 2), "next": n})
-            msgs.append(card(side, name, strike, W["expiry"], oi_txt, entry, t1, n, sl))
+            # 18 Dec: park as pending; BUY call only after a 5-min close beyond the entry level
+            ix.setdefault("pending", []).append({"name": name, "side": side, "strike": strike, "time": str(bar.t),
+                                                 "entry": round(entry, 2), "stop": round(sl, 2), "t1": round(t1, 2), "next": n,
+                                                 "expiry": W["expiry"], "oi_txt": oi_txt})
             break
     ix["sent"] = sorted(sent)

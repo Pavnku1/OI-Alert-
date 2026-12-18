@@ -35,6 +35,44 @@ def card(side, s, breached, entry, target, nxt, sl):
             f"SL: {fmt(sl)}")
 
 
+def confirm_pending(st, data, today, msgs, max_bars=6):
+    """Send the BUY call only when a closed 5-min candle closes beyond the entry level.
+    Pending expires after `max_bars` candles, or if price hits the SL / reaches half-way to target first."""
+    keep = []
+    for p in st.get("pending", []):
+        tr = p["trade"]
+        df = data.get(tr["sym"])
+        if df is None:
+            keep.append(p); continue
+        td = df[df.t.dt.date == today]
+        after = td[td.t > datetime.fromisoformat(tr["time"])]
+        if after.empty:
+            keep.append(p); continue
+        ce = tr["side"] == "CE"
+        lvl = tr["entry"]
+        for i, (_, b) in enumerate(after.iterrows()):
+            hit_sl = (b.l <= tr["stop"]) if ce else (b.h >= tr["stop"])
+            too_far = (b.c >= lvl + (tr["t1"] - lvl) * 0.5) if ce else (b.c <= lvl - (lvl - tr["t1"]) * 0.5)
+            if hit_sl or too_far or b.t.time() > dtime(14, 50):
+                break                                            # fake breakout or already ran -> drop silently
+            if (b.c > lvl) if ce else (b.c < lvl):
+                if i < len(after) - 2:                           # confirmation is stale (missed scan) -> drop
+                    break
+                t = dict(tr, entry=round(float(b.c), 2), time=str(b.t), level=lvl, confirmed=True)
+                st["trades"].append(t)
+                msgs.append(f"{'🟢' if ce else '🔴'} BUY {tr['side']} — {tr['sym']}  (ab lo ✅)\n"
+                            f"Breached OI: {p['breached']}\n"
+                            f"Entry: {fmt(b.c)} — 5-min candle {fmt(lvl)} ke {'upar' if ce else 'neeche'} band hui\n"
+                            f"Target: {fmt(tr['t1'])}\n"
+                            f"Next OI wall: {p['next']}\n"
+                            f"SL: {fmt(tr['stop'])}")
+                break
+        else:
+            if len(after) < max_bars:
+                keep.append(p)                                   # still waiting for a close beyond the level
+    st["pending"] = keep
+
+
 def split_days(df, today):
     td = df[df.t.dt.date == today].reset_index(drop=True)
     pv = df[df.t.dt.date < today]
@@ -253,14 +291,21 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                                 f"Alert lagao: {fmt(k * 0.998)}\n"
                                 f"Next OI wall: {fmt(nxt[-1]) if nxt else 'Nahi'}"))
 
+    confirm_pending(st, data, today, msgs)
     open_now = {(t["sym"], t["side"]) for t in st["trades"] if not t.get("closed")}
     ent = [e for e in ent if (e[2]["sym"], e[2]["side"]) not in open_now]
     seen = set()                                   # one alert per stock+side per scan (AIR and ENTRY can both fire)
     ent = [e for e in sorted(ent, key=lambda x: -x[0]) if not ((e[2]["sym"], e[2]["side"]) in seen or seen.add((e[2]["sym"], e[2]["side"])))]
+    # 18 Dec (Pavan): no BUY message at the signal. The signal is parked as PENDING and the BUY call goes out
+    # only when a 5-min candle CLOSES beyond the entry level (backtest: same targets, SL 9 -> 5).
+    pend = st.setdefault("pending", [])
+    busy = {(p["trade"]["sym"], p["trade"]["side"]) for p in pend}
     for score, key, trade, m in sorted(ent, key=lambda x: -x[0])[:MAX_ENTRY]:
         sent.add(key)
-        st["trades"].append(trade)
-        msgs.append(m)
+        if (trade["sym"], trade["side"]) in busy:
+            continue
+        pend.append({"trade": trade, "breached": m.split("\n")[1].replace("Breached OI: ", ""),
+                     "next": m.split("\n")[4].replace("Next OI wall: ", "")})
     for score, key, m in sorted(near, key=lambda x: -x[0])[:MAX_NEAR]:
         sent.add(key)
         msgs.append(m)
