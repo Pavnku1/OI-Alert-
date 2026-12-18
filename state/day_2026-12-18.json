@@ -133,7 +133,8 @@
    "oi_base": {
     "2240.0": 67500
    },
-   "oi_warned": true
+   "oi_warned": true,
+   "closed": "stop"
   },
   {
    "sym": "AUROPHARMA",
