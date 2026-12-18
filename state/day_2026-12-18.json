@@ -244,7 +244,8 @@
  },
  "herozero": [
   "KALYANKJIL|2026-12-18",
-  "PNBHOUSING|2026-12-18"
+  "PNBHOUSING|2026-12-18",
+  "SWIGGY|2026-12-18"
  ],
  "index": {
   "sent": [
@@ -342,7 +343,9 @@
  "btst": {
   "sent": true
  },
- "chart": {},
+ "chart": {
+  "sent": true
+ },
  "pending": [],
  "swing": {
   "sent": true
