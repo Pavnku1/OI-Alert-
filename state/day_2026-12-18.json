@@ -130,7 +130,10 @@
    "stop": 2316.1,
    "t1": 2238.91,
    "t2": 2206.6,
-   "room": 3.5130079481416665
+   "room": 3.5130079481416665,
+   "oi_base": {
+    "2260.0": 16800
+   }
   },
   {
    "sym": "ATHERENERG",
@@ -234,7 +237,7 @@
    "closed": "stop"
   }
  ],
- "reminder": false,
+ "reminder": true,
  "mypos": {
   "seen": {},
   "warned": {}
@@ -339,5 +342,7 @@
  "btst": {},
  "chart": {},
  "pending": [],
- "swing": {}
+ "swing": {
+  "sent": true
+ }
 }
