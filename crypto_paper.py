@@ -23,7 +23,8 @@ START_EQ = 2000.0
 # two paper books run side by side: slow daily trend (few trades) and 4-hour trend (more trades, bigger swings)
 BOOKS = {
     "DAILY": {"bar": "1Dutc", "N": 30, "X": 15, "file": "crypto.json", "unit": "din", "tag": ""},
-    "4H":    {"bar": "4H", "N": 20, "X": 10, "file": "crypto_4h.json", "unit": "candle (4h)", "tag": " [4H]"},
+    # 20 Dec: Pavan switched the 4-hour book to 2-hour candles (4H record kept in state/crypto_4h.json)
+    "2H":    {"bar": "2H", "N": 20, "X": 10, "file": "crypto_2h.json", "unit": "candle (2h)", "tag": " [2H]", "hours": 2},
 }
 
 
@@ -108,7 +109,7 @@ def run_book(name, b):
                     sl = e - ATRK * float(last.atr) * s
                     qty = min(st["eq"] * RISK / abs(e - sl), st["eq"] * MAXLEV / e)
                     st["eq"] -= qty * e * COST
-                    st["pos"][k] = {"side": s, "e": e, "sl": sl, "qty": qty, "t": str(last.t), "checked": str(last.t + (pd.Timedelta(days=1) if b["bar"] == "1Dutc" else pd.Timedelta(hours=4)))}
+                    st["pos"][k] = {"side": s, "e": e, "sl": sl, "qty": qty, "t": str(last.t), "checked": str(last.t + (pd.Timedelta(days=1) if b["bar"] == "1Dutc" else pd.Timedelta(hours=b.get("hours", 4))))}
                     lev = qty * e / st["eq"]
                     telegram(f"{'🟢 BUY' if s == 1 else '🔴 SELL'} {k} {'LONG' if s == 1 else 'SHORT'} (paper){tag} — @ {px(e)}\n"
                              f"Kyun: {N}-{b['unit']} ka {'high' if s == 1 else 'low'} toota, 200-{b['unit']} avg ke {'upar' if s == 1 else 'neeche'}\n"
@@ -126,7 +127,7 @@ def run_book(name, b):
             d = indicators(candles(inst, b["bar"], 300), N, X); r = d.iloc[-1]
             trend = f"UPTREND (200-{b['unit']} avg ke upar)" if r.c > r.ema else f"DOWNTREND (200-{b['unit']} avg ke neeche)"
             lines.append(f"{k} {px(r.c)} · {trend}\n  LONG tab jab > {px(r.hiN)} · SHORT tab jab < {px(r.loN)}")
-        when = "Daily candle (5:30 AM IST) pe faisla" if b["bar"] == "1Dutc" else "Har 4-ghante candle pe faisla"
+        when = "Daily candle (5:30 AM IST) pe faisla" if b["bar"] == "1Dutc" else f"Har {b.get('hours', 4)}-ghante candle pe faisla"
         telegram(f"🪙 Crypto PAPER agent{tag} shuru — balance ₹2,000 (nakli)\n" + "\n".join(lines) +
                  f"\n{when}, har 4 ghante SL check.\n(Paper trading · Not financial advice)")
     # 4) Sunday weekly summary (first run after 5:30 AM IST on Sunday)
