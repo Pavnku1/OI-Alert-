@@ -1,10 +1,13 @@
 {
  "sent": [
+  "E|ADANIENSOL|PE|1300.0",
   "E|ANANDRATHI|PE|2500.0",
   "N|ADANIGREEN|PE|1100.0",
   "N|COFORGE|CE|2300.0",
+  "N|PATANJALI|PE|300.0",
   "N|RECLTD|PE|280.0",
-  "N|SUZLON|PE|33.0"
+  "N|SUZLON|PE|33.0",
+  "N|UPL|PE|500.0"
  ],
  "trades": [],
  "reminder": false,
@@ -24,6 +27,22 @@
    },
    "breached": "2,500 PE (1.3L)",
    "next": "2,400"
+  },
+  {
+   "trade": {
+    "sym": "ADANIENSOL",
+    "side": "PE",
+    "wall": 1300.0,
+    "kind": "RUNNER",
+    "time": "2026-12-21 09:40:00",
+    "entry": 1287.71,
+    "stop": 1313.0,
+    "t1": 1249.78,
+    "t2": null,
+    "room": null
+   },
+   "breached": "1,300 PE (8.3L)",
+   "next": "Nahi (runner, trail karo)"
   }
  ],
  "mypos": {
