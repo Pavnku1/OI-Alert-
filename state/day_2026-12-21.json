@@ -162,8 +162,11 @@
  "swing": {
   "sent": true
  },
- "chart": {},
+ "chart": {
+  "sent": true
+ },
  "hz_card": {
-  "last_refresh": 905
+  "last_refresh": 920,
+  "sent": true
  }
 }
