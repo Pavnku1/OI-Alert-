@@ -82,7 +82,7 @@
    "confirmed": true
   }
  ],
- "reminder": false,
+ "reminder": true,
  "pending": [],
  "mypos": {
   "seen": {},
@@ -157,7 +157,9 @@
   "pending": []
  },
  "btst": {},
- "swing": {},
+ "swing": {
+  "sent": true
+ },
  "chart": {},
  "hz_card": {
   "last_refresh": 905

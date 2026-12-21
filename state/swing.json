@@ -1,28 +1,20 @@
 {
  "open": [
   {
-   "sym": "SUNPHARMA",
-   "date": "2026-12-14",
-   "entry": 1980.7,
-   "stop": 1980.7,
-   "target": 2178.77,
-   "be": true,
-   "days": 1
-  },
-  {
    "sym": "LT",
    "date": "2026-12-15",
    "entry": 4240.1,
    "stop": 4028.1,
    "target": 4664.11,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "CIPLA",
    "date": "2026-12-18",
    "entry": 1582.0,
    "stop": 1502.9,
-   "target": 1740.2
+   "target": 1740.2,
+   "days": 1
   }
  ],
  "closed": [
@@ -33,6 +25,16 @@
    "stop": 1520.19,
    "target": 1760.22,
    "result": "stop"
+  },
+  {
+   "sym": "SUNPHARMA",
+   "date": "2026-12-14",
+   "entry": 1980.7,
+   "stop": 1980.7,
+   "target": 2178.77,
+   "be": true,
+   "days": 2,
+   "result": "target"
   }
  ]
 }
