@@ -37,7 +37,8 @@
    "oi_base": {
     "1280.0": 288225,
     "1260.0": 125550
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "GODREJPROP",
