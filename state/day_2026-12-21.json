@@ -10,6 +10,8 @@
   "N|COFORGE|CE|2300.0",
   "N|CROMPTON|CE|220.0",
   "N|CUB|PE|190.0",
+  "N|HYUNDAI|PE|1860.0",
+  "N|IDFCFIRSTB|PE|80.0",
   "N|LICHSGFIN|PE|550.0",
   "N|MAZDOCK|CE|1900.0",
   "N|PATANJALI|PE|300.0",
@@ -153,6 +155,6 @@
  "swing": {},
  "chart": {},
  "hz_card": {
-  "last_refresh": 755
+  "last_refresh": 785
  }
 }
