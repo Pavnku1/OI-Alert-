@@ -9,9 +9,9 @@
    "spot": 1447.7,
    "date": "2026-12-16",
    "max": 12.1,
-   "last": 2.65,
+   "last": 2.45,
    "approx_entry": true,
-   "spot_now": 1414.0
+   "spot_now": 1411.6
   },
   {
    "sym": "ABB",
@@ -48,9 +48,9 @@
    "spot": 3807.0,
    "date": "2026-12-17",
    "max": 35.35,
-   "last": 11.45,
+   "last": 14.25,
    "approx_entry": true,
-   "spot_now": 3773.5
+   "spot_now": 3792.0
   },
   {
    "sym": "ANANDRATHI",
@@ -61,9 +61,9 @@
    "spot": 2505.0,
    "date": "2026-12-17",
    "max": 67.8,
-   "last": 12.45,
+   "last": 11.5,
    "approx_entry": true,
-   "spot_now": 2496.2
+   "spot_now": 2502.2
   },
   {
    "sym": "ZYDUSLIFE",
@@ -74,9 +74,9 @@
    "spot": 1333.5,
    "date": "2026-12-17",
    "max": 14.9,
-   "last": 7.65,
+   "last": 6.9,
    "approx_entry": true,
-   "spot_now": 1334.8
+   "spot_now": 1333.8
   },
   {
    "sym": "PNBHOUSING",
@@ -86,10 +86,10 @@
    "entry": 9.75,
    "spot": 1105.0,
    "date": "2026-12-18",
-   "max": 9.75,
-   "last": 9.55,
+   "max": 11.05,
+   "last": 11.05,
    "approx_entry": true,
-   "spot_now": 1101.5
+   "spot_now": 1096.4
   },
   {
    "sym": "SWIGGY",
@@ -100,9 +100,9 @@
    "spot": 213.0,
    "date": "2026-12-18",
    "max": 1.52,
-   "last": 1.27,
+   "last": 1.22,
    "approx_entry": true,
-   "spot_now": 212.32
+   "spot_now": 212.97
   }
  ],
  "closed": []
