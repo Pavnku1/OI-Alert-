@@ -1,0 +1,19 @@
+{
+ "sent": [],
+ "trades": [],
+ "reminder": false,
+ "pending": [],
+ "mypos": {
+  "seen": {},
+  "warned": {}
+ },
+ "herozero": [],
+ "index": {
+  "sent": [],
+  "trades": [],
+  "oi0": {}
+ },
+ "btst": {},
+ "swing": {},
+ "chart": {}
+}
