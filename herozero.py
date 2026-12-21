@@ -13,7 +13,7 @@ from datetime import date
 
 import pandas as pd
 
-from common import WALL_FRAC, fmt
+from common import WALL_FRAC, fmt, load, save
 
 LEAVE = 0.10
 SUPPORT = 0.10
@@ -117,9 +117,66 @@ def run(now, W, st, msgs, dhan):
             continue
         x, prem = pick
         hz.append(f"{sym}|{today}")
+        book = load("herozero_book.json", {"open": [], "closed": []})
+        book["open"].append({"sym": sym, "side": side, "strike": float(x), "expiry": exp, "entry": round(float(prem), 2),
+                             "spot": round(float(spot), 2), "date": str(today), "max": round(float(prem), 2), "last": round(float(prem), 2)})
+        save("herozero_book.json", book)
         msgs.append(f"💥 HERO-ZERO CHANCE — {sym} {fmt(x)} {side} ({exp[5:]})\n"
                     f"Writers hat rahe: {fmt(k)} {side} OI {(r[col] / r[col + '0'] - 1) * 100:+.0f}% · "
                     f"{'neeche' if up else 'upar'} {opp.upper()} writing {(s_now / s_prev - 1) * 100:+.0f}%\n"
                     f"{sym} {fmt(spot)} · Next OI wall: {fmt(n) if n else 'Nahi'}\n"
                     f"Premium ~₹{prem:.2f} · Target: 3x ₹{prem * 3:.2f} / 5x ₹{prem * 5:.2f}\n"
                     f"Chhoti raqam, poora doob sakta hai · Expiry se 2 din pehle bahar ({left} trading din baaki)")
+
+
+def scorecard(now, st, msgs, dhan, every_min=30):
+    """Track every hero-zero pick: refresh premium from Dhan every ~30 min (remember the highest seen),
+    send one scorecard at ~3:20 PM, and stop tracking 2 trading days before expiry (the exit rule)."""
+    if dhan is None or not dhan.ok:
+        return
+    book = load("herozero_book.json", {"open": [], "closed": []})
+    if not book["open"]:
+        return
+    h = st.setdefault("hz_card", {})
+    mins = now.hour * 60 + now.minute
+    send = (not h.get("sent")) and mins >= 15 * 60 + 18
+    if not send and mins - h.get("last_refresh", 0) < every_min:
+        return
+    h["last_refresh"] = mins
+    today = now.date()
+    for p in book["open"]:
+        try:
+            spot, ch = chain(dhan, p["sym"], p["expiry"])
+            col = "ce_ltp" if p["side"] == "CE" else "pe_ltp"
+            if ch is not None and p["strike"] in ch.index and ch.loc[p["strike"], col] > 0:
+                p["last"] = round(float(ch.loc[p["strike"], col]), 2)
+                p["max"] = max(p["max"], p["last"])
+                p["spot_now"] = round(float(spot), 2)
+        except Exception as e:
+            print("hz scorecard", p["sym"], dhan._clean(str(e))[:80])
+    keep = []
+    for p in book["open"]:
+        if trading_days_left(pd.Timestamp(today), pd.Timestamp(p["expiry"])) <= 2:
+            book["closed"].append(dict(p, closed=str(today)))
+        else:
+            keep.append(p)
+    done_today = [p for p in book["closed"] if p.get("closed") == str(today)]
+    book["open"] = keep
+    save("herozero_book.json", book)
+    if not send:
+        return
+    h["sent"] = True
+    def line(p):
+        m, mx = p["last"] / p["entry"], p["max"] / p["entry"]
+        icon = "🚀" if mx >= 5 else "🎯" if mx >= 3 else "📈" if m >= 1 else "📉"
+        return (f"{icon} {p['sym']} {fmt(p['strike'])} {p['side']} ({p['date'][5:]}) — entry ₹{p['entry']:.2f} → ab ₹{p['last']:.2f} "
+                f"({m:.1f}x) · sabse upar ₹{p['max']:.2f} ({mx:.1f}x)")
+    lines = ["💥 HERO-ZERO SCORECARD — 3:20 PM"]
+    lines += [line(p) for p in sorted(keep, key=lambda q: -q["max"] / q["entry"])]
+    if done_today:
+        lines.append("\n⏰ Expiry paas (2 din) — inse bahar niklo:")
+        lines += [line(p) for p in done_today]
+    allp = keep + book["closed"]
+    hit3 = sum(1 for p in allp if p["max"] >= 3 * p["entry"])
+    lines.append(f"\nAb tak {len(allp)} pick · 3x chhua: {hit3} · 3x/5x aaye to wahan book karo.\nYe financial advice nahi hai.")
+    msgs.append("\n".join(lines))

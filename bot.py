@@ -321,6 +321,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     try:
         import herozero
         herozero.run(now, W, st, msgs, dhan)
+        herozero.scorecard(now, st, msgs, dhan)
     except Exception as e:
         print("herozero error:", repr(e)[:200])
 
