@@ -4,6 +4,7 @@
   "E|ANANDRATHI|PE|2500.0",
   "E|GODREJPROP|PE|1800.0",
   "N|ADANIGREEN|PE|1100.0",
+  "N|ASHOKLEY|PE|145.0",
   "N|COFORGE|CE|2300.0",
   "N|CROMPTON|CE|220.0",
   "N|MAZDOCK|CE|1900.0",
@@ -43,7 +44,10 @@
    "t2": null,
    "room": null,
    "level": 1782.22,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1760.0": 57200
+   }
   }
  ],
  "reminder": false,
