@@ -53,27 +53,24 @@
     "1760.0": 57200,
     "1780.0": 45500
    }
+  },
+  {
+   "sym": "ADANIGREEN",
+   "side": "PE",
+   "wall": 1100.0,
+   "kind": "RUNNER",
+   "time": "2026-12-21 10:40:00",
+   "entry": 1088.5,
+   "stop": 1111.0,
+   "t1": 1056.02,
+   "t2": null,
+   "room": null,
+   "level": 1089.01,
+   "confirmed": true
   }
  ],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "ADANIGREEN",
-    "side": "PE",
-    "wall": 1100.0,
-    "kind": "RUNNER",
-    "time": "2026-12-21 10:30:00",
-    "entry": 1089.01,
-    "stop": 1111.0,
-    "t1": 1056.02,
-    "t2": null,
-    "room": null
-   },
-   "breached": "1,100 PE (4.3L)",
-   "next": "Nahi (runner, trail karo)"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
