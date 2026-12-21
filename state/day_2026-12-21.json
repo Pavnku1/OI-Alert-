@@ -5,8 +5,10 @@
   "E|GODREJPROP|PE|1800.0",
   "N|ADANIGREEN|PE|1100.0",
   "N|COFORGE|CE|2300.0",
+  "N|CROMPTON|CE|220.0",
   "N|MAZDOCK|CE|1900.0",
   "N|PATANJALI|PE|300.0",
+  "N|PHOENIXLTD|PE|2200.0",
   "N|RECLTD|PE|280.0",
   "N|SUZLON|PE|33.0",
   "N|UPL|PE|500.0"
@@ -24,6 +26,23 @@
    "t2": null,
    "room": null,
    "level": 1287.71,
+   "confirmed": true,
+   "oi_base": {
+    "1280.0": 288225
+   }
+  },
+  {
+   "sym": "GODREJPROP",
+   "side": "PE",
+   "wall": 1800.0,
+   "kind": "RUNNER",
+   "time": "2026-12-21 09:50:00",
+   "entry": 1777.7,
+   "stop": 1818.0,
+   "t1": 1728.54,
+   "t2": null,
+   "room": null,
+   "level": 1782.22,
    "confirmed": true
   }
  ],
@@ -44,22 +63,6 @@
    },
    "breached": "2,500 PE (1.3L)",
    "next": "2,400"
-  },
-  {
-   "trade": {
-    "sym": "GODREJPROP",
-    "side": "PE",
-    "wall": 1800.0,
-    "kind": "RUNNER",
-    "time": "2026-12-21 09:45:00",
-    "entry": 1782.22,
-    "stop": 1818.0,
-    "t1": 1728.54,
-    "t2": null,
-    "room": null
-   },
-   "breached": "1,800 PE (2.6L)",
-   "next": "Nahi (runner, trail karo)"
   }
  ],
  "mypos": {
