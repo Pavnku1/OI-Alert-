@@ -47,24 +47,7 @@
   }
  ],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "ANANDRATHI",
-    "side": "PE",
-    "wall": 2500.0,
-    "kind": "SCALP",
-    "time": "2026-12-21 09:25:00",
-    "entry": 2474.52,
-    "stop": 2517.5,
-    "t1": 2437.26,
-    "t2": 2407.2,
-    "room": 3.182859552705286
-   },
-   "breached": "2,500 PE (1.3L)",
-   "next": "2,400"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
