@@ -12,6 +12,7 @@
   "N|COFORGE|CE|2300.0",
   "N|LAURUSLABS|CE|2800.0",
   "N|NMDC|PE|65.0",
+  "N|OIL|PE|415.0",
   "N|SBICARD|PE|540.0",
   "N|TITAN|CE|4800.0",
   "N|WAAREEENER|PE|1960.0"
@@ -63,7 +64,10 @@
    "t2": 1303.9,
    "room": 6.076148910437995,
    "level": 1382.62,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1380.0": 331075
+   }
   }
  ],
  "reminder": false,
