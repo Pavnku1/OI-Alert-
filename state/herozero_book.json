@@ -104,6 +104,17 @@
    "last": 0.48,
    "approx_entry": true,
    "spot_now": 205.74
+  },
+  {
+   "sym": "OIL",
+   "side": "PE",
+   "strike": 410.0,
+   "expiry": "2026-12-29",
+   "entry": 2.3,
+   "spot": 414.6,
+   "date": "2026-12-22",
+   "max": 2.3,
+   "last": 2.3
   }
  ],
  "closed": []
