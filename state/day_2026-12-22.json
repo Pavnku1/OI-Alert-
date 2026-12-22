@@ -33,7 +33,8 @@
    "confirmed": true,
    "oi_base": {
     "10.0": 54035100
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "MAZDOCK",
@@ -68,6 +69,20 @@
    "oi_base": {
     "1380.0": 331075
    }
+  },
+  {
+   "sym": "UPL",
+   "side": "PE",
+   "wall": 500.0,
+   "kind": "RUNNER",
+   "time": "2026-12-22 10:15:00",
+   "entry": 492.0,
+   "stop": 505.0,
+   "t1": 472.89,
+   "t2": null,
+   "room": null,
+   "level": 492.16,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -87,22 +102,6 @@
    },
    "breached": "4,800 PE (1.1L)",
    "next": "4,600"
-  },
-  {
-   "trade": {
-    "sym": "UPL",
-    "side": "PE",
-    "wall": 500.0,
-    "kind": "RUNNER",
-    "time": "2026-12-22 10:00:00",
-    "entry": 492.16,
-    "stop": 505.0,
-    "t1": 472.89,
-    "t2": null,
-    "room": null
-   },
-   "breached": "500 PE (5.5L)",
-   "next": "Nahi (runner, trail karo)"
   },
   {
    "trade": {
@@ -143,7 +142,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 590
+  "last_refresh": 620
  },
  "index": {
   "sent": [
