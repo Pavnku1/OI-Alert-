@@ -1,6 +1,7 @@
 {
  "sent": [
-  "SILVERM|PE|150000.0"
+  "SILVERM|PE|150000.0",
+  "CRUDEOILM|CE|7600.0"
  ],
  "trades": [
   {
@@ -11,6 +12,15 @@
    "entry": 149325.3,
    "stop": 150000.0,
    "t1": 147162.65
+  },
+  {
+   "sym": "CRUDEOILM",
+   "side": "CE",
+   "wall": 7600.0,
+   "time": "2026-12-22 12:25:00",
+   "entry": 7605.8,
+   "stop": 7563.81,
+   "t1": 7802.9
   }
  ],
  "exit_all": false
