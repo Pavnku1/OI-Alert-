@@ -115,7 +115,8 @@
   "OIL|2026-12-22"
  ],
  "hz_card": {
-  "last_refresh": 890
+  "last_refresh": 920,
+  "sent": true
  },
  "index": {
   "sent": [
@@ -234,5 +235,7 @@
  "swing": {
   "sent": true
  },
- "chart": {}
+ "chart": {
+  "sent": true
+ }
 }
