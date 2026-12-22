@@ -1,12 +1,49 @@
 {
  "sent": [
+  "E|IDEA|PE|11.0",
+  "E|MAZDOCK|PE|1900.0",
   "N|BANDHANBNK|PE|150.0",
+  "N|COFORGE|CE|2300.0",
   "N|LAURUSLABS|CE|2800.0",
-  "N|NMDC|PE|65.0"
+  "N|NMDC|PE|65.0",
+  "N|SBICARD|PE|540.0"
  ],
  "trades": [],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "IDEA",
+    "side": "PE",
+    "wall": 11.0,
+    "kind": "RUNNER",
+    "time": "2026-12-22 09:30:00",
+    "entry": 10.85,
+    "stop": 11.11,
+    "t1": 10.46,
+    "t2": null,
+    "room": null
+   },
+   "breached": "11.00 PE (1491.7L)",
+   "next": "Nahi (runner, trail karo)"
+  },
+  {
+   "trade": {
+    "sym": "MAZDOCK",
+    "side": "PE",
+    "wall": 1900.0,
+    "kind": "SCALP",
+    "time": "2026-12-22 09:30:00",
+    "entry": 1870.73,
+    "stop": 1913.3,
+    "t1": 1835.36,
+    "t2": 1805.4,
+    "room": 4.046059141012581
+   },
+   "breached": "1,900 PE (2.4L)",
+   "next": "1,800"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
