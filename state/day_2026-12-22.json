@@ -99,7 +99,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 620
+  "last_refresh": 650
  },
  "index": {
   "sent": [
@@ -125,7 +125,8 @@
     "entry": 62409.95,
     "stop": 62580.0,
     "t1": 62212.88,
-    "next": 62000.0
+    "next": 62000.0,
+    "oi_warned": true
    }
   ],
   "oi0": {
