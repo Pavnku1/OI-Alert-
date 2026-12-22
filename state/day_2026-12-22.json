@@ -1,5 +1,6 @@
 {
  "sent": [
+  "E|BANDHANBNK|PE|150.0",
   "E|BRITANNIA|PE|4800.0",
   "E|CDSL|PE|1400.0",
   "E|IDEA|PE|11.0",
@@ -14,6 +15,7 @@
   "N|CANBK|PE|120.0",
   "N|COFORGE|CE|2300.0",
   "N|DIVISLAB|CE|13000.0",
+  "N|INFY|PE|1100.0",
   "N|JIOFIN|PE|200.0",
   "N|LAURUSLABS|CE|2800.0",
   "N|NAVINFLUOR|PE|11500.0",
@@ -102,7 +104,24 @@
   }
  ],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "BANDHANBNK",
+    "side": "PE",
+    "wall": 150.0,
+    "kind": "RUNNER",
+    "time": "2026-12-22 13:35:00",
+    "entry": 147.17,
+    "stop": 151.5,
+    "t1": 140.68,
+    "t2": null,
+    "room": null
+   },
+   "breached": "150 PE (29.7L)",
+   "next": "Nahi (runner, trail karo)"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
