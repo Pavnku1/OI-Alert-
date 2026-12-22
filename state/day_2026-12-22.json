@@ -4,6 +4,7 @@
   "E|CDSL|PE|1400.0",
   "E|IDEA|PE|11.0",
   "E|MAZDOCK|PE|1900.0",
+  "E|OIL|PE|420.0",
   "E|RECLTD|PE|280.0",
   "E|RVNL|PE|180.0",
   "E|UPL|PE|500.0",
@@ -11,6 +12,7 @@
   "N|BANDHANBNK|PE|150.0",
   "N|COFORGE|CE|2300.0",
   "N|LAURUSLABS|CE|2800.0",
+  "N|NAVINFLUOR|PE|11500.0",
   "N|NMDC|PE|65.0",
   "N|OIL|PE|415.0",
   "N|PGEL|PE|530.0",
@@ -92,7 +94,24 @@
   }
  ],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "OIL",
+    "side": "PE",
+    "wall": 420.0,
+    "kind": "SCALP",
+    "time": "2026-12-22 11:05:00",
+    "entry": 414.73,
+    "stop": 422.94,
+    "t1": 407.37,
+    "t2": 401.2,
+    "room": 3.672486453943402
+   },
+   "breached": "420 PE (2.1L)",
+   "next": "400"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
@@ -153,7 +172,8 @@
     "PE62500.0": 427800,
     "PE63000.0": 939960,
     "PE63500.0": 546510,
-    "PE64000.0": 632190
+    "PE64000.0": 632190,
+    "PE60500.0": 362910
    },
    "SENSEX": {
     "CE83000.0": 747440,
