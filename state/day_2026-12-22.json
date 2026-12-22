@@ -4,6 +4,8 @@
   "E|CDSL|PE|1400.0",
   "E|IDEA|PE|11.0",
   "E|MAZDOCK|PE|1900.0",
+  "E|RECLTD|PE|280.0",
+  "E|RVNL|PE|180.0",
   "E|UPL|PE|500.0",
   "N|APARINDS|PE|15000.0",
   "N|BANDHANBNK|PE|150.0",
@@ -48,6 +50,20 @@
    "oi_base": {
     "1860.0": 83025
    }
+  },
+  {
+   "sym": "CDSL",
+   "side": "PE",
+   "wall": 1400.0,
+   "kind": "RUNNER",
+   "time": "2026-12-22 10:05:00",
+   "entry": 1382.4,
+   "stop": 1414.0,
+   "t1": 1341.31,
+   "t2": 1303.9,
+   "room": 6.076148910437995,
+   "level": 1382.62,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -70,22 +86,6 @@
   },
   {
    "trade": {
-    "sym": "CDSL",
-    "side": "PE",
-    "wall": 1400.0,
-    "kind": "RUNNER",
-    "time": "2026-12-22 10:00:00",
-    "entry": 1382.62,
-    "stop": 1414.0,
-    "t1": 1341.31,
-    "t2": 1303.9,
-    "room": 6.076148910437995
-   },
-   "breached": "1,400 PE (7.9L)",
-   "next": "1,300"
-  },
-  {
-   "trade": {
     "sym": "UPL",
     "side": "PE",
     "wall": 500.0,
@@ -98,6 +98,38 @@
     "room": null
    },
    "breached": "500 PE (5.5L)",
+   "next": "Nahi (runner, trail karo)"
+  },
+  {
+   "trade": {
+    "sym": "RVNL",
+    "side": "PE",
+    "wall": 180.0,
+    "kind": "RUNNER",
+    "time": "2026-12-22 10:05:00",
+    "entry": 177.43,
+    "stop": 181.8,
+    "t1": 170.88,
+    "t2": null,
+    "room": null
+   },
+   "breached": "180 PE (11.4L)",
+   "next": "Nahi (runner, trail karo)"
+  },
+  {
+   "trade": {
+    "sym": "RECLTD",
+    "side": "PE",
+    "wall": 280.0,
+    "kind": "RUNNER",
+    "time": "2026-12-22 10:05:00",
+    "entry": 275.92,
+    "stop": 282.8,
+    "t1": 265.61,
+    "t2": null,
+    "room": null
+   },
+   "breached": "280 PE (10.6L)",
    "next": "Nahi (runner, trail karo)"
   }
  ],
@@ -124,6 +156,16 @@
     "stop": 25530.0,
     "t1": 25223.62,
     "next": 25000.0
+   },
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 62500,
+    "time": "2026-12-22 10:05:00",
+    "entry": 62409.95,
+    "stop": 62580.0,
+    "t1": 62212.88,
+    "next": 62000.0
    }
   ],
   "oi0": {
@@ -175,20 +217,7 @@
     "CE84500.0": 607940
    }
   },
-  "pending": [
-   {
-    "name": "BANKNIFTY",
-    "side": "PE",
-    "strike": 62500,
-    "time": "2026-12-22 09:40:00",
-    "entry": 62425.75,
-    "stop": 62580.0,
-    "t1": 62212.88,
-    "next": 62000.0,
-    "expiry": "2026-12-29",
-    "oi_txt": "62,500 PE (4.2L)"
-   }
-  ]
+  "pending": []
  },
  "btst": {},
  "swing": {},
