@@ -130,10 +130,11 @@
     "strike": 62500,
     "time": "2026-12-22 10:05:00",
     "entry": 62409.95,
-    "stop": 62580.0,
+    "stop": 62409.95,
     "t1": 62212.88,
     "next": 62000.0,
-    "oi_warned": true
+    "oi_warned": true,
+    "t1_hit": true
    }
   ],
   "oi0": {
