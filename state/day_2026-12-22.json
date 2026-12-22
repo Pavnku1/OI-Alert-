@@ -130,7 +130,7 @@
   "OIL|2026-12-22"
  ],
  "hz_card": {
-  "last_refresh": 800
+  "last_refresh": 830
  },
  "index": {
   "sent": [
@@ -147,7 +147,8 @@
     "entry": 25429.45,
     "stop": 25530.0,
     "t1": 25223.62,
-    "next": 25000.0
+    "next": 25000.0,
+    "oi_warned": true
    },
    {
     "name": "BANKNIFTY",
