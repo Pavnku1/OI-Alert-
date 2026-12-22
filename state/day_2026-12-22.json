@@ -228,7 +228,9 @@
   },
   "pending": []
  },
- "btst": {},
+ "btst": {
+  "sent": true
+ },
  "swing": {
   "sent": true
  },
