@@ -12,6 +12,7 @@
   "N|ASHOKLEY|PE|140.0",
   "N|BANDHANBNK|PE|150.0",
   "N|COFORGE|CE|2300.0",
+  "N|JIOFIN|PE|200.0",
   "N|LAURUSLABS|CE|2800.0",
   "N|NAVINFLUOR|PE|11500.0",
   "N|NMDC|PE|65.0",
@@ -107,7 +108,7 @@
   "OIL|2026-12-22"
  ],
  "hz_card": {
-  "last_refresh": 710
+  "last_refresh": 740
  },
  "index": {
   "sent": [
@@ -188,7 +189,10 @@
     "PE82700.0": 351540,
     "CE84500.0": 607940,
     "CE82800.0": 588740,
-    "PE82600.0": 362640
+    "PE82600.0": 362640,
+    "CE83100.0": 687900,
+    "PE81100.0": 327600,
+    "PE82400.0": 335940
    }
   },
   "pending": []

@@ -22,9 +22,9 @@
    "spot": 7539.9,
    "date": "2026-12-17",
    "max": 102.0,
-   "last": 16.7,
+   "last": 14.85,
    "approx_entry": true,
-   "spot_now": 7447.0
+   "spot_now": 7439.0
   },
   {
    "sym": "BSE",
@@ -35,9 +35,9 @@
    "spot": 3953.0,
    "date": "2026-12-17",
    "max": 33.4,
-   "last": 3.1,
+   "last": 3.4,
    "approx_entry": true,
-   "spot_now": 4279.3
+   "spot_now": 4278.1
   },
   {
    "sym": "SIEMENS",
@@ -48,9 +48,9 @@
    "spot": 3807.0,
    "date": "2026-12-17",
    "max": 35.35,
-   "last": 5.75,
+   "last": 4.9,
    "approx_entry": true,
-   "spot_now": 3725.0
+   "spot_now": 3677.4
   },
   {
    "sym": "ANANDRATHI",
@@ -61,9 +61,9 @@
    "spot": 2505.0,
    "date": "2026-12-17",
    "max": 67.8,
-   "last": 5.2,
+   "last": 4.65,
    "approx_entry": true,
-   "spot_now": 2485.6,
+   "spot_now": 2486.2,
    "hit3": true
   },
   {
@@ -75,9 +75,9 @@
    "spot": 1333.5,
    "date": "2026-12-17",
    "max": 14.9,
-   "last": 3.85,
+   "last": 3.75,
    "approx_entry": true,
-   "spot_now": 1322.8
+   "spot_now": 1321.1
   },
   {
    "sym": "PNBHOUSING",
@@ -87,10 +87,10 @@
    "entry": 9.75,
    "spot": 1105.0,
    "date": "2026-12-18",
-   "max": 26.75,
-   "last": 26.75,
+   "max": 27.05,
+   "last": 27.05,
    "approx_entry": true,
-   "spot_now": 1062.0
+   "spot_now": 1063.1
   },
   {
    "sym": "SWIGGY",
@@ -101,9 +101,9 @@
    "spot": 213.0,
    "date": "2026-12-18",
    "max": 1.88,
-   "last": 0.46,
+   "last": 0.53,
    "approx_entry": true,
-   "spot_now": 205.18
+   "spot_now": 205.01
   },
   {
    "sym": "OIL",
@@ -113,9 +113,9 @@
    "entry": 2.3,
    "spot": 414.6,
    "date": "2026-12-22",
-   "max": 2.45,
-   "last": 2.45,
-   "spot_now": 415.05
+   "max": 2.9,
+   "last": 2.9,
+   "spot_now": 413.55
   }
  ],
  "closed": []
