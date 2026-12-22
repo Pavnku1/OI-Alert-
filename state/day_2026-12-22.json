@@ -1,8 +1,10 @@
 {
  "sent": [
   "E|BRITANNIA|PE|4800.0",
+  "E|CDSL|PE|1400.0",
   "E|IDEA|PE|11.0",
   "E|MAZDOCK|PE|1900.0",
+  "E|UPL|PE|500.0",
   "N|APARINDS|PE|15000.0",
   "N|BANDHANBNK|PE|150.0",
   "N|COFORGE|CE|2300.0",
@@ -65,6 +67,38 @@
    },
    "breached": "4,800 PE (1.1L)",
    "next": "4,600"
+  },
+  {
+   "trade": {
+    "sym": "CDSL",
+    "side": "PE",
+    "wall": 1400.0,
+    "kind": "RUNNER",
+    "time": "2026-12-22 10:00:00",
+    "entry": 1382.62,
+    "stop": 1414.0,
+    "t1": 1341.31,
+    "t2": 1303.9,
+    "room": 6.076148910437995
+   },
+   "breached": "1,400 PE (7.9L)",
+   "next": "1,300"
+  },
+  {
+   "trade": {
+    "sym": "UPL",
+    "side": "PE",
+    "wall": 500.0,
+    "kind": "RUNNER",
+    "time": "2026-12-22 10:00:00",
+    "entry": 492.16,
+    "stop": 505.0,
+    "t1": 472.89,
+    "t2": null,
+    "room": null
+   },
+   "breached": "500 PE (5.5L)",
+   "next": "Nahi (runner, trail karo)"
   }
  ],
  "mypos": {
@@ -137,7 +171,8 @@
     "PE83000.0": 833000,
     "PE83200.0": 418200,
     "PE83500.0": 662680,
-    "PE82700.0": 351540
+    "PE82700.0": 351540,
+    "CE84500.0": 607940
    }
   },
   "pending": [
