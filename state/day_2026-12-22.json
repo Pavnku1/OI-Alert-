@@ -9,6 +9,7 @@
   "E|RVNL|PE|180.0",
   "E|UPL|PE|500.0",
   "N|APARINDS|PE|15000.0",
+  "N|ASHOKLEY|PE|140.0",
   "N|BANDHANBNK|PE|150.0",
   "N|COFORGE|CE|2300.0",
   "N|LAURUSLABS|CE|2800.0",
@@ -118,7 +119,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 650
+  "last_refresh": 680
  },
  "index": {
   "sent": [
@@ -195,7 +196,8 @@
     "PE83200.0": 418200,
     "PE83500.0": 662680,
     "PE82700.0": 351540,
-    "CE84500.0": 607940
+    "CE84500.0": 607940,
+    "CE82800.0": 588740
    }
   },
   "pending": []
