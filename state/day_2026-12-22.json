@@ -13,6 +13,7 @@
   "N|LAURUSLABS|CE|2800.0",
   "N|NMDC|PE|65.0",
   "N|OIL|PE|415.0",
+  "N|PGEL|PE|530.0",
   "N|SBICARD|PE|540.0",
   "N|SRF|PE|2500.0",
   "N|TITAN|CE|4800.0",
@@ -91,40 +92,7 @@
   }
  ],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "RVNL",
-    "side": "PE",
-    "wall": 180.0,
-    "kind": "RUNNER",
-    "time": "2026-12-22 10:05:00",
-    "entry": 177.43,
-    "stop": 181.8,
-    "t1": 170.88,
-    "t2": null,
-    "room": null
-   },
-   "breached": "180 PE (11.4L)",
-   "next": "Nahi (runner, trail karo)"
-  },
-  {
-   "trade": {
-    "sym": "RECLTD",
-    "side": "PE",
-    "wall": 280.0,
-    "kind": "RUNNER",
-    "time": "2026-12-22 10:05:00",
-    "entry": 275.92,
-    "stop": 282.8,
-    "t1": 265.61,
-    "t2": null,
-    "room": null
-   },
-   "breached": "280 PE (10.6L)",
-   "next": "Nahi (runner, trail karo)"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
