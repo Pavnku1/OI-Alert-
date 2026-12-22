@@ -9,9 +9,9 @@
    "spot": 1447.7,
    "date": "2026-12-16",
    "max": 12.1,
-   "last": 1.0,
+   "last": 0.9,
    "approx_entry": true,
-   "spot_now": 1394.7
+   "spot_now": 1392.1
   },
   {
    "sym": "ABB",
@@ -22,9 +22,9 @@
    "spot": 7539.9,
    "date": "2026-12-17",
    "max": 102.0,
-   "last": 12.9,
+   "last": 15.0,
    "approx_entry": true,
-   "spot_now": 7437.5
+   "spot_now": 7465.0
   },
   {
    "sym": "BSE",
@@ -35,9 +35,9 @@
    "spot": 3953.0,
    "date": "2026-12-17",
    "max": 33.4,
-   "last": 3.15,
+   "last": 3.1,
    "approx_entry": true,
-   "spot_now": 4267.8
+   "spot_now": 4294.1
   },
   {
    "sym": "SIEMENS",
@@ -48,9 +48,9 @@
    "spot": 3807.0,
    "date": "2026-12-17",
    "max": 35.35,
-   "last": 4.0,
+   "last": 4.5,
    "approx_entry": true,
-   "spot_now": 3662.6
+   "spot_now": 3669.5
   },
   {
    "sym": "ANANDRATHI",
@@ -63,7 +63,7 @@
    "max": 67.8,
    "last": 2.8,
    "approx_entry": true,
-   "spot_now": 2468.3,
+   "spot_now": 2473.0,
    "hit3": true
   },
   {
@@ -75,9 +75,9 @@
    "spot": 1333.5,
    "date": "2026-12-17",
    "max": 14.9,
-   "last": 2.95,
+   "last": 3.1,
    "approx_entry": true,
-   "spot_now": 1319.0
+   "spot_now": 1321.0
   },
   {
    "sym": "PNBHOUSING",
@@ -88,9 +88,9 @@
    "spot": 1105.0,
    "date": "2026-12-18",
    "max": 30.6,
-   "last": 30.6,
+   "last": 22.0,
    "approx_entry": true,
-   "spot_now": 1061.4,
+   "spot_now": 1072.6,
    "hit3": true,
    "hit5": false
   },

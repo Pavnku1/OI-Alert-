@@ -110,7 +110,7 @@
   "OIL|2026-12-22"
  ],
  "hz_card": {
-  "last_refresh": 770
+  "last_refresh": 800
  },
  "index": {
   "sent": [
@@ -150,7 +150,8 @@
     "entry": 61932.4,
     "stop": 62080.0,
     "t1": 61720.53,
-    "next": 61500.0
+    "next": 61500.0,
+    "closed": "stop"
    }
   ],
   "oi0": {
