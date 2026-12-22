@@ -36,5 +36,5 @@
    "closed": "stop"
   }
  ],
- "exit_all": false
+ "exit_all": true
 }
