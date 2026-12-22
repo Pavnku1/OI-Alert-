@@ -64,7 +64,8 @@
    "oi_base": {
     "1860.0": 83025,
     "1880.0": 44550
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "CDSL",
@@ -113,7 +114,7 @@
   "OIL|2026-12-22"
  ],
  "hz_card": {
-  "last_refresh": 830
+  "last_refresh": 860
  },
  "index": {
   "sent": [
