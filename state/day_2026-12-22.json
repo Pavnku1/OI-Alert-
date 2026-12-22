@@ -1,5 +1,6 @@
 {
  "sent": [
+  "E|BRITANNIA|PE|4800.0",
   "E|IDEA|PE|11.0",
   "E|MAZDOCK|PE|1900.0",
   "N|APARINDS|PE|15000.0",
@@ -48,7 +49,24 @@
   }
  ],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "BRITANNIA",
+    "side": "PE",
+    "wall": 4800.0,
+    "kind": "SCALP",
+    "time": "2026-12-22 09:50:00",
+    "entry": 4752.24,
+    "stop": 4833.6,
+    "t1": 4676.12,
+    "t2": 4613.8,
+    "room": 3.312596570146553
+   },
+   "breached": "4,800 PE (1.1L)",
+   "next": "4,600"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
