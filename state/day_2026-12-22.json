@@ -10,42 +10,38 @@
   "N|TITAN|CE|4800.0",
   "N|WAAREEENER|PE|1960.0"
  ],
- "trades": [],
- "reminder": false,
- "pending": [
+ "trades": [
   {
-   "trade": {
-    "sym": "IDEA",
-    "side": "PE",
-    "wall": 11.0,
-    "kind": "RUNNER",
-    "time": "2026-12-22 09:30:00",
-    "entry": 10.85,
-    "stop": 11.11,
-    "t1": 10.46,
-    "t2": null,
-    "room": null
-   },
-   "breached": "11.00 PE (1491.7L)",
-   "next": "Nahi (runner, trail karo)"
+   "sym": "IDEA",
+   "side": "PE",
+   "wall": 11.0,
+   "kind": "RUNNER",
+   "time": "2026-12-22 09:40:00",
+   "entry": 10.82,
+   "stop": 11.11,
+   "t1": 10.46,
+   "t2": null,
+   "room": null,
+   "level": 10.85,
+   "confirmed": true
   },
   {
-   "trade": {
-    "sym": "MAZDOCK",
-    "side": "PE",
-    "wall": 1900.0,
-    "kind": "SCALP",
-    "time": "2026-12-22 09:30:00",
-    "entry": 1870.73,
-    "stop": 1913.3,
-    "t1": 1835.36,
-    "t2": 1805.4,
-    "room": 4.046059141012581
-   },
-   "breached": "1,900 PE (2.4L)",
-   "next": "1,800"
+   "sym": "MAZDOCK",
+   "side": "PE",
+   "wall": 1900.0,
+   "kind": "SCALP",
+   "time": "2026-12-22 09:40:00",
+   "entry": 1865.7,
+   "stop": 1913.3,
+   "t1": 1835.36,
+   "t2": 1805.4,
+   "room": 4.046059141012581,
+   "level": 1870.73,
+   "confirmed": true
   }
  ],
+ "reminder": false,
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
@@ -56,9 +52,21 @@
  },
  "index": {
   "sent": [
+   "BANKNIFTY|PE|62500.0",
    "NIFTY|PE|25500.0"
   ],
-  "trades": [],
+  "trades": [
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25450,
+    "time": "2026-12-22 09:40:00",
+    "entry": 25429.45,
+    "stop": 25530.0,
+    "t1": 25223.62,
+    "next": 25000.0
+   }
+  ],
   "oi0": {
    "NIFTY": {
     "CE25500.0": 6626555,
@@ -108,16 +116,16 @@
   },
   "pending": [
    {
-    "name": "NIFTY",
+    "name": "BANKNIFTY",
     "side": "PE",
-    "strike": 25450,
-    "time": "2026-12-22 09:25:00",
-    "entry": 25447.25,
-    "stop": 25530.0,
-    "t1": 25223.62,
-    "next": 25000.0,
+    "strike": 62500,
+    "time": "2026-12-22 09:40:00",
+    "entry": 62425.75,
+    "stop": 62580.0,
+    "t1": 62212.88,
+    "next": 62000.0,
     "expiry": "2026-12-29",
-    "oi_txt": "25,500 PE (90.2L, live)"
+    "oi_txt": "62,500 PE (4.2L)"
    }
   ]
  },
