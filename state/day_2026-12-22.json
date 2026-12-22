@@ -2,6 +2,7 @@
  "sent": [
   "E|IDEA|PE|11.0",
   "E|MAZDOCK|PE|1900.0",
+  "N|APARINDS|PE|15000.0",
   "N|BANDHANBNK|PE|150.0",
   "N|COFORGE|CE|2300.0",
   "N|LAURUSLABS|CE|2800.0",
@@ -23,7 +24,10 @@
    "t2": null,
    "room": null,
    "level": 10.85,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "10.0": 54035100
+   }
   },
   {
    "sym": "MAZDOCK",
@@ -37,7 +41,10 @@
    "t2": 1805.4,
    "room": 4.046059141012581,
    "level": 1870.73,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1860.0": 83025
+   }
   }
  ],
  "reminder": false,
@@ -48,7 +55,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 560
+  "last_refresh": 590
  },
  "index": {
   "sent": [
@@ -111,7 +118,8 @@
     "PE82900.0": 340320,
     "PE83000.0": 833000,
     "PE83200.0": 418200,
-    "PE83500.0": 662680
+    "PE83500.0": 662680,
+    "PE82700.0": 351540
    }
   },
   "pending": [
