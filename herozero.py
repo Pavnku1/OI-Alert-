@@ -13,11 +13,14 @@ from datetime import date
 
 import pandas as pd
 
-from common import WALL_FRAC, fmt, load, save
+from common import WALL_FRAC, fmt, load, save, _yahoo
 
 LEAVE = 0.10
 SUPPORT = 0.10
 ROOM = 3.0
+
+
+MAX_OTM, BOTH_SIDE, MAX_VOLX = 6.0, 30.0, 3.0   # 22 Dec review
 
 
 def trading_days_left(today, expiry):
@@ -116,6 +119,23 @@ def run(now, W, st, msgs, dhan):
         if not pick:
             continue
         x, prem = pick
+        # 22 Dec filters (from the first 9 picks): strike not too far, no volume climax, no heavy writing on BOTH sides
+        if abs(x / spot - 1) * 100 > MAX_OTM:
+            continue
+        band = near[(near.index > spot * 0.95) & (near.index < spot * 1.05)]
+        def chg(c):
+            prev = band[c + "0"].sum()
+            return (band[c].sum() / prev - 1) * 100 if prev > 0 else 0
+        if chg(col) > BOTH_SIDE and chg(opp) > BOTH_SIDE:
+            continue
+        try:
+            dd = _yahoo(sym, "2mo", "1d")
+            if dd is not None and len(dd) > 21 and dd.t.iloc[-1].date() == today:
+                frac = max(0.1, min(1.0, ((now.hour - 9) * 60 + now.minute - 15) / 375))
+                if dd.v.iloc[-1] / (dd.v.iloc[-21:-1].mean() * frac) > MAX_VOLX:
+                    continue
+        except Exception:
+            pass
         hz.append(f"{sym}|{today}")
         book = load("herozero_book.json", {"open": [], "closed": []})
         book["open"].append({"sym": sym, "side": side, "strike": float(x), "expiry": exp, "entry": round(float(prem), 2),
@@ -152,6 +172,14 @@ def scorecard(now, st, msgs, dhan, every_min=30):
                 p["last"] = round(float(ch.loc[p["strike"], col]), 2)
                 p["max"] = max(p["max"], p["last"])
                 p["spot_now"] = round(float(spot), 2)
+                for mult, txt in ((5, "🚀 5x"), (3, "🎯 3x")):
+                    if p["last"] >= mult * p["entry"] and not p.get(f"hit{mult}"):
+                        p[f"hit{mult}"] = True
+                        if mult == 3: p["hit5"] = p.get("hit5", False)
+                        msgs.append(f"{txt} HERO-ZERO — {p['sym']} {fmt(p['strike'])} {p['side']}: ₹{p['entry']:.2f} → ₹{p['last']:.2f}\n"
+                                    + ("Aadha book karo, baaki ka SL entry pe." if mult == 3 else "Zyada tar book karo — 5x bahut kam aata hai.")
+                                    + "\nYe financial advice nahi hai.")
+                        break
         except Exception as e:
             print("hz scorecard", p["sym"], dhan._clean(str(e))[:80])
     keep = []
