@@ -2,6 +2,7 @@
  "sent": [
   "E|DIVISLAB|CE|12900.0",
   "E|INDIGO|PE|5400.0",
+  "E|INOXWIND|CE|50.0",
   "E|SYRMA|CE|1700.0",
   "N|DIVISLAB|CE|13000.0",
   "N|FORCEMOT|CE|27000.0",
@@ -32,6 +33,22 @@
    },
    "breached": "1,700 CE (2.8L)",
    "next": "Nahi (runner, trail karo)"
+  },
+  {
+   "trade": {
+    "sym": "INOXWIND",
+    "side": "CE",
+    "wall": 50.0,
+    "kind": "RUNNER",
+    "time": "2026-12-23 11:20:00",
+    "entry": 50.59,
+    "stop": 49.5,
+    "t1": 51.8,
+    "t2": 52.84,
+    "room": 5.075339894905229
+   },
+   "breached": "50.00 CE (61.9L)",
+   "next": "53.00"
   }
  ],
  "mypos": {
