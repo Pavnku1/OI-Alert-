@@ -16,26 +16,24 @@
   "N|PFC|CE|310.0",
   "N|PHOENIXLTD|CE|2320.0"
  ],
- "trades": [],
- "reminder": false,
- "pending": [
+ "trades": [
   {
-   "trade": {
-    "sym": "SRF",
-    "side": "PE",
-    "wall": 2520.0,
-    "kind": "SCALP",
-    "time": "2026-12-23 11:50:00",
-    "entry": 2488.71,
-    "stop": 2537.64,
-    "t1": 2444.35,
-    "t2": 2407.2,
-    "room": 3.660884431575795
-   },
-   "breached": "2,520 PE (0.6L)",
-   "next": "2,400"
+   "sym": "SRF",
+   "side": "PE",
+   "wall": 2520.0,
+   "kind": "SCALP",
+   "time": "2026-12-23 12:00:00",
+   "entry": 2488.0,
+   "stop": 2537.64,
+   "t1": 2444.35,
+   "t2": 2407.2,
+   "room": 3.660884431575795,
+   "level": 2488.71,
+   "confirmed": true
   }
  ],
+ "reminder": false,
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
