@@ -3,6 +3,7 @@
   "E|DIVISLAB|CE|12900.0",
   "E|INDIGO|PE|5400.0",
   "N|FORTIS|CE|900.0",
+  "N|INOXWIND|CE|50.0",
   "N|LAURUSLABS|CE|2900.0",
   "N|PFC|CE|310.0"
  ],
@@ -48,7 +49,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 590
+  "last_refresh": 620
  },
  "index": {
   "sent": [
