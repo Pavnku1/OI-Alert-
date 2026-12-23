@@ -17,40 +17,7 @@
  ],
  "trades": [],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "SYRMA",
-    "side": "CE",
-    "wall": 1700.0,
-    "kind": "RUNNER",
-    "time": "2026-12-23 11:00:00",
-    "entry": 1724.72,
-    "stop": 1683.0,
-    "t1": 1787.31,
-    "t2": null,
-    "room": null
-   },
-   "breached": "1,700 CE (2.8L)",
-   "next": "Nahi (runner, trail karo)"
-  },
-  {
-   "trade": {
-    "sym": "INOXWIND",
-    "side": "CE",
-    "wall": 50.0,
-    "kind": "RUNNER",
-    "time": "2026-12-23 11:20:00",
-    "entry": 50.59,
-    "stop": 49.5,
-    "t1": 51.8,
-    "t2": 52.84,
-    "room": 5.075339894905229
-   },
-   "breached": "50.00 CE (61.9L)",
-   "next": "53.00"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
