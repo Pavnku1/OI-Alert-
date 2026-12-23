@@ -1,12 +1,47 @@
 {
  "sent": [
+  "E|DIVISLAB|CE|12900.0",
+  "E|INDIGO|PE|5400.0",
   "N|FORTIS|CE|900.0",
   "N|LAURUSLABS|CE|2900.0",
   "N|PFC|CE|310.0"
  ],
  "trades": [],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "INDIGO",
+    "side": "PE",
+    "wall": 5400.0,
+    "kind": "SCALP",
+    "time": "2026-12-23 10:05:00",
+    "entry": 5328.17,
+    "stop": 5437.8,
+    "t1": 5214.08,
+    "t2": 5115.3,
+    "room": 4.4138318807984245
+   },
+   "breached": "5,400 PE (2.0L)",
+   "next": "5,100"
+  },
+  {
+   "trade": {
+    "sym": "DIVISLAB",
+    "side": "CE",
+    "wall": 12900.0,
+    "kind": "SCALP",
+    "time": "2026-12-23 10:05:00",
+    "entry": 13046.03,
+    "stop": 12809.7,
+    "t1": 13273.02,
+    "t2": 13459.5,
+    "room": 3.7663335895465
+   },
+   "breached": "12,900 CE (1.3L)",
+   "next": "13,500"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
@@ -16,7 +51,9 @@
   "last_refresh": 590
  },
  "index": {
-  "sent": [],
+  "sent": [
+   "BANKNIFTY|PE|62500.0"
+  ],
   "trades": [],
   "oi0": {
    "NIFTY": {
@@ -73,7 +110,20 @@
     "PE82800.0": 1523460
    }
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 62500,
+    "time": "2026-12-23 10:05:00",
+    "entry": 62443.7,
+    "stop": 62580.0,
+    "t1": 62221.85,
+    "next": 62000.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "62,500 PE (5.6L, live)"
+   }
+  ]
  },
  "btst": {},
  "swing": {},
