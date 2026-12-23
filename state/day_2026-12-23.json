@@ -29,7 +29,10 @@
    "t2": 2407.2,
    "room": 3.660884431575795,
    "level": 2488.71,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "2480.0": 52000
+   }
   }
  ],
  "reminder": false,
