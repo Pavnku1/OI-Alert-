@@ -11,7 +11,7 @@
    "max": 12.1,
    "last": 0.8,
    "approx_entry": true,
-   "spot_now": 1403.0
+   "spot_now": 1401.2
   },
   {
    "sym": "ABB",
@@ -22,9 +22,9 @@
    "spot": 7539.9,
    "date": "2026-12-17",
    "max": 102.0,
-   "last": 13.2,
+   "last": 15.05,
    "approx_entry": true,
-   "spot_now": 7504.5
+   "spot_now": 7522.5
   },
   {
    "sym": "BSE",
@@ -37,7 +37,7 @@
    "max": 33.4,
    "last": 1.7,
    "approx_entry": true,
-   "spot_now": 4294.7
+   "spot_now": 4298.7
   },
   {
    "sym": "SIEMENS",
@@ -48,9 +48,9 @@
    "spot": 3807.0,
    "date": "2026-12-17",
    "max": 35.35,
-   "last": 5.1,
+   "last": 4.75,
    "approx_entry": true,
-   "spot_now": 3754.1
+   "spot_now": 3754.2
   },
   {
    "sym": "ANANDRATHI",
@@ -61,9 +61,9 @@
    "spot": 2505.0,
    "date": "2026-12-17",
    "max": 67.8,
-   "last": 3.15,
+   "last": 2.9,
    "approx_entry": true,
-   "spot_now": 2482.4,
+   "spot_now": 2485.2,
    "hit3": true
   },
   {
@@ -88,9 +88,9 @@
    "spot": 1105.0,
    "date": "2026-12-18",
    "max": 30.6,
-   "last": 12.0,
+   "last": 10.75,
    "approx_entry": true,
-   "spot_now": 1084.2,
+   "spot_now": 1085.7,
    "hit3": true,
    "hit5": false
   },
@@ -103,9 +103,9 @@
    "spot": 213.0,
    "date": "2026-12-18",
    "max": 1.88,
-   "last": 0.32,
+   "last": 0.36,
    "approx_entry": true,
-   "spot_now": 206.6
+   "spot_now": 206.09
   },
   {
    "sym": "OIL",
@@ -116,8 +116,8 @@
    "spot": 414.6,
    "date": "2026-12-22",
    "max": 2.9,
-   "last": 1.45,
-   "spot_now": 416.65
+   "last": 1.3,
+   "spot_now": 417.4
   },
   {
    "sym": "SYRMA",
@@ -128,7 +128,8 @@
    "spot": 1712.4,
    "date": "2026-12-23",
    "max": 14.6,
-   "last": 14.6
+   "last": 11.0,
+   "spot_now": 1709.0
   },
   {
    "sym": "FORTIS",
