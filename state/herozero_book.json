@@ -118,6 +118,17 @@
    "max": 2.9,
    "last": 1.2,
    "spot_now": 418.5
+  },
+  {
+   "sym": "SYRMA",
+   "side": "CE",
+   "strike": 1760.0,
+   "expiry": "2026-12-29",
+   "entry": 14.6,
+   "spot": 1712.4,
+   "date": "2026-12-23",
+   "max": 14.6,
+   "last": 14.6
   }
  ],
  "closed": []
