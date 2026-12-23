@@ -1,5 +1,17 @@
 {
- "sent": [],
- "trades": [],
+ "sent": [
+  "CRUDEOILM|PE|7800.0"
+ ],
+ "trades": [
+  {
+   "sym": "CRUDEOILM",
+   "side": "PE",
+   "wall": 7800.0,
+   "time": "2026-12-23 10:35:00",
+   "entry": 7789.1,
+   "stop": 7814.99,
+   "t1": 7744.55
+  }
+ ],
  "exit_all": false
 }
