@@ -2,17 +2,37 @@
  "sent": [
   "E|DIVISLAB|CE|12900.0",
   "E|INDIGO|PE|5400.0",
+  "E|SYRMA|CE|1700.0",
   "N|DIVISLAB|CE|13000.0",
+  "N|FORCEMOT|CE|27000.0",
   "N|FORTIS|CE|900.0",
   "N|INOXWIND|CE|50.0",
   "N|JSWSTEEL|PE|1300.0",
   "N|LAURUSLABS|CE|2900.0",
+  "N|NESTLEIND|PE|1300.0",
   "N|PFC|CE|310.0",
   "N|PHOENIXLTD|CE|2320.0"
  ],
  "trades": [],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "SYRMA",
+    "side": "CE",
+    "wall": 1700.0,
+    "kind": "RUNNER",
+    "time": "2026-12-23 11:00:00",
+    "entry": 1724.72,
+    "stop": 1683.0,
+    "t1": 1787.31,
+    "t2": null,
+    "room": null
+   },
+   "breached": "1,700 CE (2.8L)",
+   "next": "Nahi (runner, trail karo)"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
