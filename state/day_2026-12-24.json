@@ -48,7 +48,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 590
+  "last_refresh": 620
  },
  "index": {
   "sent": [
@@ -62,9 +62,10 @@
     "strike": 25400,
     "time": "2026-12-24 10:00:00",
     "entry": 25378.35,
-    "stop": 25430.0,
+    "stop": 25378.35,
     "t1": 25340.38,
-    "next": 25300.0
+    "next": 25300.0,
+    "t1_hit": true
    }
   ],
   "oi0": {
