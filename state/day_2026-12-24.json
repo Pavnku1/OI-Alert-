@@ -1,9 +1,11 @@
 {
  "sent": [
   "E|BHARTIARTL|PE|1980.0",
+  "E|COROMANDEL|CE|2100.0",
   "N|LTF|CE|260.0",
   "N|MUTHOOTFIN|CE|2500.0",
-  "N|PNB|CE|145.0"
+  "N|PNB|CE|145.0",
+  "N|SUPREMEIND|PE|2900.0"
  ],
  "trades": [],
  "reminder": false,
@@ -22,6 +24,22 @@
     "room": null
    },
    "breached": "1,980 PE (4.9L)",
+   "next": "Nahi (runner, trail karo)"
+  },
+  {
+   "trade": {
+    "sym": "COROMANDEL",
+    "side": "CE",
+    "wall": 2100.0,
+    "kind": "RUNNER",
+    "time": "2026-12-24 09:35:00",
+    "entry": 2120.52,
+    "stop": 2079.0,
+    "t1": 2182.8,
+    "t2": null,
+    "room": null
+   },
+   "breached": "2,100 CE (1.3L)",
    "next": "Nahi (runner, trail karo)"
   }
  ],
