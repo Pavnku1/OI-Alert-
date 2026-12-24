@@ -2,7 +2,8 @@
  "sent": [
   "E|BHARTIARTL|PE|1980.0",
   "N|LTF|CE|260.0",
-  "N|MUTHOOTFIN|CE|2500.0"
+  "N|MUTHOOTFIN|CE|2500.0",
+  "N|PNB|CE|145.0"
  ],
  "trades": [],
  "reminder": false,
@@ -33,13 +34,28 @@
   "last_refresh": 560
  },
  "index": {
-  "sent": [],
+  "sent": [
+   "BANKNIFTY|CE|63000.0"
+  ],
   "trades": [],
   "oi0": {
    "NIFTY": {},
    "BANKNIFTY": {}
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "BANKNIFTY",
+    "side": "CE",
+    "strike": 63000,
+    "time": "2026-12-24 09:30:00",
+    "entry": 63056.9,
+    "stop": 62920.0,
+    "t1": 63278.45,
+    "next": 63500.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "63,000 CE (8.7L)"
+   }
+  ]
  },
  "btst": {},
  "swing": {},
