@@ -66,7 +66,8 @@
     "stop": 25378.35,
     "t1": 25340.38,
     "next": 25300.0,
-    "t1_hit": true
+    "t1_hit": true,
+    "closed": "target"
    }
   ],
   "oi0": {
