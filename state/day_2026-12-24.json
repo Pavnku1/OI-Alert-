@@ -7,7 +7,22 @@
   "N|PNB|CE|145.0",
   "N|SUPREMEIND|PE|2900.0"
  ],
- "trades": [],
+ "trades": [
+  {
+   "sym": "COROMANDEL",
+   "side": "CE",
+   "wall": 2100.0,
+   "kind": "RUNNER",
+   "time": "2026-12-24 09:40:00",
+   "entry": 2130.0,
+   "stop": 2079.0,
+   "t1": 2182.8,
+   "t2": null,
+   "room": null,
+   "level": 2120.52,
+   "confirmed": true
+  }
+ ],
  "reminder": false,
  "pending": [
   {
@@ -24,22 +39,6 @@
     "room": null
    },
    "breached": "1,980 PE (4.9L)",
-   "next": "Nahi (runner, trail karo)"
-  },
-  {
-   "trade": {
-    "sym": "COROMANDEL",
-    "side": "CE",
-    "wall": 2100.0,
-    "kind": "RUNNER",
-    "time": "2026-12-24 09:35:00",
-    "entry": 2120.52,
-    "stop": 2079.0,
-    "t1": 2182.8,
-    "t2": null,
-    "room": null
-   },
-   "breached": "2,100 CE (1.3L)",
    "next": "Nahi (runner, trail karo)"
   }
  ],
