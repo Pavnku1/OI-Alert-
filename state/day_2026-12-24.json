@@ -59,6 +59,7 @@
  "index": {
   "sent": [
    "BANKNIFTY|CE|63000.0",
+   "NIFTY|PE|25300.0",
    "NIFTY|PE|25400.0"
   ],
   "trades": [
@@ -79,7 +80,20 @@
    "NIFTY": {},
    "BANKNIFTY": {}
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25300,
+    "time": "2026-12-24 13:40:00",
+    "entry": 25265.3,
+    "stop": 25330.0,
+    "t1": 25232.65,
+    "next": 25200.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "25,300 PE (69.3L)"
+   }
+  ]
  },
  "btst": {},
  "swing": {},
