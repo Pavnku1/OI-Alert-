@@ -7,7 +7,8 @@
   "N|MOTILALOFS|PE|1300.0",
   "N|MUTHOOTFIN|CE|2500.0",
   "N|PNB|CE|145.0",
-  "N|SUPREMEIND|PE|2900.0"
+  "N|SUPREMEIND|PE|2900.0",
+  "N|TATAPOWER|PE|315.0"
  ],
  "trades": [
   {
@@ -54,25 +55,23 @@
    "BANKNIFTY|CE|63000.0",
    "NIFTY|PE|25400.0"
   ],
-  "trades": [],
-  "oi0": {
-   "NIFTY": {},
-   "BANKNIFTY": {}
-  },
-  "pending": [
+  "trades": [
    {
     "name": "NIFTY",
     "side": "PE",
     "strike": 25400,
-    "time": "2026-12-24 09:45:00",
-    "entry": 25380.75,
+    "time": "2026-12-24 10:00:00",
+    "entry": 25378.35,
     "stop": 25430.0,
     "t1": 25340.38,
-    "next": 25300.0,
-    "expiry": "2026-12-29",
-    "oi_txt": "25,400 PE (93.6L)"
+    "next": 25300.0
    }
-  ]
+  ],
+  "oi0": {
+   "NIFTY": {},
+   "BANKNIFTY": {}
+  },
+  "pending": []
  },
  "btst": {},
  "swing": {},
