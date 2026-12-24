@@ -2,6 +2,7 @@
  "sent": [
   "E|BHARTIARTL|PE|1980.0",
   "E|COROMANDEL|CE|2100.0",
+  "N|DIVISLAB|CE|13000.0",
   "N|FORCEMOT|CE|27000.0",
   "N|GRASIM|CE|3100.0",
   "N|HEROMOTOCO|PE|5200.0",
@@ -56,7 +57,7 @@
  },
  "herozero": [],
  "hz_card": {
-  "last_refresh": 830
+  "last_refresh": 860
  },
  "index": {
   "sent": [
