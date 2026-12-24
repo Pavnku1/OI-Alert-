@@ -27,7 +27,8 @@
    "t2": null,
    "room": null,
    "level": 2120.52,
-   "confirmed": true
+   "confirmed": true,
+   "closed": "stop"
   },
   {
    "sym": "BHARTIARTL",
