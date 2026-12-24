@@ -1,8 +1,29 @@
 {
- "sent": [],
+ "sent": [
+  "E|BHARTIARTL|PE|1980.0",
+  "N|LTF|CE|260.0",
+  "N|MUTHOOTFIN|CE|2500.0"
+ ],
  "trades": [],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "BHARTIARTL",
+    "side": "PE",
+    "wall": 1980.0,
+    "kind": "RUNNER",
+    "time": "2026-12-24 09:25:00",
+    "entry": 1952.05,
+    "stop": 1999.8,
+    "t1": 1880.42,
+    "t2": null,
+    "room": null
+   },
+   "breached": "1,980 PE (4.9L)",
+   "next": "Nahi (runner, trail karo)"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
@@ -14,7 +35,11 @@
  "index": {
   "sent": [],
   "trades": [],
-  "oi0": {}
+  "oi0": {
+   "NIFTY": {},
+   "BANKNIFTY": {}
+  },
+  "pending": []
  },
  "btst": {},
  "swing": {},
