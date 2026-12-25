@@ -19,6 +19,32 @@
    "days": 4,
    "level": 1523.0,
    "retest_alert": "2026-12-22"
+  },
+  {
+   "sym": "LAURUSLABS",
+   "date": "2026-12-22",
+   "entry": 2849.0,
+   "stop": 2706.55,
+   "target": 3133.9,
+   "level": 2826.5,
+   "retest_alert": "2026-12-23"
+  },
+  {
+   "sym": "ACUTAAS",
+   "date": "2026-12-22",
+   "entry": 4434.6,
+   "stop": 4212.87,
+   "target": 4878.06,
+   "level": 4356.1
+  },
+  {
+   "sym": "BOSCHLTD",
+   "date": "2026-12-23",
+   "entry": 3140.0,
+   "stop": 2983.0,
+   "target": 3454.0,
+   "level": 2955.0,
+   "retest_alert": "2026-12-24"
   }
  ],
  "closed": [

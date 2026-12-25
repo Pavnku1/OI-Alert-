@@ -5,7 +5,7 @@ Levels: stop -5%, breakeven at +5% (stop -> entry), target +10%, time exit 60 tr
 Also tracks every open swing pick (state/swing.json) and reports target / stop / breakeven hits."""
 import time
 from datetime import time as dtime
-from common import _yahoo, fmt, load, save
+from common import _yahoo, fmt, load, save, bhavcopy
 
 UNIVERSE = ("RELIANCE TCS HDFCBANK ICICIBANK INFY HINDUNILVR ITC SBIN BHARTIARTL KOTAKBANK LT AXISBANK ASIANPAINT MARUTI "
             "SUNPHARMA TITAN ULTRACEMCO BAJFINANCE NESTLEIND WIPRO HCLTECH POWERGRID NTPC ONGC TATASTEEL JSWSTEEL M&M "
@@ -29,9 +29,15 @@ def run(now, st, msgs):
         ntxt = (f"Nifty {fmt(c.iloc[-1])} | 200 DMA {fmt(sma200)} | 20 din {(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f}% | "
                 f"filter {'ON ✅' if mkt_on else 'OFF ❌'}")
     buys, warns, px, lvls = [], [], {}, {}
-    for s in UNIVERSE:
+    # 25 Dec: scan ALL F&O stocks (NSE bhavcopy STO list), same as the emailed scan; fall back to the Nifty-50 list
+    try:
+        _, bh = bhavcopy(today)
+        univ = sorted(bh[bh.FinInstrmTp == "STO"].TckrSymb.unique()) or UNIVERSE
+    except Exception:
+        univ = UNIVERSE
+    for s in univ:
         d = _yahoo(s, "2y", "1d")
-        time.sleep(0.2)
+        time.sleep(0.1)
         if d is None or len(d) < 210 or d.t.iloc[-1].date() != today:
             continue
         x, prev = d.iloc[-1], d.iloc[:-1]
@@ -67,12 +73,13 @@ def run(now, st, msgs):
             book["closed"].append(dict(t, result="time")); continue
         keep.append(t)
     book["open"] = keep
-    lines = ["📊 SWING SCAN (3:10 PM) — 1 se 60 din ke liye", ntxt]
+    lines = [f"📊 SWING SCAN (3:10 PM) — {len(univ)} F&O stocks · 1 se 60 din ke liye", ntxt]
     buys.sort(reverse=True)
     if mkt_on and buys:
         lines.append("\n🟢 BUY (breakout):")
         for vx, s, c in buys[:5]:
-            lines.append(f"• {s} — {fmt(c)} · volume {vx:.1f}x\n  SL {fmt(c*0.95)} (−5%) · +5% pe SL entry pe · Target {fmt(c*1.10)} (+10%)\n"
+            big = s in UNIVERSE
+            lines.append(f"• {s}{'' if big else ' (mid-cap: size chhota rakho)'} — {fmt(c)} · volume {vx:.1f}x\n  SL {fmt(c*0.95)} (−5%) · +5% pe SL entry pe · Target {fmt(c*1.10)} (+10%)\n"
                          f"  ₹10k mein {int(10000 // c)} share")
             if not any(t["sym"] == s for t in book["open"]):
                 book["open"].append({"sym": s, "date": str(today), "entry": round(float(c), 2), "stop": round(float(c) * 0.95, 2),
