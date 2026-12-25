@@ -103,17 +103,24 @@ def run(now, st, msgs):
     msgs.append("\n".join(lines))
 
 
+def _rsi(c, n=14):
+    d = c.diff(); u = d.clip(lower=0).ewm(alpha=1 / n).mean(); v = (-d.clip(upper=0)).ewm(alpha=1 / n).mean()
+    return 100 - 100 / (1 + u / v)
+
+
 def retest_check(now, data, msgs, split_days, today):
-    """Intraday: when an open swing pick comes back to its breakout level (within 10 trading days of the signal),
-    send ONE alert per pick: price is at the retest, entry optional, SL level-2%, bounce target +3%.
-    Backtest (10y, 632 retests): +3% target hit 49%; a close >2% below the level failed 70% of the time."""
-    if not (dtime(9, 30) <= now.time() <= dtime(15, 20)):
+    """RETEST ALERT, two steps (backtest 10y, 632 retests of the swing breakouts):
+    1) 📍 touch: price comes back to the breakout level (within 10 trading days) -> heads-up only.
+    2) ⭐ 3:12-3:20 PM confirm (same day): close above level + green candle + RSI(14) > 60 -> entry.
+       That combination reached +3% in ~73% of cases (75% with MACD rising) vs 21% when the close was below the level."""
+    if not (dtime(9, 30) <= now.time() <= dtime(15, 22)):
         return
     book = load("swing.json", {"open": [], "closed": []})
     changed = False
+    confirm_time = dtime(15, 12) <= now.time() <= dtime(15, 22)
     for t in book["open"]:
         lvl = t.get("level")
-        if not lvl or t.get("retest_alert") or t["date"] == str(today):
+        if not lvl or t["date"] == str(today):
             continue
         if (today - __import__("datetime").date.fromisoformat(t["date"])).days > 14:
             continue
@@ -123,15 +130,37 @@ def retest_check(now, data, msgs, split_days, today):
         td, _ = split_days(df, today)
         if td.empty:
             continue
-        C, L = float(td.c.iloc[-1]), float(td.l.min())
-        if L <= lvl * 1.005 and C >= lvl * 0.98:
-            t["retest_alert"] = str(today)
-            changed = True
-            held = C >= lvl
-            msgs.append(f"📍 SWING RETEST — {t['sym']}\n"
-                        f"Breakout {t['date'][5:]} pe aaya tha (entry {fmt(t['entry'])}). Ab wapas breakout level {fmt(lvl)} pe aaya.\n"
-                        f"Price abhi: {fmt(C)} ({'level ke upar tika ✅' if held else 'level ke thoda neeche ⚠️'})\n"
-                        f"Chaho to entry le lo · SL {fmt(lvl * 0.98)} (level −2%) · Target {fmt(C * 1.03)} (+3% bounce) / swing target {fmt(t['target'])}\n"
-                        f"Backtest: retest ke baad 10 mein ~5 baar +3% aaya; level se 2% neeche close = breakout fail, bahar.\nYe financial advice nahi hai.")
+        O, C, L = float(td.o.iloc[0]), float(td.c.iloc[-1]), float(td.l.min())
+        touched = L <= lvl * 1.005 and L >= lvl * 0.98
+        if touched and t.get("retest_alert") != str(today) and not t.get("retest_done"):
+            t["retest_alert"] = str(today); changed = True
+            msgs.append(f"📍 RETEST ALERT — {t['sym']}\n"
+                        f"Breakout {t['date'][5:]} (entry {fmt(t['entry'])}) ke baad wapas level {fmt(lvl)} pe aaya. Price abhi {fmt(C)}.\n"
+                        f"Abhi entry nahi — 3:15 PM tak dekho: level ke upar GREEN candle me band ho, tab ⭐ confirm alert aayega.\n"
+                        f"Level {fmt(lvl * 0.98)} (−2%) ke neeche gaya to breakout fail.")
+        if confirm_time and t.get("retest_alert") == str(today) and t.get("confirm_sent") != str(today):
+            t["confirm_sent"] = str(today); changed = True
+            dd = _yahoo(t["sym"], "1y", "1d")
+            rsi = mh_up = None
+            if dd is not None and len(dd) > 60:
+                c = dd.c.copy()
+                if dd.t.iloc[-1].date() == today:
+                    c.iloc[-1] = C
+                rsi = float(_rsi(c).iloc[-1])
+                m = c.ewm(span=12).mean() - c.ewm(span=26).mean(); h = m - m.ewm(span=9).mean()
+                mh_up = bool(h.iloc[-1] > h.iloc[-2])
+            ok = C > lvl and C > O and rsi is not None and rsi > 60
+            if ok:
+                t["retest_done"] = True
+                msgs.append(f"⭐ RETEST ALERT — ENTRY: {t['sym']}\n"
+                            f"Level {fmt(lvl)} ke upar green candle ✅ · RSI {rsi:.0f} ✅ · MACD {'badh raha ✅' if mh_up else 'flat'}\n"
+                            f"Entry ~{fmt(C)} · SL {fmt(lvl * 0.98)} (level −2%) · Target {fmt(C * 1.03)} (+3%)\n"
+                            f"Backtest: aise setup me ~{75 if mh_up else 73}% baar +3% aaya. 2-3 din me na chale to bahar.\nYe financial advice nahi hai.")
+            else:
+                why = [] 
+                if C <= lvl: why.append("close level ke neeche")
+                if C <= O: why.append("red candle")
+                if rsi is not None and rsi <= 60: why.append(f"RSI {rsi:.0f}")
+                msgs.append(f"❌ RETEST ALERT — {t['sym']}: aaj entry nahi ({', '.join(why) or 'data nahi'}). Kal phir dekhenge.")
     if changed:
         save("swing.json", book)
