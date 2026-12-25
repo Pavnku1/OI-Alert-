@@ -45,6 +45,16 @@
    "target": 3454.0,
    "level": 2955.0,
    "retest_alert": "2026-12-24"
+  },
+  {
+   "sym": "ZYDUSLIFE",
+   "date": "2026-12-17",
+   "entry": 1333.5,
+   "stop": 1266.83,
+   "target": 1466.85,
+   "level": 1264.5,
+   "window": 24,
+   "source": "chart breakout list"
   }
  ],
  "closed": [

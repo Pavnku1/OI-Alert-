@@ -122,7 +122,7 @@ def retest_check(now, data, msgs, split_days, today):
         lvl = t.get("level")
         if not lvl or t["date"] == str(today):
             continue
-        if (today - __import__("datetime").date.fromisoformat(t["date"])).days > 14:
+        if (today - __import__("datetime").date.fromisoformat(t["date"])).days > t.get("window", 14):
             continue
         df = data.get(t["sym"])
         if df is None:
