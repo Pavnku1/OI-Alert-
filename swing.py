@@ -28,7 +28,7 @@ def run(now, st, msgs):
         mkt_on = c.iloc[-1] > sma200 and c.iloc[-1] > c.iloc[-21]
         ntxt = (f"Nifty {fmt(c.iloc[-1])} | 200 DMA {fmt(sma200)} | 20 din {(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f}% | "
                 f"filter {'ON ✅' if mkt_on else 'OFF ❌'}")
-    buys, warns, px = [], [], {}
+    buys, warns, px, lvls = [], [], {}, {}
     for s in UNIVERSE:
         d = _yahoo(s, "2y", "1d")
         time.sleep(0.2)
@@ -42,6 +42,7 @@ def run(now, st, msgs):
         pos = (x.c - x.l) / max(x.h - x.l, 1e-9)
         if x.c > prev.c.iloc[-20:].max() and x.c > sma200 and ema50 > sma200 and volx >= 1.7 and pos >= 0.6:
             buys.append((volx, s, x.c))
+            lvls[s] = prev.c.iloc[-20:].max()
         if x.c < prev.c.iloc[-20:].min() and x.c < sma200 and ema50 < sma200 and volx >= 1.7 and pos <= 0.4:
             warns.append((volx, s, x.c, prev.c.iloc[-20:].min()))
     # ---- update open swing picks
@@ -75,7 +76,7 @@ def run(now, st, msgs):
                          f"  ₹10k mein {int(10000 // c)} share")
             if not any(t["sym"] == s for t in book["open"]):
                 book["open"].append({"sym": s, "date": str(today), "entry": round(float(c), 2), "stop": round(float(c) * 0.95, 2),
-                                     "target": round(float(c) * 1.10, 2)})
+                                     "target": round(float(c) * 1.10, 2), "level": round(float(lvls[s]), 2)})
     elif not mkt_on:
         lines.append("\nMarket filter OFF — aaj koi naya BUY nahi.")
     else:
@@ -93,3 +94,37 @@ def run(now, st, msgs):
     lines.append("\nBacktest: 10 mein ~4 target, ~6 stop — phir bhi plus (jeet haar se dugni). Stop-loss zaroori.\nYe financial advice nahi hai.")
     save("swing.json", book)
     msgs.append("\n".join(lines))
+
+
+def retest_check(now, data, msgs, split_days, today):
+    """Intraday: when an open swing pick comes back to its breakout level (within 10 trading days of the signal),
+    send ONE alert per pick: price is at the retest, entry optional, SL level-2%, bounce target +3%.
+    Backtest (10y, 632 retests): +3% target hit 49%; a close >2% below the level failed 70% of the time."""
+    if not (dtime(9, 30) <= now.time() <= dtime(15, 20)):
+        return
+    book = load("swing.json", {"open": [], "closed": []})
+    changed = False
+    for t in book["open"]:
+        lvl = t.get("level")
+        if not lvl or t.get("retest_alert") or t["date"] == str(today):
+            continue
+        if (today - __import__("datetime").date.fromisoformat(t["date"])).days > 14:
+            continue
+        df = data.get(t["sym"])
+        if df is None:
+            continue
+        td, _ = split_days(df, today)
+        if td.empty:
+            continue
+        C, L = float(td.c.iloc[-1]), float(td.l.min())
+        if L <= lvl * 1.005 and C >= lvl * 0.98:
+            t["retest_alert"] = str(today)
+            changed = True
+            held = C >= lvl
+            msgs.append(f"📍 SWING RETEST — {t['sym']}\n"
+                        f"Breakout {t['date'][5:]} pe aaya tha (entry {fmt(t['entry'])}). Ab wapas breakout level {fmt(lvl)} pe aaya.\n"
+                        f"Price abhi: {fmt(C)} ({'level ke upar tika ✅' if held else 'level ke thoda neeche ⚠️'})\n"
+                        f"Chaho to entry le lo · SL {fmt(lvl * 0.98)} (level −2%) · Target {fmt(C * 1.03)} (+3% bounce) / swing target {fmt(t['target'])}\n"
+                        f"Backtest: retest ke baad 10 mein ~5 baar +3% aaya; level se 2% neeche close = breakout fail, bahar.\nYe financial advice nahi hai.")
+    if changed:
+        save("swing.json", book)

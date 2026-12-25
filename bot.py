@@ -340,6 +340,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         print("btst error:", repr(e)[:200])
     try:
         import swing
+        swing.retest_check(now, data, msgs, split_days, today)
         swing.run(now, st, msgs)
     except Exception as e:
         print("swing error:", repr(e)[:200])
