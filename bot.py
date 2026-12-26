@@ -360,7 +360,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         print("swing error:", repr(e)[:200])
     try:
         import chartscan
-        chartscan.run_live(now, data, W, st, msgs, dhan, split_days, today)
+        pass   # 26 Dec: chart+OI breakout list folded into the 3:10 TOP PICKS (gap-up breakout = 3 points)
     except Exception as e:
         print("chartscan error:", repr(e)[:200])
 

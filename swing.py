@@ -33,6 +33,7 @@ def run(now, st, msgs, dhan=None):
     import score as _score
     scores = []
     vortex = []                      # fresh Vortex bullish cross today (checked against live OI below)
+    cand = {}                        # stock -> (signals, close, volx) for the combined TOP PICKS
     # 25 Dec: scan ALL F&O stocks (NSE bhavcopy STO list), same as the emailed scan; fall back to the Nifty-50 list
     try:
         _, bh = bhavcopy(today)
@@ -65,9 +66,32 @@ def run(now, st, msgs, dhan=None):
         ema50 = prev.c.ewm(span=50).mean().iloc[-1]
         volx = x.v / max(prev.v.iloc[-20:].mean(), 1)
         pos = (x.c - x.l) / max(x.h - x.l, 1e-9)
+        sig = {}
         if x.c > prev.c.iloc[-20:].max() and x.c > sma200 and ema50 > sma200 and volx >= 1.7 and pos >= 0.6:
             buys.append((volx, s, x.c))
             lvls[s] = prev.c.iloc[-20:].max()
+            sig["swing breakout"] = 1
+        p1 = d.iloc[-2]
+        if x.l > p1.h and x.c > prev.h.iloc[-50:].max() and volx >= 1.5 and pos >= 0.75:
+            sig["gap-up breakout"] = 3
+        rsi_now = float(_score._rsi(d.c).iloc[-1])
+        # retest confirm: a swing-style breakout in the previous 10 sessions, today back at that level, close above, green, RSI > 60
+        try:
+            for j in range(len(d) - 11, len(d) - 1):
+                pj = d.iloc[:j]
+                lvl_j = pj.c.iloc[-20:].max(); xj = d.iloc[j]
+                if xj.c > lvl_j and xj.v >= 1.7 * pj.v.iloc[-20:].mean():
+                    if lvl_j * 0.98 <= x.l <= lvl_j * 1.005 and x.c > lvl_j and x.c > x.o and rsi_now > 60:
+                        sig["retest confirm"] = 2; lvls.setdefault(s, lvl_j)
+                    break
+        except Exception:
+            pass
+        if any(v[0] == s for v in vortex):
+            sig["vortex cross"] = 0           # points only if OI confirms (below)
+        if any(v[1] == s for v in scores):
+            sig["pavan score 75+"] = 1
+        if sig:
+            cand[s] = (sig, float(x.c), volx)
         if x.c < prev.c.iloc[-20:].min() and x.c < sma200 and ema50 < sma200 and volx >= 1.7 and pos <= 0.4:
             warns.append((volx, s, x.c, prev.c.iloc[-20:].min()))
     # ---- update open swing picks
@@ -93,45 +117,50 @@ def run(now, st, msgs, dhan=None):
         keep.append(t)
     book["open"] = keep
     lines = [f"📊 SWING SCAN (3:10 PM) — {len(univ)} F&O stocks · 1 se 60 din ke liye", ntxt]
-    buys.sort(reverse=True)
-    if mkt_on and buys:
-        lines.append("\n🟢 BUY (breakout):")
-        for vx, s, c in buys[:5]:
-            big = s in UNIVERSE
-            lines.append(f"• {s}{'' if big else ' (mid-cap: size chhota rakho)'} — {fmt(c)} · volume {vx:.1f}x\n  SL {fmt(c*0.95)} (−5%) · +5% pe SL entry pe · Target {fmt(c*1.10)} (+10%)\n"
-                         f"  ₹10k mein {int(10000 // c)} share")
-            if not any(t["sym"] == s for t in book["open"]):
-                book["open"].append({"sym": s, "date": str(today), "entry": round(float(c), 2), "stop": round(float(c) * 0.95, 2),
-                                     "target": round(float(c) * 1.10, 2), "level": round(float(lvls[s]), 2)})
-    elif not mkt_on:
-        lines.append("\nMarket filter OFF — aaj koi naya BUY nahi.")
-    else:
-        lines.append("\nAaj koi BUY setup nahi — intezaar bhi ek trade hai.")
-    if scores:
-        lines.append("\n🎯 PAVAN SCORE (1–5 din) — top 5:")
-        for sc_, s_, c_, why_ in sorted(scores, reverse=True)[:5]:
-            lines.append(f"• {s_} — {sc_}/100 · {fmt(c_)} · {', '.join(why_[:3])}")
-    # 🔵 Vortex + OI (2026 test: cross + put writing >10% + PCR >0.8 -> 58% hit +5% before -5%, vs 46% for all crosses)
-    vx_ok = []
-    if vortex and dhan is not None and getattr(dhan, "ok", False):
+    # 🏆 TOP PICKS — every signal scored together (points = how well it tested on 2026 F&O data):
+    #   gap-up breakout 3 (55% / 36%) · Vortex cross + put writing + PCR 0.8+ 3 (58% / 37%)
+    #   put writing >10% + PCR 0.8+ 2 (51% / 43%) · retest confirm 2 · swing breakout 1 · Pavan score 75+ 1
+    oi = {}
+    if dhan is not None and getattr(dhan, "ok", False) and cand:
         import mypos
-        for s_, c_ in vortex[:25]:
+        order = sorted(cand, key=lambda k: -sum(cand[k][0].values()))[:30]
+        for s_ in order:
             try:
-                spot, ch = mypos.chain(dhan, s_, None)
+                _, ch = mypos.chain(dhan, s_, None)
                 if ch is None or not len(ch):
                     continue
+                c_ = cand[s_][1]
                 near = ch[(ch.index > c_ * 0.95) & (ch.index < c_ * 1.05)]
                 pe_chg = (near.pe.sum() / near.pe0.sum() - 1) * 100 if near.pe0.sum() > 0 else 0
-                pcr = ch.pe.sum() / max(ch.ce.sum(), 1)
-                if pe_chg > 10 and pcr > 0.8:
-                    vx_ok.append((pe_chg, s_, c_, pcr))
+                oi[s_] = (pe_chg, ch.pe.sum() / max(ch.ce.sum(), 1))
             except Exception:
                 continue
-    if vx_ok:
-        lines.append("\n🔵 VORTEX + OI (blue ne red cross kiya + put writing + PCR 0.8+):")
-        for pe_chg, s_, c_, pcr in sorted(vx_ok, reverse=True)[:5]:
-            lines.append(f"• {s_} — {fmt(c_)} · put OI {pe_chg:+.0f}% · PCR {pcr:.2f} · SL −5% {fmt(c_ * 0.95)} · target +5% {fmt(c_ * 1.05)}")
-        lines.append("  (2026 test: 58% jeet / 37% haar, 20 din mein)")
+    picks = []
+    for s_, (sig, c_, vx_) in cand.items():
+        sig = dict(sig)
+        if s_ in oi and oi[s_][0] > 10 and oi[s_][1] > 0.8:
+            sig["put writing + PCR 0.8+"] = 2
+            if "vortex cross" in sig:
+                sig["vortex cross"] = 1        # vortex+OI combo = 1 + 2 = 3 points
+        pts = sum(sig.values())
+        if pts >= 3:
+            picks.append((pts, s_, c_, sig))
+    picks.sort(key=lambda r: -r[0])
+    lines.append("\n🏆 TOP PICKS (saare signal milake, 3+ points):" if picks else "\n🏆 TOP PICKS: aaj koi stock 3+ points pe nahi — intezaar bhi ek trade hai.")
+    for pts, s_, c_, sig in picks[:6]:
+        lvl = lvls.get(s_)
+        sl = lvl * 0.98 if lvl and "retest confirm" in sig else c_ * 0.95
+        o = oi.get(s_)
+        lines.append(f"• {s_}{'' if s_ in UNIVERSE else ' (mid-cap)'} — {fmt(c_)} · {pts} points\n"
+                     f"  {' + '.join(k for k, v in sig.items() if v > 0)}"
+                     + (f" · put OI {o[0]:+.0f}%, PCR {o[1]:.2f}" if o else "")
+                     + f"\n  SL {fmt(sl)} · Target +5% {fmt(c_ * 1.05)} / +10% {fmt(c_ * 1.10)}")
+        if not any(t["sym"] == s_ for t in book["open"]):
+            book["open"].append({"sym": s_, "date": str(today), "entry": round(c_, 2), "stop": round(sl, 2),
+                                 "target": round(c_ * 1.10, 2), "level": round(float(lvl), 2) if lvl else round(c_, 2),
+                                 "source": "top picks", "points": pts})
+    if not mkt_on and picks:
+        lines.append("  ⚠️ Market filter OFF (Nifty kamzor) — quantity aadhi rakho.")
     if warns:
         lines.append("\n⚠️ Breakdown warning (naya BUY mat lo, short signal NAHI):")
         for vx, s, c, lo in sorted(warns, reverse=True)[:5]:
