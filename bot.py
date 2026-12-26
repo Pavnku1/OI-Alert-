@@ -353,7 +353,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     try:
         import swing
         swing.retest_check(now, data, msgs, split_days, today)
-        swing.run(now, st, msgs)
+        swing.run(now, st, msgs, dhan)
         import railway
         railway.run(now, st, msgs)
     except Exception as e:

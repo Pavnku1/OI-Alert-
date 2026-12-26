@@ -4,6 +4,7 @@ price > 200-SMA AND 50-EMA > 200-SMA AND volume so far >= 1.7x 20-day avg AND cl
 Levels: stop -5%, breakeven at +5% (stop -> entry), target +10%, time exit 60 trading days.
 Also tracks every open swing pick (state/swing.json) and reports target / stop / breakeven hits."""
 import time
+import pandas as pd
 from datetime import time as dtime
 from common import _yahoo, fmt, load, save, bhavcopy
 
@@ -13,7 +14,7 @@ UNIVERSE = ("RELIANCE TCS HDFCBANK ICICIBANK INFY HINDUNILVR ITC SBIN BHARTIARTL
             "APOLLOHOSP TMPV HINDALCO BPCL SBILIFE HDFCLIFE TATACONSUM BAJAJFINSV SHRIRAMFIN TRENT BEL").split()
 
 
-def run(now, st, msgs):
+def run(now, st, msgs, dhan=None):
     sw = st.setdefault("swing", {})
     if sw.get("sent") or not (dtime(15, 8) <= now.time() <= dtime(15, 25)):
         return
@@ -31,6 +32,7 @@ def run(now, st, msgs):
     buys, warns, px, lvls = [], [], {}, {}
     import score as _score
     scores = []
+    vortex = []                      # fresh Vortex bullish cross today (checked against live OI below)
     # 25 Dec: scan ALL F&O stocks (NSE bhavcopy STO list), same as the emailed scan; fall back to the Nifty-50 list
     try:
         _, bh = bhavcopy(today)
@@ -44,6 +46,15 @@ def run(now, st, msgs):
             continue
         x, prev = d.iloc[-1], d.iloc[:-1]
         px[s] = (x.h, x.l, x.c)
+        try:
+            pc_, ph_, pl_ = d.c.shift(1), d.h.shift(1), d.l.shift(1)
+            tr_ = pd.concat([d.h - d.l, (d.h - pc_).abs(), (d.l - pc_).abs()], axis=1).max(axis=1)
+            vip = (d.h - pl_).abs().rolling(14).sum() / tr_.rolling(14).sum()
+            vim = (d.l - ph_).abs().rolling(14).sum() / tr_.rolling(14).sum()
+            if vip.iloc[-1] > vim.iloc[-1] and vip.iloc[-2] <= vim.iloc[-2] and float(_score._rsi(d.c).iloc[-1]) <= 70:
+                vortex.append((s, float(x.c)))
+        except Exception:
+            pass
         try:
             sc_, why_ = _score.daily_score(d)
             if sc_ >= 75:
@@ -100,6 +111,27 @@ def run(now, st, msgs):
         lines.append("\n🎯 PAVAN SCORE (1–5 din) — top 5:")
         for sc_, s_, c_, why_ in sorted(scores, reverse=True)[:5]:
             lines.append(f"• {s_} — {sc_}/100 · {fmt(c_)} · {', '.join(why_[:3])}")
+    # 🔵 Vortex + OI (2026 test: cross + put writing >10% + PCR >0.8 -> 58% hit +5% before -5%, vs 46% for all crosses)
+    vx_ok = []
+    if vortex and dhan is not None and getattr(dhan, "ok", False):
+        import mypos
+        for s_, c_ in vortex[:25]:
+            try:
+                spot, ch = mypos.chain(dhan, s_, None)
+                if ch is None or not len(ch):
+                    continue
+                near = ch[(ch.index > c_ * 0.95) & (ch.index < c_ * 1.05)]
+                pe_chg = (near.pe.sum() / near.pe0.sum() - 1) * 100 if near.pe0.sum() > 0 else 0
+                pcr = ch.pe.sum() / max(ch.ce.sum(), 1)
+                if pe_chg > 10 and pcr > 0.8:
+                    vx_ok.append((pe_chg, s_, c_, pcr))
+            except Exception:
+                continue
+    if vx_ok:
+        lines.append("\n🔵 VORTEX + OI (blue ne red cross kiya + put writing + PCR 0.8+):")
+        for pe_chg, s_, c_, pcr in sorted(vx_ok, reverse=True)[:5]:
+            lines.append(f"• {s_} — {fmt(c_)} · put OI {pe_chg:+.0f}% · PCR {pcr:.2f} · SL −5% {fmt(c_ * 0.95)} · target +5% {fmt(c_ * 1.05)}")
+        lines.append("  (2026 test: 58% jeet / 37% haar, 20 din mein)")
     if warns:
         lines.append("\n⚠️ Breakdown warning (naya BUY mat lo, short signal NAHI):")
         for vx, s, c, lo in sorted(warns, reverse=True)[:5]:
