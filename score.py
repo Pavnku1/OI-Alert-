@@ -13,7 +13,8 @@ import numpy as np
 import pandas as pd
 from common import fmt, load, save, WALL_FRAC
 
-INDEX = {"NIFTY": ("^NSEI", 0.25), "BANKNIFTY": ("^NSEBANK", 0.35), "SENSEX": ("^BSESN", 0.25)}   # room_ok %
+INDEX = {"NIFTY": ("^NSEI", 0.25), "BANKNIFTY": ("^NSEBANK", 0.35), "SENSEX": ("^BSESN", 0.25),
+         "FINNIFTY": ("NIFTY_FIN_SERVICE", 0.30), "MIDCPNIFTY": ("NIFTY_MID_SELECT", 0.35)}   # room_ok %
 
 
 def _rsi(c, n=14):
@@ -105,7 +106,7 @@ def run_index(now, data, st, msgs, dhan, split_days, today):
         if len(td) < 6 or pv.empty: continue
         p = price_parts(td, pv)
         try:
-            _, ch = mypos.chain(dhan, name, None)
+            _, ch = mypos.chain(dhan, name, None, skip_near_days=3 if name in ("FINNIFTY", "MIDCPNIFTY") else 0)
         except Exception:
             ch = None
         ce, w1, r1 = side_score(p, "CE", ch, room_ok)

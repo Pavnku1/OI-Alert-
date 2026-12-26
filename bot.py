@@ -15,7 +15,7 @@ from common import (MAX_VOL, MKT_FILTER, MAX_CHG, PAST_MIN, PAST_MAX, IST, BREAK
                     Dhan, bhavcopy, candles, fmt, load, now_ist, save, telegram, walls_from_bhav)
 
 NIFTY = "^NSEI"
-INDEX_YAHOO = ["^NSEI", "^NSEBANK", "^BSESN"]
+INDEX_YAHOO = ["^NSEI", "^NSEBANK", "^BSESN", "NIFTY_FIN_SERVICE", "NIFTY_MID_SELECT"]
 
 
 def classify(room):

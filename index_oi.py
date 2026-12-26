@@ -1,7 +1,7 @@
-"""Index OI wall-break alerts: NIFTY, BANKNIFTY, SENSEX. Called from bot.main every 5 minutes.
+"""Index OI wall-break alerts: NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX. Called from bot.main every 5 minutes.
 
 OI walls: Dhan live option chain (nearest expiry) when DHAN secrets are set; otherwise yesterday's NSE bhavcopy
-(NIFTY / BANKNIFTY only - SENSEX needs Dhan). Price: Yahoo 5-min index candles.
+(NSE indices only - SENSEX needs Dhan). Price: Yahoo 5-min index candles.
 VWAP: Dhan index-futures 5-min candles when available, else the day's average price (index has no volume).
 
 CE entry: a call wall between yesterday's close and LTP, 5-min close above it + buffer, price above VWAP,
@@ -19,7 +19,21 @@ IDX = {
     "NIFTY":     {"yahoo": "^NSEI",    "dhan": 13, "step": 50,  "buf": 10, "min_room": 60,  "sl": 30,  "fut": "NIFTY"},
     "BANKNIFTY": {"yahoo": "^NSEBANK", "dhan": 25, "step": 100, "buf": 25, "min_room": 150, "sl": 80,  "fut": "BANKNIFTY"},
     "SENSEX":    {"yahoo": "^BSESN",   "dhan": 51, "step": 100, "buf": 30, "min_room": 200, "sl": 100, "fut": None},
+    # 27 Dec: monthly-expiry indices. Levels scaled from NIFTY by price (FINNIFTY ~28,300, MIDCPNIFTY ~14,200).
+    # skip_days: don't use an expiry this close (last-week rollover makes near-series OI walls unreliable).
+    "FINNIFTY":   {"yahoo": "NIFTY_FIN_SERVICE", "dhan": 27,  "step": 50, "buf": 12, "min_room": 70, "sl": 35,
+                   "fut": "FINNIFTY", "skip_days": 3},
+    "MIDCPNIFTY": {"yahoo": "NIFTY_MID_SELECT",  "dhan": 442, "step": 25, "buf": 6,  "min_room": 35, "sl": 18,
+                   "fut": "MIDCPNIFTY", "skip_days": 3},
 }
+
+
+def _pick_exp(exps, today, skip_days=0):
+    """Nearest expiry, skipping expiry day itself and (if skip_days) any expiry fewer than skip_days days away."""
+    exps = sorted(e for e in exps if e[:10] >= str(today))
+    lim = str(date.fromisoformat(str(today)[:10]) + timedelta(days=skip_days)) if skip_days else str(today)
+    ok = [e for e in exps if e[:10] > lim] if skip_days else [e for e in exps if e[:10] != str(today)]
+    return (ok or exps)[0]
 BAND = 0.03          # only strikes within 3% of spot count
 
 
@@ -27,8 +41,7 @@ def walls_bhav(bh, name, today):
     o = bh[(bh.FinInstrmTp == "IDO") & (bh.TckrSymb == name)]
     if o.empty:
         return None
-    exps = sorted(e for e in o.XpryDt.unique() if e >= str(today))
-    exp = exps[1] if exps[0][:10] == str(today) and len(exps) > 1 else exps[0]      # no expiry-day (0 DTE) buys
+    exp = _pick_exp(o.XpryDt.unique(), today, IDX[name].get("skip_days", 0))      # no expiry-day (0 DTE) buys
     o = o[o.XpryDt == exp]
     ce = o[o.OptnTp == "CE"].groupby("StrkPric").OpnIntrst.sum()
     pe = o[o.OptnTp == "PE"].groupby("StrkPric").OpnIntrst.sum()
@@ -38,9 +51,7 @@ def walls_bhav(bh, name, today):
 def walls_dhan(d, cfg):
     try:
         exps = d._post("/optionchain/expirylist", {"UnderlyingScrip": cfg["dhan"], "UnderlyingSeg": "IDX_I"})
-        today = datetime.now(IST).date().isoformat()
-        exps = sorted(e for e in exps if e >= today)
-        exp = exps[1] if exps[0][:10] == today and len(exps) > 1 else exps[0]
+        exp = _pick_exp(exps, datetime.now(IST).date().isoformat(), cfg.get("skip_days", 0))
         j = d._post("/optionchain", {"UnderlyingScrip": cfg["dhan"], "UnderlyingSeg": "IDX_I", "Expiry": exp})
         ce, pe = {}, {}
         for k, v in (j.get("oc") or {}).items():
