@@ -4,6 +4,7 @@ price > 200-SMA AND 50-EMA > 200-SMA AND volume so far >= 1.7x 20-day avg AND cl
 Levels: stop -5%, breakeven at +5% (stop -> entry), target +10%, time exit 60 trading days.
 Also tracks every open swing pick (state/swing.json) and reports target / stop / breakeven hits."""
 import time
+import numpy as np
 import pandas as pd
 from datetime import time as dtime
 from common import _yahoo, fmt, load, save, bhavcopy
@@ -38,6 +39,7 @@ def run(now, st, msgs, dhan=None):
     scores = []
     vortex = []                      # fresh Vortex bullish cross today (checked against live OI below)
     cand = {}                        # stock -> (signals, close, volx) for the combined TOP PICKS
+    pe_cand = {}                     # stock -> (signals, close) for PE TOP PICKS (only when Nifty is falling)
     # 25 Dec: scan ALL F&O stocks (NSE bhavcopy STO list), same as the emailed scan; fall back to the Nifty-50 list
     try:
         _, bh = bhavcopy(today)
@@ -120,6 +122,13 @@ def run(now, st, msgs, dhan=None):
             except Exception:
                 pass
             cand[s] = (sig, float(x.c), volx)
+        if nifty_dn:
+            try:
+                pe_c = _pe_signals(d, n)
+                if pe_c:
+                    pe_cand[s] = (pe_c, float(x.c))
+            except Exception:
+                pass
         if x.c < prev.c.iloc[-20:].min() and x.c < sma200 and ema50 < sma200 and volx >= 1.7 and pos <= 0.4:
             warns.append((volx, s, x.c, prev.c.iloc[-20:].min()))
     # ---- update open swing picks
@@ -129,6 +138,21 @@ def run(now, st, msgs, dhan=None):
             keep.append(t); continue
         h, l, c = px[t["sym"]]
         t["days"] = t.get("days", 0) + 1
+        if t.get("side") == "PE":                       # put trade: stock must fall
+            if l <= t["target"]:
+                upd.append(f"🎯 {t['sym']} PE — TARGET {fmt(t['target'])} hit (stock −10%), entry {fmt(t['entry'])} ({t['date']})")
+                book["closed"].append(dict(t, result="target")); continue
+            if h >= t["stop"]:
+                r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit (stock +5%)"
+                upd.append(f"🛑 {t['sym']} PE — {r}, entry {fmt(t['entry'])} ({t['date']})")
+                book["closed"].append(dict(t, result="be" if t.get("be") else "stop")); continue
+            if not t.get("be") and l <= t["entry"] * 0.95:
+                t["be"], t["stop"] = True, t["entry"]
+                upd.append(f"✅ {t['sym']} PE — −5% aa gaya, SL ab entry {fmt(t['entry'])} pe")
+            if t["days"] >= 20:
+                upd.append(f"⏳ {t['sym']} PE — 20 din pure, bahar niklo ({fmt(c)})")
+                book["closed"].append(dict(t, result="time")); continue
+            keep.append(t); continue
         if h >= t["target"]:
             upd.append(f"🎯 {t['sym']} — TARGET {fmt(t['target'])} hit (+10%), entry {fmt(t['entry'])} ({t['date']})")
             book["closed"].append(dict(t, result="target")); continue
@@ -190,7 +214,7 @@ def run(now, st, msgs, dhan=None):
                      + (f" · {', '.join(k for k, v in sig.items() if v < 0)}" if any(v < 0 for v in sig.values()) else "")
                      + (f" · put OI {o[0]:+.0f}%, PCR {o[1]:.2f}" if o else "")
                      + f"\n  SL {fmt(sl)} · Target +5% {fmt(c_ * 1.05)} / +10% {fmt(c_ * 1.10)}")
-        if not any(t["sym"] == s_ for t in book["open"]):
+        if not any(t["sym"] == s_ and t.get("side") != "PE" for t in book["open"]):
             book["open"].append({"sym": s_, "date": str(today), "entry": round(c_, 2), "stop": round(sl, 2),
                                  "target": round(c_ * 1.10, 2), "level": round(float(lvl), 2) if lvl else round(c_, 2),
                                  "source": "top picks", "points": pts})
@@ -199,12 +223,56 @@ def run(now, st, msgs, dhan=None):
         lines.append("\n🔻 Nifty neeche hone se TOP PICKS se bahar (sirf test ke liye, entry nahi): "
                      + ", ".join(f"{s_} {fmt(c_)} ({p_} pts)" for p_, s_, c_ in cut[:6]))
         for p_, s_, c_ in cut[:6]:
-            if not any(t["sym"] == s_ for t in book["open"]):
+            if not any(t["sym"] == s_ and t.get("side") != "PE" for t in book["open"]):
                 book["open"].append({"sym": s_, "date": str(today), "entry": round(c_, 2), "stop": round(c_ * 0.95, 2),
                                      "target": round(c_ * 1.10, 2), "level": round(c_, 2),
                                      "source": "top picks (nifty neeche)", "points": p_ - 2})
     if not mkt_on and picks:
         lines.append("  ⚠️ Market filter OFF (Nifty kamzor) — quantity aadhi rakho.")
+    # 🔻 PE TOP PICKS — only when Nifty is falling. 2026 F&O test (Nifty-down days, -5% before +5% in 20 days):
+    #   random short 54/42 · 3+ points 64/32 (top 6 a day 61/35) · 4+ points 69/27
+    #   slow SELL signal (MACD below zero / EMA 9-20 down / Aroon down) 2 · was stronger than Nifty +1
+    #   call writing >10% + PCR < 0.7 +1 · Bollinger squeeze +1 · ATR expanding -2 · already -3% today -2 · was weaker than Nifty -1
+    #   (Donchian / Keltner / gap-down breakdowns tested WORSE than random on falling days: 42-47% — not used)
+    if nifty_dn:
+        pe_oi = {}
+        if dhan is not None and getattr(dhan, "ok", False) and pe_cand:
+            import mypos
+            for s_ in sorted(pe_cand, key=lambda k: -sum(pe_cand[k][0].values()))[:20]:
+                try:
+                    _, ch = mypos.chain(dhan, s_, None, skip_near_days=6)
+                    if ch is None or not len(ch):
+                        continue
+                    c_ = pe_cand[s_][1]
+                    near = ch[(ch.index > c_ * 0.95) & (ch.index < c_ * 1.05)]
+                    ce_chg = (near.ce.sum() / near.ce0.sum() - 1) * 100 if near.ce0.sum() > 0 else 0
+                    pe_oi[s_] = (ce_chg, ch.pe.sum() / max(ch.ce.sum(), 1))
+                except Exception:
+                    continue
+        pe_picks = []
+        for s_, (sig, c_) in pe_cand.items():
+            sig = dict(sig)
+            o = pe_oi.get(s_)
+            if o and o[0] > 10 and o[1] < 0.7:
+                sig["call writing + PCR 0.7 se kam"] = 1
+            p_ = sum(sig.values())
+            if p_ >= 3:
+                pe_picks.append((p_, s_, c_, sig))
+        pe_picks.sort(key=lambda r: -r[0])
+        lines.append("\n🔻 PE TOP PICKS (Nifty neeche, 3+ points):" if pe_picks else "\n🔻 PE TOP PICKS: aaj koi stock 3+ points pe nahi.")
+        for p_, s_, c_, sig in pe_picks[:6]:
+            o = pe_oi.get(s_)
+            lines.append(f"• {s_} — {fmt(c_)} · {p_} points\n"
+                         f"  {' + '.join(k for k, v in sig.items() if v > 0)}"
+                         + (f" · {', '.join(k for k, v in sig.items() if v < 0)}" if any(v < 0 for v in sig.values()) else "")
+                         + (f" · call OI {o[0]:+.0f}%, PCR {o[1]:.2f}" if o else "")
+                         + f"\n  SL {fmt(c_ * 1.05)} (stock +5%) · Target −5% {fmt(c_ * 0.95)} / −10% {fmt(c_ * 0.90)}")
+            if not any(t["sym"] == s_ and t.get("side") == "PE" for t in book["open"]):
+                book["open"].append({"sym": s_, "side": "PE", "date": str(today), "entry": round(c_, 2),
+                                     "stop": round(c_ * 1.05, 2), "target": round(c_ * 0.90, 2), "level": round(c_, 2),
+                                     "source": "pe top picks", "points": p_})
+        if pe_picks:
+            lines.append("  Backtest: 3+ points 10 mein ~6 baar −5% pehle aaya. Put ka time decay tez hai — next month expiry lo.")
     if warns:
         lines.append("\n⚠️ Breakdown warning (naya BUY mat lo, short signal NAHI):")
         for vx, s, c, lo in sorted(warns, reverse=True)[:5]:
@@ -213,11 +281,44 @@ def run(now, st, msgs, dhan=None):
         lines.append("\n📌 Purane swing trades:")
         lines += upd
     if book["open"]:
-        lines.append("\nKhule swing trades: " + ", ".join(f"{t['sym']} ({fmt(t['entry'])}{', SL=entry' if t.get('be') else ''})"
+        lines.append("\nKhule swing trades: " + ", ".join(f"{t['sym']}{' PE' if t.get('side') == 'PE' else ''} ({fmt(t['entry'])}{', SL=entry' if t.get('be') else ''})"
                                                        for t in book["open"]))
     lines.append("\nBacktest: 10 mein ~4 target, ~6 stop — phir bhi plus (jeet haar se dugni). Stop-loss zaroori.\nYe financial advice nahi hai.")
     save("swing.json", book)
     msgs.append("\n".join(lines))
+
+
+def _pe_signals(d, n):
+    """PE TOP PICKS points for one stock (daily candles, today last). Needs a fresh slow SELL signal today."""
+    c, h, l = d.c, d.h, d.l
+    cr = lambda a, b: bool(a.iloc[-1] < b.iloc[-1] and a.iloc[-2] >= b.iloc[-2])
+    m = c.ewm(span=12).mean() - c.ewm(span=26).mean()
+    au = h.rolling(26).apply(lambda z: np.argmax(z), raw=True)
+    ad = l.rolling(26).apply(lambda z: np.argmin(z), raw=True)
+    slow = [k for k, ok in (("MACD zero ke neeche", cr(m, m * 0)),
+                            ("EMA 9/20 neeche", cr(c.ewm(span=9).mean(), c.ewm(span=20).mean())),
+                            ("Aroon down cross", cr(au, ad))) if ok]
+    if not slow:
+        return {}
+    sig = {" / ".join(slow): 2}
+    pc = c.shift(1)
+    tr = pd.concat([h - l, (h - pc).abs(), (l - pc).abs()], axis=1).max(axis=1)
+    atr = tr.ewm(alpha=1 / 14).mean()
+    if atr.iloc[-1] / atr.iloc[-21] > 1.2:
+        sig["⚠️ ATR tez badh raha"] = -2
+    if c.iloc[-1] / c.iloc[-2] - 1 < -0.03:
+        sig["⚠️ aaj hi 3%+ gir chuka (late)"] = -2
+    if n is not None and len(n) > 25:
+        nn = n.set_index(n.t.dt.date).c
+        rs = float(c.iloc[-2] / c.iloc[-22]) / float(nn.iloc[-2] / nn.iloc[-22])
+        if rs > 1.03:
+            sig["pehla turn neeche (Nifty se aage tha)"] = 1
+        elif rs < 0.97:
+            sig["⚠️ pehle se kamzor"] = -1
+    ma, sd = c.rolling(20).mean(), c.rolling(20).std()
+    if (4 * sd / ma).rolling(120).rank(pct=True).iloc[-1] < 0.2:
+        sig["Bollinger squeeze"] = 1
+    return sig
 
 
 def _rsi(c, n=14):
@@ -236,6 +337,8 @@ def retest_check(now, data, msgs, split_days, today):
     changed = False
     confirm_time = dtime(15, 15) <= now.time() <= dtime(15, 27)
     for t in book["open"]:
+        if t.get("side") == "PE":
+            continue
         lvl = t.get("level")
         if not lvl or t["date"] == str(today):
             continue
