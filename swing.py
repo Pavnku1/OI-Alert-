@@ -151,7 +151,7 @@ def run(now, st, msgs, dhan=None):
         order = sorted(cand, key=lambda k: -sum(cand[k][0].values()))[:30]
         for s_ in order:
             try:
-                _, ch = mypos.chain(dhan, s_, None)
+                _, ch = mypos.chain(dhan, s_, None, skip_near_days=6)
                 if ch is None or not len(ch):
                     continue
                 c_ = cand[s_][1]

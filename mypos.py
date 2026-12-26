@@ -105,7 +105,7 @@ def describe(p):
             "avg": float(p.get("buyAvg") if long_ else p.get("sellAvg") or 0)}
 
 
-def chain(d, und, expiry):
+def chain(d, und, expiry, skip_near_days=0):
     if und in IDX_IDS:
         sid, seg = IDX_IDS[und]
     else:
@@ -113,8 +113,12 @@ def chain(d, und, expiry):
         if not sid:
             return None, None
     if not expiry:
-        exps = d._post("/optionchain/expirylist", {"UnderlyingScrip": int(sid), "UnderlyingSeg": seg})
-        expiry = sorted(exps)[0]
+        exps = sorted(d._post("/optionchain/expirylist", {"UnderlyingScrip": int(sid), "UnderlyingSeg": seg}))
+        expiry = exps[0]
+        if skip_near_days and len(exps) > 1:
+            import datetime as _dt
+            if (_dt.date.fromisoformat(exps[0][:10]) - _dt.date.today()).days < skip_near_days:
+                expiry = exps[1]          # expiry week: rollover distorts OI -> read the next series
     j = d._post("/optionchain", {"UnderlyingScrip": int(sid), "UnderlyingSeg": seg, "Expiry": expiry})
     rows = []
     for k, v in (j.get("oc") or {}).items():
