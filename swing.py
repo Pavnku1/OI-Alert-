@@ -22,13 +22,17 @@ def run(now, st, msgs, dhan=None):
     book = load("swing.json", {"open": [], "closed": []})
     today = now.date()
     n = _yahoo("^NSEI", "2y", "1d")
-    mkt_on, ntxt = False, "Nifty data nahi mila"
+    mkt_on, ntxt, nifty_dn = False, "Nifty data nahi mila", False
     if n is not None and len(n) > 210:
         c = n.c
         sma200 = c.iloc[-201:-1].mean()
         mkt_on = c.iloc[-1] > sma200 and c.iloc[-1] > c.iloc[-21]
+        e20 = c.ewm(span=20).mean().iloc[-1]
+        # 26 Dec: 3-month backtest — BUY signals worked in Nov (Nifty +9%) and failed in Dec (Nifty -1.4%),
+        # so a falling Nifty (below 20-EMA and lower than 20 days ago) takes 2 points off every TOP PICK
+        nifty_dn = c.iloc[-1] < e20 and c.iloc[-1] < c.iloc[-21]
         ntxt = (f"Nifty {fmt(c.iloc[-1])} | 200 DMA {fmt(sma200)} | 20 din {(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f}% | "
-                f"filter {'ON ✅' if mkt_on else 'OFF ❌'}")
+                f"filter {'ON ✅' if mkt_on else 'OFF ❌'} | rukh {'neeche 🔻 (TOP PICKS −2)' if nifty_dn else 'theek ✅'}")
     buys, warns, px, lvls = [], [], {}, {}
     import score as _score
     scores = []
@@ -145,6 +149,7 @@ def run(now, st, msgs, dhan=None):
     #   gap-up breakout 3 (55% / 36%) · Vortex cross + put writing + PCR 0.8+ 3 (58% / 37%)
     #   put writing >10% + PCR 0.8+ 2 (51% / 43%) · retest confirm 2 · swing breakout 1 · Pavan score 75+ 1
     #   modifiers: ATR expanding +1 · first turn after lagging Nifty +1 · MFI > 80 -2 · Bollinger squeeze -2
+    #   · Nifty falling (below 20-EMA and below 20 days ago) -2 (26 Dec, 3-month backtest)
     oi = {}
     if dhan is not None and getattr(dhan, "ok", False) and cand:
         import mypos
@@ -160,16 +165,20 @@ def run(now, st, msgs, dhan=None):
                 oi[s_] = (pe_chg, ch.pe.sum() / max(ch.ce.sum(), 1))
             except Exception:
                 continue
-    picks = []
+    picks, cut = [], []
     for s_, (sig, c_, vx_) in cand.items():
         sig = dict(sig)
         if s_ in oi and oi[s_][0] > 10 and oi[s_][1] > 0.8:
             sig["put writing + PCR 0.8+"] = 2
             if "vortex cross" in sig:
                 sig["vortex cross"] = 1        # vortex+OI combo = 1 + 2 = 3 points
+        if nifty_dn:
+            sig["⚠️ Nifty ka rukh neeche"] = -2
         pts = sum(sig.values())
         if pts >= 3:
             picks.append((pts, s_, c_, sig))
+        elif nifty_dn and pts + 2 >= 3:
+            cut.append((pts + 2, s_, c_))     # would have been a pick: still logged for testing
     picks.sort(key=lambda r: -r[0])
     lines.append("\n🏆 TOP PICKS (saare signal milake, 3+ points):" if picks else "\n🏆 TOP PICKS: aaj koi stock 3+ points pe nahi — intezaar bhi ek trade hai.")
     for pts, s_, c_, sig in picks[:6]:
@@ -185,6 +194,15 @@ def run(now, st, msgs, dhan=None):
             book["open"].append({"sym": s_, "date": str(today), "entry": round(c_, 2), "stop": round(sl, 2),
                                  "target": round(c_ * 1.10, 2), "level": round(float(lvl), 2) if lvl else round(c_, 2),
                                  "source": "top picks", "points": pts})
+    if cut:
+        cut.sort(key=lambda r: -r[0])
+        lines.append("\n🔻 Nifty neeche hone se TOP PICKS se bahar (sirf test ke liye, entry nahi): "
+                     + ", ".join(f"{s_} {fmt(c_)} ({p_} pts)" for p_, s_, c_ in cut[:6]))
+        for p_, s_, c_ in cut[:6]:
+            if not any(t["sym"] == s_ for t in book["open"]):
+                book["open"].append({"sym": s_, "date": str(today), "entry": round(c_, 2), "stop": round(c_ * 0.95, 2),
+                                     "target": round(c_ * 1.10, 2), "level": round(c_, 2),
+                                     "source": "top picks (nifty neeche)", "points": p_ - 2})
     if not mkt_on and picks:
         lines.append("  ⚠️ Market filter OFF (Nifty kamzor) — quantity aadhi rakho.")
     if warns:
