@@ -91,6 +91,30 @@ def run(now, st, msgs, dhan=None):
         if any(v[1] == s for v in scores):
             sig["pavan score 75+"] = 1
         if sig:
+            # 26 Dec confirmation modifiers (2026 test on signal days): ATR expanding +1 (54/41), lagging Nifty
+            # (first turn) +1 (71/26), MFI > 80 -2 (37/56), Bollinger-squeeze breakout -2 (29/63)
+            try:
+                pc2 = d.c.shift(1)
+                tr2 = pd.concat([d.h - d.l, (d.h - pc2).abs(), (d.l - pc2).abs()], axis=1).max(axis=1)
+                atr = tr2.ewm(alpha=1 / 14).mean()
+                if atr.iloc[-1] / atr.rolling(50).mean().iloc[-1] > 1.2:
+                    sig["ATR badh raha"] = 1
+                if n is not None and len(n) > 25:
+                    nn = n.set_index(n.t.dt.date).c
+                    nr = float(nn.iloc[-1] / nn.iloc[-21])
+                    rs = float(d.c.iloc[-2] / d.c.iloc[-22]) / nr      # up to yesterday: was it lagging before today?
+                    if rs < 0.97:
+                        sig["pehla turn (Nifty se peeche tha)"] = 1
+                tp = (d.h + d.l + d.c) / 3; mf = tp * d.v
+                pmf = mf.where(tp > tp.shift(1), 0).rolling(14).sum(); nmf = mf.where(tp < tp.shift(1), 0).rolling(14).sum()
+                mfi = float(100 - 100 / (1 + pmf.iloc[-1] / max(nmf.iloc[-1], 1e-9)))
+                if mfi > 80:
+                    sig["⚠️ MFI 80+ (overbought)"] = -2
+                ma20 = d.c.rolling(20).mean(); sd20 = d.c.rolling(20).std(); bbw = 4 * sd20 / ma20
+                if bbw.rolling(120).rank(pct=True).iloc[-1] < 0.2:
+                    sig["⚠️ Bollinger squeeze"] = -2
+            except Exception:
+                pass
             cand[s] = (sig, float(x.c), volx)
         if x.c < prev.c.iloc[-20:].min() and x.c < sma200 and ema50 < sma200 and volx >= 1.7 and pos <= 0.4:
             warns.append((volx, s, x.c, prev.c.iloc[-20:].min()))
@@ -120,6 +144,7 @@ def run(now, st, msgs, dhan=None):
     # 🏆 TOP PICKS — every signal scored together (points = how well it tested on 2026 F&O data):
     #   gap-up breakout 3 (55% / 36%) · Vortex cross + put writing + PCR 0.8+ 3 (58% / 37%)
     #   put writing >10% + PCR 0.8+ 2 (51% / 43%) · retest confirm 2 · swing breakout 1 · Pavan score 75+ 1
+    #   modifiers: ATR expanding +1 · first turn after lagging Nifty +1 · MFI > 80 -2 · Bollinger squeeze -2
     oi = {}
     if dhan is not None and getattr(dhan, "ok", False) and cand:
         import mypos
@@ -153,6 +178,7 @@ def run(now, st, msgs, dhan=None):
         o = oi.get(s_)
         lines.append(f"• {s_}{'' if s_ in UNIVERSE else ' (mid-cap)'} — {fmt(c_)} · {pts} points\n"
                      f"  {' + '.join(k for k, v in sig.items() if v > 0)}"
+                     + (f" · {', '.join(k for k, v in sig.items() if v < 0)}" if any(v < 0 for v in sig.values()) else "")
                      + (f" · put OI {o[0]:+.0f}%, PCR {o[1]:.2f}" if o else "")
                      + f"\n  SL {fmt(sl)} · Target +5% {fmt(c_ * 1.05)} / +10% {fmt(c_ * 1.10)}")
         if not any(t["sym"] == s_ for t in book["open"]):
