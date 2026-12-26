@@ -155,6 +155,12 @@ def run(now, data, bh, today, st, msgs, dhan=None):
                         m = card(p["side"], name, p["strike"], p["expiry"], p["oi_txt"], float(b.c), p["t1"], p["next"], p["stop"])
                         m = m.replace("\n", "  (ab lo ✅)\n", 1).replace(f"Entry: {'above' if up_ else 'below'} {fmt(float(b.c))}",
                               f"Entry: {fmt(float(b.c))} — 5-min candle {fmt(p['entry'])} ke {'upar' if up_ else 'neeche'} band hui")
+                        if name == "NIFTY" and up_:
+                            try:
+                                import sector_pick
+                                m += sector_pick.run(now, data, today, str(b.t))
+                            except Exception:
+                                pass
                         msgs.append(m)
                     break
             if not done and len(aft) < 6:

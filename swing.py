@@ -136,6 +136,8 @@ def run(now, st, msgs, dhan=None):
     for t in book["open"]:
         if t["sym"] not in px:
             keep.append(t); continue
+        if t["date"] == str(today):                     # added today (e.g. intraday sector pick): start tomorrow
+            keep.append(t); continue
         h, l, c = px[t["sym"]]
         t["days"] = t.get("days", 0) + 1
         if t.get("side") == "PE":                       # put trade: stock must fall
@@ -154,17 +156,17 @@ def run(now, st, msgs, dhan=None):
                 book["closed"].append(dict(t, result="time")); continue
             keep.append(t); continue
         if h >= t["target"]:
-            upd.append(f"🎯 {t['sym']} — TARGET {fmt(t['target'])} hit (+10%), entry {fmt(t['entry'])} ({t['date']})")
+            upd.append(f"🎯 {t['sym']} — TARGET {fmt(t['target'])} hit ({(t['target']/t['entry']-1)*100:+.0f}%), entry {fmt(t['entry'])} ({t['date']})")
             book["closed"].append(dict(t, result="target")); continue
         if l <= t["stop"]:
-            r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit (−5%)"
+            r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit ({(t['stop']/t['entry']-1)*100:+.0f}%)"
             upd.append(f"🛑 {t['sym']} — {r}, entry {fmt(t['entry'])} ({t['date']})")
             book["closed"].append(dict(t, result="be" if t.get("be") else "stop")); continue
         if not t.get("be") and h >= t["entry"] * 1.05:
             t["be"], t["stop"] = True, t["entry"]
             upd.append(f"🔒 {t['sym']} — +5% chhua: ab SL = entry {fmt(t['entry'])} (no-loss trade)")
-        if t["days"] >= 60:
-            upd.append(f"⏰ {t['sym']} — 60 din poore, {fmt(c)} pe bahar ({(c/t['entry']-1)*100:+.1f}%)")
+        if t["days"] >= t.get("max_days", 60):
+            upd.append(f"⏰ {t['sym']} — {t.get('max_days', 60)} din poore, {fmt(c)} pe bahar ({(c/t['entry']-1)*100:+.1f}%)")
             book["closed"].append(dict(t, result="time")); continue
         keep.append(t)
     book["open"] = keep
@@ -337,7 +339,7 @@ def retest_check(now, data, msgs, split_days, today):
     changed = False
     confirm_time = dtime(15, 15) <= now.time() <= dtime(15, 27)
     for t in book["open"]:
-        if t.get("side") == "PE":
+        if t.get("side") == "PE" or t.get("source") == "sector pick":
             continue
         lvl = t.get("level")
         if not lvl or t["date"] == str(today):
