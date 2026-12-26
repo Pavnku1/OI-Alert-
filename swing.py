@@ -29,6 +29,8 @@ def run(now, st, msgs):
         ntxt = (f"Nifty {fmt(c.iloc[-1])} | 200 DMA {fmt(sma200)} | 20 din {(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f}% | "
                 f"filter {'ON ✅' if mkt_on else 'OFF ❌'}")
     buys, warns, px, lvls = [], [], {}, {}
+    import score as _score
+    scores = []
     # 25 Dec: scan ALL F&O stocks (NSE bhavcopy STO list), same as the emailed scan; fall back to the Nifty-50 list
     try:
         _, bh = bhavcopy(today)
@@ -42,6 +44,12 @@ def run(now, st, msgs):
             continue
         x, prev = d.iloc[-1], d.iloc[:-1]
         px[s] = (x.h, x.l, x.c)
+        try:
+            sc_, why_ = _score.daily_score(d)
+            if sc_ >= 75:
+                scores.append((sc_, s, float(x.c), why_))
+        except Exception:
+            pass
         sma200 = prev.c.iloc[-200:].mean()
         ema50 = prev.c.ewm(span=50).mean().iloc[-1]
         volx = x.v / max(prev.v.iloc[-20:].mean(), 1)
@@ -88,6 +96,10 @@ def run(now, st, msgs):
         lines.append("\nMarket filter OFF — aaj koi naya BUY nahi.")
     else:
         lines.append("\nAaj koi BUY setup nahi — intezaar bhi ek trade hai.")
+    if scores:
+        lines.append("\n🎯 PAVAN SCORE (1–5 din) — top 5:")
+        for sc_, s_, c_, why_ in sorted(scores, reverse=True)[:5]:
+            lines.append(f"• {s_} — {sc_}/100 · {fmt(c_)} · {', '.join(why_[:3])}")
     if warns:
         lines.append("\n⚠️ Breakdown warning (naya BUY mat lo, short signal NAHI):")
         for vx, s, c, lo in sorted(warns, reverse=True)[:5]:

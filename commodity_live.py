@@ -2,6 +2,7 @@
 Sends the simple card only for VALID setups (breakout/breakdown with room, or air pocket), once per wall per day,
 then manages it: Target hit / SL hit, and EXIT ALL at 11:15 PM. State: state/mcx_<date>.json"""
 from datetime import datetime, time as dtime
+import pandas as pd
 from common import IST, WALL_FRAC, Dhan, fmt, telegram, load, save
 import commodity as C_
 
@@ -110,6 +111,29 @@ def main():
             scan(d, m, sym, st, msgs, now)
         except Exception as e:
             print(sym, "error:", d._clean(repr(e))[:200])
+    # 🎯 hourly PAVAN SCORE for MCX (5 PM - 11 PM)
+    if dtime(17, 0) <= now.time() <= dtime(23, 0) and st.get("score_hr") != now.hour:
+        st["score_hr"] = now.hour
+        try:
+            import score
+            lines = [f"🎯 PAVAN SCORE — MCX ({now:%H:%M})"]
+            for sym in C_.COMMS:
+                oexp, fid, _ = C_.contracts(m, sym)
+                _, ch = C_.chain(d, fid, oexp)
+                cd = C_.candles(d, fid)
+                cd = cd[cd.t + pd.Timedelta(minutes=5) <= now.replace(second=0, microsecond=0)]
+                td, pv = cd[cd.t.dt.date == now.date()], cd[cd.t.dt.date < now.date()]
+                if len(td) < 6 or pv.empty:
+                    continue
+                p = score.price_parts(td.reset_index(drop=True), pv)
+                chi = ch.set_index("k") if ch is not None and len(ch) else None
+                ce, _, _ = score.side_score(p, "CE", chi, 1.0)
+                pe, _, _ = score.side_score(p, "PE", chi, 1.0)
+                lines.append(f"{C_.COMMS[sym]} {fmt(p['C'])}: CE {ce} {score.label(ce)} · PE {pe} {score.label(pe)}")
+            if len(lines) > 1:
+                msgs.append("\n".join(lines) + "\nYe financial advice nahi hai.")
+        except Exception as e:
+            print("mcx score error:", d._clean(repr(e))[:150])
     if now.time() >= EXIT_ALL and not st["exit_all"]:
         st["exit_all"] = True
         op = [f"{C_.COMMS[t['sym']]} {t['side']}" for t in st["trades"] if not t.get("closed")]

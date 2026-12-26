@@ -329,6 +329,18 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     try:
         import index_oi
         index_oi.run(now, data, bh, today, st, msgs, dhan)
+        try:
+            import score, numpy as _np
+            def _vol_avg(s, td):
+                df = data.get(s); prev = df[df.t.dt.date < today]; tod = td.t.iloc[-1].time()
+                days = [g for _, g in prev.groupby(prev.t.dt.date)][-5:]
+                avg = _np.mean([g[g.t.dt.time <= tod].v.sum() for g in days]) if days else 0
+                return float(td.v.sum() / avg) if avg > 0 else None
+            _ndir = 1 if (nchg > 0 and nt.c.iloc[-1] > nt.c.mean()) else -1 if (nchg < 0 and nt.c.iloc[-1] < nt.c.mean()) else 0
+            score.run_index(now, data, st, msgs, dhan, split_days, today)
+            score.run_stocks(now, data, W, st, msgs, dhan, split_days, today, _ndir, _vol_avg)
+        except Exception as e:
+            print("score error:", repr(e)[:200])
     except Exception as e:
         print("index error:", repr(e)[:200])
 
