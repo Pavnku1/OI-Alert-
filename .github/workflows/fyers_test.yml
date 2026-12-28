@@ -1,0 +1,33 @@
+name: FYERS login test
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Send link, wait up to 12 min for the Telegram reply, then check data
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+          FYERS_SECRET: ${{ secrets.FYERS_SECRET }}
+          FYERS_REDIRECT: ${{ secrets.FYERS_REDIRECT }}
+        run: |
+          git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
+          python - <<'PY'
+          import fyers_auth as A, common
+          if A.token() is None:
+              s = common.load(A.FILE, {}); A.send_link(s, "TEST"); common.save(A.FILE, s)
+          A.tick(budget=720)
+          PY
+          python fyers_check.py || true
+          git add state/fyers_auth.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "fyers auth test" && git pull -q --rebase origin main && git push -q origin HEAD:main) || true
