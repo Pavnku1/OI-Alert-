@@ -132,7 +132,7 @@ def candles(symbols, rng="5d", interval="5m", threads=8):
 
 
 # ---------------------------------------------------------------- Dhan live OI (optional)
-class Dhan:
+class DhanHQ:
     BASE = "https://api.dhan.co/v2"
 
     def __init__(self):
@@ -200,6 +200,15 @@ class Dhan:
                 self.err = f"{seg}: {type(e).__name__}: {self._clean(str(e))[:150]}"
                 continue
         return None
+
+
+def Dhan():
+    """Market-data source. 28 Dec 2026: Dhan Data API lapsed -> FYERS (free) when FYERS_APP_ID is set.
+    Returns an object with the old Dhan interface (.ok, ._post, .eq_id, .chain, ._clean)."""
+    if os.environ.get("FYERS_APP_ID"):
+        from fyers_api import Fyers
+        return Fyers()
+    return DhanHQ()
 
 
 # ---------------------------------------------------------------- Telegram

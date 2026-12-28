@@ -67,7 +67,7 @@ def ind_positions():
 
 def positions(d):
     out = []
-    for name, fn in (("INDmoney", ind_positions), ("Dhan", lambda: dhan_positions(d) if d.ok else [])):
+    for name, fn in (("INDmoney", ind_positions), ("Dhan", lambda: dhan_positions(d) if d.ok and not getattr(d, "fyers", False) else [])):
         try:
             out += fn()
         except Exception as e:

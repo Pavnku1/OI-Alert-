@@ -68,6 +68,8 @@ def fut_vwap(d, name, today):
     """VWAP from the near index future's 5-min candles (Dhan). None if unavailable."""
     if not d.ok:
         return None
+    if getattr(d, "fyers", False):
+        return d.fut_vwap(name, today)
     try:
         import os
         from common import CACHE

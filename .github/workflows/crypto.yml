@@ -23,6 +23,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+          FYERS_SECRET: ${{ secrets.FYERS_SECRET }}
+          FYERS_REDIRECT: ${{ secrets.FYERS_REDIRECT }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
@@ -34,6 +37,9 @@ jobs:
               git add state/crypto*.json
               git diff --cached --quiet || (git commit -qm "crypto paper $(date -u +%F-%H%M)" && git pull -q --rebase origin main && git push -q origin HEAD:main) || echo "push failed"
             fi
+            python fyers_auth.py tick || echo "fyers auth error (continuing)"
+            git add state/fyers_auth.json 2>/dev/null || true
+            git diff --cached --quiet || (git commit -qm "fyers auth $(date -u +%H%M)" && git pull -q --rebase origin main && git push -q origin HEAD:main) || echo "push failed"
             now=$(date +%s); sleep $(( (now/300 + 1)*300 + 60 - now ))
           done
           gh api -X POST repos/${{ github.repository }}/actions/workflows/crypto.yml/dispatches -f ref=main || echo "re-start failed"

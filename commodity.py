@@ -23,6 +23,8 @@ AIR = 1.2           # AIR POCKET: >= 1.2% move with no wall ahead
 
 
 def scrip_master():
+    if os.environ.get("FYERS_APP_ID"):
+        return None                       # FYERS: contracts() reads the FYERS MCX master itself
     path = os.path.join(CACHE, f"scrip_{datetime.now(IST):%Y%m%d}.csv")
     if not os.path.exists(path):
         open(path, "wb").write(requests.get("https://images.dhan.co/api-data/api-scrip-master.csv", timeout=90).content)
@@ -32,6 +34,9 @@ def scrip_master():
 
 def contracts(m, sym):
     """(option_expiry, future_id, future_symbol): options run on the first future expiring after them."""
+    if m is None:
+        import fyers_api
+        return fyers_api.mcx_contract(sym)
     today = datetime.now(IST).date().isoformat()
     r = m[m.SEM_TRADING_SYMBOL.str.split("-").str[0] == sym]
     f = r[(r.SEM_INSTRUMENT_NAME == "FUTCOM") & (r.SEM_EXPIRY_DATE.str[:10] >= today)].sort_values("SEM_EXPIRY_DATE")
@@ -52,6 +57,9 @@ def chain(d, fid, oexp):
 
 
 def candles(d, fid):
+    if getattr(d, "fyers", False):
+        import fyers_api
+        return d.history(fyers_api.REG[int(fid)], 5, 6)
     now = datetime.now(IST)
     # /charts/intraday is not wrapped in "data": call directly
     r = requests.post(d.BASE + "/charts/intraday", timeout=30,
