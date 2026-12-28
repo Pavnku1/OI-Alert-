@@ -13,22 +13,6 @@
  "pending": [
   {
    "trade": {
-    "sym": "TIINDIA",
-    "side": "PE",
-    "wall": 2000.0,
-    "kind": "RUNNER",
-    "time": "2026-12-28 09:55:00",
-    "entry": 1974.62,
-    "stop": 2020.0,
-    "t1": 1906.56,
-    "t2": null,
-    "room": null
-   },
-   "breached": "2,000 PE (1.0L)",
-   "next": "Nahi (runner, trail karo)"
-  },
-  {
-   "trade": {
     "sym": "CDSL",
     "side": "PE",
     "wall": 1360.0,
@@ -66,7 +50,7 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 20,
+  "idx_slot": 21,
   "stk_slot": "10:00:00"
  },
  "btst": {},
