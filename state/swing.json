@@ -6,7 +6,7 @@
    "entry": 4240.1,
    "stop": 4028.1,
    "target": 4664.11,
-   "days": 5,
+   "days": 6,
    "level": 4211.0,
    "retest_alert": "2026-12-28"
   },
@@ -16,7 +16,7 @@
    "entry": 1582.0,
    "stop": 1502.9,
    "target": 1740.2,
-   "days": 4,
+   "days": 5,
    "level": 1523.0,
    "retest_alert": "2026-12-28"
   },
@@ -27,7 +27,8 @@
    "stop": 2706.55,
    "target": 3133.9,
    "level": 2826.5,
-   "retest_alert": "2026-12-28"
+   "retest_alert": "2026-12-28",
+   "days": 1
   },
   {
    "sym": "ACUTAAS",
@@ -35,16 +36,8 @@
    "entry": 4434.6,
    "stop": 4212.87,
    "target": 4878.06,
-   "level": 4356.1
-  },
-  {
-   "sym": "BOSCHLTD",
-   "date": "2026-12-23",
-   "entry": 3140.0,
-   "stop": 2983.0,
-   "target": 3454.0,
-   "level": 2955.0,
-   "retest_alert": "2026-12-24"
+   "level": 4356.1,
+   "days": 1
   },
   {
    "sym": "ZYDUSLIFE",
@@ -54,7 +47,74 @@
    "target": 1466.85,
    "level": 1264.5,
    "window": 24,
-   "source": "chart breakout list"
+   "source": "chart breakout list",
+   "days": 1
+  },
+  {
+   "sym": "BANKINDIA",
+   "side": "PE",
+   "date": "2026-12-28",
+   "entry": 158.86,
+   "stop": 166.8,
+   "target": 142.97,
+   "level": 158.86,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "CAMS",
+   "side": "PE",
+   "date": "2026-12-28",
+   "entry": 709.0,
+   "stop": 744.45,
+   "target": 638.1,
+   "level": 709.0,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "DMART",
+   "side": "PE",
+   "date": "2026-12-28",
+   "entry": 3427.0,
+   "stop": 3598.35,
+   "target": 3084.3,
+   "level": 3427.0,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "HINDALCO",
+   "side": "PE",
+   "date": "2026-12-28",
+   "entry": 915.05,
+   "stop": 960.8,
+   "target": 823.54,
+   "level": 915.05,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "ITC",
+   "side": "PE",
+   "date": "2026-12-28",
+   "entry": 296.0,
+   "stop": 310.8,
+   "target": 266.4,
+   "level": 296.0,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "LICI",
+   "side": "PE",
+   "date": "2026-12-28",
+   "entry": 401.2,
+   "stop": 421.26,
+   "target": 361.08,
+   "level": 401.2,
+   "source": "pe top picks",
+   "points": 3
   }
  ],
  "closed": [
@@ -75,6 +135,17 @@
    "be": true,
    "days": 2,
    "result": "target"
+  },
+  {
+   "sym": "BOSCHLTD",
+   "date": "2026-12-23",
+   "entry": 3140.0,
+   "stop": 2983.0,
+   "target": 3454.0,
+   "level": 2955.0,
+   "retest_alert": "2026-12-24",
+   "days": 1,
+   "result": "stop"
   }
  ]
 }
