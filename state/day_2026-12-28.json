@@ -6,6 +6,7 @@
   "E|TIINDIA|PE|2000.0",
   "N|BANDHANBNK|PE|150.0",
   "N|DIXON|PE|12000.0",
+  "N|FORTIS|CE|920.0",
   "N|INOXWIND|CE|55.0",
   "N|LTF|CE|270.0",
   "N|PFC|CE|310.0",
@@ -14,7 +15,8 @@
   "N|SONACOMS|CE|1000.0",
   "N|SUZLON|CE|32.0",
   "N|SUZLON|CE|33.0",
-  "N|SWIGGY|CE|210.0"
+  "N|SWIGGY|CE|210.0",
+  "N|YESBANK|CE|21.0"
  ],
  "trades": [
   {
