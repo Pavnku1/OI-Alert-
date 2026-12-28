@@ -51,27 +51,24 @@
    "room": null,
    "level": 1002.45,
    "confirmed": true
+  },
+  {
+   "sym": "SAIL",
+   "side": "PE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-28 12:05:00",
+   "entry": 148.56,
+   "stop": 149.86,
+   "t1": 146.71,
+   "t2": null,
+   "room": null,
+   "level": 148.6,
+   "confirmed": true
   }
  ],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "SAIL",
-    "side": "PE",
-    "wall": null,
-    "kind": "RUNNER",
-    "time": "2026-12-28 11:45:00",
-    "entry": 148.6,
-    "stop": 149.86,
-    "t1": 146.71,
-    "t2": null,
-    "room": null
-   },
-   "breached": "Koi wall nahi (air pocket)",
-   "next": "Nahi (runner, trail karo)"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
