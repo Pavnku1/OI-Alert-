@@ -25,27 +25,25 @@
    "BANKNIFTY|CE|63000.0",
    "NIFTY|PE|25200.0"
   ],
-  "trades": [],
+  "trades": [
+   {
+    "name": "BANKNIFTY",
+    "side": "CE",
+    "strike": 63000,
+    "time": "2026-12-28 10:35:00",
+    "entry": 63093.85,
+    "stop": 62920.0,
+    "t1": 63282.82,
+    "next": 63500.0
+   }
+  ],
   "oi0": {
    "NIFTY": {},
    "BANKNIFTY": {},
    "FINNIFTY": {},
    "MIDCPNIFTY": {}
   },
-  "pending": [
-   {
-    "name": "BANKNIFTY",
-    "side": "CE",
-    "strike": 63000,
-    "time": "2026-12-28 10:30:00",
-    "entry": 63065.65,
-    "stop": 62920.0,
-    "t1": 63282.82,
-    "next": 63500.0,
-    "expiry": "2026-12-29",
-    "oi_txt": "63,000 CE (9.2L)"
-   }
-  ]
+  "pending": []
  },
  "score": {
   "idx_slot": 21,
