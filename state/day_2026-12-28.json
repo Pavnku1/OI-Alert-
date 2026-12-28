@@ -1,12 +1,31 @@
 {
  "sent": [
+  "E|TIINDIA|PE|2000.0",
+  "N|BANDHANBNK|PE|150.0",
   "N|DIXON|PE|12000.0",
   "N|INOXWIND|CE|55.0",
   "N|SAIL|PE|150.0"
  ],
  "trades": [],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "TIINDIA",
+    "side": "PE",
+    "wall": 2000.0,
+    "kind": "RUNNER",
+    "time": "2026-12-28 09:55:00",
+    "entry": 1974.62,
+    "stop": 2020.0,
+    "t1": 1906.56,
+    "t2": null,
+    "room": null
+   },
+   "breached": "2,000 PE (1.0L)",
+   "next": "Nahi (runner, trail karo)"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
@@ -29,7 +48,8 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 19
+  "idx_slot": 20,
+  "stk_slot": "10:00:00"
  },
  "btst": {},
  "swing": {}
