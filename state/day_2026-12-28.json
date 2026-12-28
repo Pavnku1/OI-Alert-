@@ -8,6 +8,7 @@
   "N|DIXON|PE|12000.0",
   "N|FORTIS|CE|920.0",
   "N|INOXWIND|CE|55.0",
+  "N|JSWSTEEL|PE|1300.0",
   "N|LTF|CE|270.0",
   "N|PFC|CE|310.0",
   "N|PIDILITIND|CE|1600.0",
@@ -32,27 +33,24 @@
    "room": 4.589308947299542,
    "level": 1110.81,
    "confirmed": true
+  },
+  {
+   "sym": "SONACOMS",
+   "side": "CE",
+   "wall": null,
+   "kind": "RUNNER",
+   "time": "2026-12-28 11:15:00",
+   "entry": 1003.8,
+   "stop": 986.4,
+   "t1": 1026.53,
+   "t2": null,
+   "room": null,
+   "level": 1002.45,
+   "confirmed": true
   }
  ],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "SONACOMS",
-    "side": "CE",
-    "wall": null,
-    "kind": "RUNNER",
-    "time": "2026-12-28 10:45:00",
-    "entry": 1002.45,
-    "stop": 986.4,
-    "t1": 1026.53,
-    "t2": null,
-    "room": null
-   },
-   "breached": "Koi wall nahi (air pocket)",
-   "next": "Nahi (runner, trail karo)"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
