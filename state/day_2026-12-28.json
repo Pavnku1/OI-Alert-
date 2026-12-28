@@ -12,9 +12,30 @@
   "last_refresh": 560
  },
  "index": {
-  "sent": [],
+  "sent": [
+   "NIFTY|PE|25200.0"
+  ],
   "trades": [],
-  "oi0": {}
+  "oi0": {
+   "NIFTY": {},
+   "BANKNIFTY": {},
+   "FINNIFTY": {},
+   "MIDCPNIFTY": {}
+  },
+  "pending": [
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25200,
+    "time": "2026-12-28 09:25:00",
+    "entry": 25174.7,
+    "stop": 25230.0,
+    "t1": 25087.35,
+    "next": 25000.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "25,200 PE (57.1L)"
+   }
+  ]
  },
  "score": {},
  "btst": {},
