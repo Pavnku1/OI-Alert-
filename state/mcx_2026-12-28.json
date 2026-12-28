@@ -1,6 +1,6 @@
 {
  "sent": [],
  "trades": [],
- "exit_all": false,
+ "exit_all": true,
  "score_hr": 22
 }
