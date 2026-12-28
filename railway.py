@@ -54,5 +54,10 @@ def run(now, st, msgs):
                                      "level": round(float(lvl), 2), "source": "railway"})
     if lines:
         save("swing.json", book)
+        from common import SIMPLE
+        if SIMPLE:
+            msgs.append("🟢 CALL LO — Railway (budget se pehle, 29 Jan tak bahar)\n" + "\n".join(lines)
+                        + "\n(SL/Target = share ka daam, option ka nahi)")
+            return
         msgs.append("🚆 RAILWAY WATCH — BREAKOUT (3:15 PM)\n" + "\n".join(lines) +
                     "\nRetest aaya to ⭐ RETEST ALERT bhi aayega.\nBudget se pehle tezi 9 mein se sirf 4 saal aayi — chhoti quantity.\nYe financial advice nahi hai.")

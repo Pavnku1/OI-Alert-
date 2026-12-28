@@ -14,7 +14,14 @@ import numpy as np
 import pandas as pd
 import requests
 
-from common import STATE, telegram, IST
+from common import STATE, IST, SIMPLE
+from common import telegram as _tg
+
+
+def telegram(text):
+    if SIMPLE:
+        print(text); return
+    _tg(text)
 
 INST = {"BTC": "BTC-USDT-SWAP", "ETH": "ETH-USDT-SWAP"}
 EMA, ATRK, RISK, MAXLEV = 200, 2.0, 0.02, 3.0

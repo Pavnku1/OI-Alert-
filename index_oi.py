@@ -154,9 +154,10 @@ def run(now, data, bh, today, st, msgs, dhan=None):
                     if i >= len(aft) - 2 and not any(t["name"] == name and not t.get("closed") for t in ix["trades"]):
                         ix["trades"].append({"name": name, "side": p["side"], "strike": p["strike"], "time": str(b.t),
                                              "entry": round(float(b.c), 2), "stop": p["stop"], "t1": p["t1"], "next": p["next"]})
-                        m = card(p["side"], name, p["strike"], p["expiry"], p["oi_txt"], float(b.c), p["t1"], p["next"], p["stop"])
-                        m = m.replace("\n", "  (ab lo ✅)\n", 1).replace(f"Entry: {'above' if up_ else 'below'} {fmt(float(b.c))}",
-                              f"Entry: {fmt(float(b.c))} — 5-min candle {fmt(p['entry'])} ke {'upar' if up_ else 'neeche'} band hui")
+                        from common import call_card
+                        m = call_card(p["side"], f"{name} {fmt(p['strike'])} {p['side']} ({p['expiry'][8:10]}-{p['expiry'][5:7]} expiry)",
+                                      float(b.c), p["stop"], p["t1"], p["next"], "Target 1 pe aadha becho, SL entry pe le aao",
+                                      name)
                         if name == "NIFTY" and up_:
                             try:
                                 import sector_pick

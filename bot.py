@@ -60,12 +60,9 @@ def confirm_pending(st, data, today, msgs, max_bars=6):
                     break
                 t = dict(tr, entry=round(float(b.c), 2), time=str(b.t), level=lvl, confirmed=True)
                 st["trades"].append(t)
-                msgs.append(f"{'🟢' if ce else '🔴'} BUY {tr['side']} — {tr['sym']}  (ab lo ✅)\n"
-                            f"Breached OI: {p['breached']}\n"
-                            f"Entry: {fmt(b.c)} — 5-min candle {fmt(lvl)} ke {'upar' if ce else 'neeche'} band hui\n"
-                            f"Target: {fmt(tr['t1'])}\n"
-                            f"Next OI wall: {p['next']}\n"
-                            f"SL: {fmt(tr['stop'])}")
+                from common import call_card
+                msgs.append(call_card(tr["side"], f"{tr['sym']} ATM {tr['side']} (intraday)", float(b.c), tr["stop"],
+                                      tr["t1"], tr.get("t2"), "3:10 tak bahar", f"{tr['sym']} share"))
                 break
         else:
             if len(after) < max_bars:
@@ -373,8 +370,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
 
     st["sent"] = sorted(sent)
     save(sfile, st)
+    from common import keep
     for m in msgs:
-        send(m)
+        if keep(m):
+            send(m)
     return msgs
 
 

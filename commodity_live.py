@@ -10,6 +10,11 @@ START, LAST_ENTRY, EXIT_ALL = dtime(9, 15), dtime(22, 45), dtime(23, 15)
 
 
 def card(side, name, breached, entry, target, nxt, sl):
+    from common import call_card
+    return call_card(side, f"{name} (MCX)", entry, sl, target, nxt, "11:15 PM tak bahar", f"{name} future")
+
+
+def _old_card(side, name, breached, entry, target, nxt, sl):
     ce = side == "CE"
     return (f"{'🟢' if ce else '🔴'} BUY {side} — {name} (MCX)\n"
             f"Breached OI: {breached}\n"
@@ -130,7 +135,8 @@ def main():
                 ce, _, _ = score.side_score(p, "CE", chi, 1.0)
                 pe, _, _ = score.side_score(p, "PE", chi, 1.0)
                 lines.append(f"{C_.COMMS[sym]} {fmt(p['C'])}: CE {ce} {score.label(ce)} · PE {pe} {score.label(pe)}")
-            if len(lines) > 1:
+            from common import SIMPLE as _S
+            if len(lines) > 1 and not _S:
                 msgs.append("\n".join(lines) + "\nYe financial advice nahi hai.")
         except Exception as e:
             print("mcx score error:", d._clean(repr(e))[:150])

@@ -211,6 +211,32 @@ def Dhan():
     return DhanHQ()
 
 
+# ---------------------------------------------------------------- SIMPLE mode (28 Dec, Pavan)
+# "Alert nahi chahiye - bas call lo ya put lo, target, SL, aur index ke calls."
+SIMPLE = True
+DROP = ("👀 WATCH", "🎯 PAVAN SCORE", "💥 HERO-ZERO", "📌 POSITION", "✅ POSITION", "⚠️ WALL", "⚠️ SUPPORT",
+        "🚆 RAILWAY WATCH shuru", "🌙", "🪙", "📊 Crypto", "📈 CHART")
+
+
+def keep(m):
+    """SIMPLE mode: only trade calls (CALL LO / PUT LO) and their exits go to Telegram."""
+    if not SIMPLE:
+        return True
+    first = m.lstrip().split("\n", 1)[0]
+    return not (first.startswith(DROP) or "HERO-ZERO" in first or "(paper)" in first or "PAVAN SCORE" in first)
+
+
+def call_card(side, what, now_px, sl, t1, t2=None, hold=None, unit=""):
+    """One format for every trade call. Levels are the UNDERLYING price (index / share / future), not the option."""
+    ce = side == "CE"
+    return (f"{'🟢 CALL LO' if ce else '🔴 PUT LO'} — {what}\n"
+            f"Abhi{(' ' + unit) if unit else ''}: {fmt(now_px)}\n"
+            f"SL: {fmt(sl)}\n"
+            f"Target: {fmt(t1)}" + (f" → {fmt(t2)}" if t2 else "") + "\n"
+            + (f"{hold}\n" if hold else "")
+            + "(SL/Target = " + (unit or "index/share") + " ka daam, option ka nahi)")
+
+
 # ---------------------------------------------------------------- Telegram
 def telegram(text):
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")

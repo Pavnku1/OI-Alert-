@@ -81,8 +81,8 @@ def run(now, data, today, signal_time):
                                  "target": round(px * 1.03, 2), "level": round(px, 2), "source": "sector pick",
                                  "max_days": 3, "sector": sector})
     save("swing.json", book)
-    lines = [f"\n🏭 SECTOR PICK (2-3 din): aaj Nifty ko {sector} chala raha hai (Nifty se {rel:+.1f}%)"]
+    lines = [f"\n\n🟢 CALL LO — {sector} ke stocks (2-3 din, next month expiry):"]
     for r, s, px in picks:
-        lines.append(f"• {s} {fmt(px)} (Nifty se {r:+.1f}%, VWAP ke upar) · SL {fmt(px * 0.97)} · Target {fmt(px * 1.03)}")
-    lines.append("  Test: 10 mein ~7 baar 3 din mein +3% pehle aaya (60 din, 29 signal). 3 din baad bahar.")
+        lines.append(f"• {s} — Abhi {fmt(px)} · SL {fmt(px * 0.97)} · Target {fmt(px * 1.03)}")
+    lines.append("3 din baad bahar.")
     return "\n".join(lines)

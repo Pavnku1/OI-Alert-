@@ -236,6 +236,7 @@ def run(now, st, msgs, dhan=None):
     #   slow SELL signal (MACD below zero / EMA 9-20 down / Aroon down) 2 · was stronger than Nifty +1
     #   call writing >10% + PCR < 0.7 +1 · Bollinger squeeze +1 · ATR expanding -2 · already -3% today -2 · was weaker than Nifty -1
     #   (Donchian / Keltner / gap-down breakdowns tested WORSE than random on falling days: 42-47% — not used)
+    pe_picks = []
     if nifty_dn:
         pe_oi = {}
         if dhan is not None and getattr(dhan, "ok", False) and pe_cand:
@@ -287,7 +288,21 @@ def run(now, st, msgs, dhan=None):
                                                        for t in book["open"]))
     lines.append("\nBacktest: 10 mein ~4 target, ~6 stop — phir bhi plus (jeet haar se dugni). Stop-loss zaroori.\nYe financial advice nahi hai.")
     save("swing.json", book)
-    msgs.append("\n".join(lines))
+    from common import SIMPLE, call_card
+    if not SIMPLE:
+        msgs.append("\n".join(lines))
+        return
+    # SIMPLE: only the trades to take (CALL LO / PUT LO) + exits of open swing trades
+    for pts, s_, c_, sig in picks[:6]:
+        lvl = lvls.get(s_)
+        sl = lvl * 0.98 if lvl and "retest confirm" in sig else c_ * 0.95
+        msgs.append(call_card("CE", f"{s_} (swing, next month expiry)", c_, sl, c_ * 1.05, c_ * 1.10,
+                              "Kal tak entry · 5% pe SL entry pe le aao", f"{s_} share"))
+    for p_, s_, c_, sig in (pe_picks[:6] if nifty_dn else []):
+        msgs.append(call_card("PE", f"{s_} (swing, next month expiry)", c_, c_ * 1.05, c_ * 0.95, c_ * 0.90,
+                              "Kal tak entry · −5% pe SL entry pe le aao", f"{s_} share"))
+    if upd:
+        msgs.append("📌 SWING TRADES UPDATE\n" + "\n".join(upd))
 
 
 def _pe_signals(d, n):
@@ -371,6 +386,11 @@ def retest_check(now, data, msgs, split_days, today):
             ok = C > lvl and C > O and rsi is not None and rsi > 60
             if ok:
                 t["retest_done"] = True
+                from common import SIMPLE, call_card
+                if SIMPLE:
+                    msgs.append(call_card("CE", f"{t['sym']} (retest, 2-3 din, next month expiry)", C, lvl * 0.98, C * 1.03,
+                                          None, "3 din mein na chale to bahar", f"{t['sym']} share"))
+                    continue
                 msgs.append(f"⭐ RETEST ALERT — ABHI LO: {t['sym']}\n"
                             f"Level {fmt(lvl)} ke upar green candle ✅ · RSI {rsi:.0f} ✅ · MACD {'badh raha ✅' if mh_up else 'flat'}\n"
                             f"Entry ~{fmt(C)} · SL {fmt(lvl * 0.98)} (level −2%) · Target {fmt(C * 1.03)} (+3%)\n"
