@@ -8,7 +8,8 @@
    "target": 4664.11,
    "days": 6,
    "level": 4211.0,
-   "retest_alert": "2026-12-28"
+   "retest_alert": "2026-12-28",
+   "confirm_sent": "2026-12-28"
   },
   {
    "sym": "CIPLA",
@@ -18,7 +19,8 @@
    "target": 1740.2,
    "days": 5,
    "level": 1523.0,
-   "retest_alert": "2026-12-28"
+   "retest_alert": "2026-12-28",
+   "confirm_sent": "2026-12-28"
   },
   {
    "sym": "LAURUSLABS",
@@ -28,7 +30,8 @@
    "target": 3133.9,
    "level": 2826.5,
    "retest_alert": "2026-12-28",
-   "days": 1
+   "days": 1,
+   "confirm_sent": "2026-12-28"
   },
   {
    "sym": "ACUTAAS",

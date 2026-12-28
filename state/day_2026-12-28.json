@@ -112,7 +112,9 @@
   "idx_slot": 30,
   "stk_slot": "14:30:00"
  },
- "btst": {},
+ "btst": {
+  "sent": true
+ },
  "swing": {
   "sent": true
  }
