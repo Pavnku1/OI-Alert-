@@ -80,7 +80,9 @@
  "index": {
   "sent": [
    "BANKNIFTY|CE|63000.0",
-   "NIFTY|PE|25200.0"
+   "BANKNIFTY|PE|63000.0",
+   "NIFTY|PE|25200.0",
+   "NIFTY|PE|25300.0"
   ],
   "trades": [
    {
@@ -101,10 +103,35 @@
    "FINNIFTY": {},
    "MIDCPNIFTY": {}
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25300,
+    "time": "2026-12-28 12:25:00",
+    "entry": 25269.8,
+    "stop": 25330.0,
+    "t1": 25234.9,
+    "next": 25200.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "25,300 PE (58.2L)"
+   },
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 62900,
+    "time": "2026-12-28 12:25:00",
+    "entry": 62910.15,
+    "stop": 63080.0,
+    "t1": 62705.07,
+    "next": 62500.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "63,000 PE (9.3L)"
+   }
+  ]
  },
  "score": {
-  "idx_slot": 24,
+  "idx_slot": 25,
   "stk_slot": "11:30:00"
  },
  "btst": {},
