@@ -1,5 +1,6 @@
 {
  "sent": [
+  "A|SAIL|PE",
   "A|SONACOMS|CE",
   "E|CDSL|PE|1360.0",
   "E|PNBHOUSING|CE|1100.0",
@@ -51,7 +52,24 @@
   }
  ],
  "reminder": false,
- "pending": [],
+ "pending": [
+  {
+   "trade": {
+    "sym": "SAIL",
+    "side": "PE",
+    "wall": null,
+    "kind": "RUNNER",
+    "time": "2026-12-28 11:45:00",
+    "entry": 148.6,
+    "stop": 149.86,
+    "t1": 146.71,
+    "t2": null,
+    "room": null
+   },
+   "breached": "Koi wall nahi (air pocket)",
+   "next": "Nahi (runner, trail karo)"
+  }
+ ],
  "mypos": {
   "seen": {},
   "warned": {}
