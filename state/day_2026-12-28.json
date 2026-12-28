@@ -7,7 +7,9 @@
   "N|INOXWIND|CE|55.0",
   "N|LTF|CE|270.0",
   "N|SAIL|PE|150.0",
-  "N|SUZLON|CE|32.0"
+  "N|SONACOMS|CE|1000.0",
+  "N|SUZLON|CE|32.0",
+  "N|SWIGGY|CE|210.0"
  ],
  "trades": [],
  "reminder": false,
