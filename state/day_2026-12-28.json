@@ -1,5 +1,6 @@
 {
  "sent": [
+  "N|DIXON|PE|12000.0",
   "N|INOXWIND|CE|55.0",
   "N|SAIL|PE|150.0"
  ],
@@ -27,7 +28,9 @@
   },
   "pending": []
  },
- "score": {},
+ "score": {
+  "idx_slot": 19
+ },
  "btst": {},
  "swing": {}
 }
