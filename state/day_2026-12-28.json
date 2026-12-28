@@ -1,5 +1,6 @@
 {
  "sent": [
+  "E|CDSL|PE|1360.0",
   "E|TIINDIA|PE|2000.0",
   "N|BANDHANBNK|PE|150.0",
   "N|DIXON|PE|12000.0",
@@ -24,6 +25,22 @@
    },
    "breached": "2,000 PE (1.0L)",
    "next": "Nahi (runner, trail karo)"
+  },
+  {
+   "trade": {
+    "sym": "CDSL",
+    "side": "PE",
+    "wall": 1360.0,
+    "kind": "SCALP",
+    "time": "2026-12-28 10:00:00",
+    "entry": 1345.75,
+    "stop": 1369.52,
+    "t1": 1322.88,
+    "t2": 1303.9,
+    "room": 3.553677835630642
+   },
+   "breached": "1,360 PE (2.8L)",
+   "next": "1,300"
   }
  ],
  "mypos": {
