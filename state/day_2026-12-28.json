@@ -6,28 +6,12 @@
   "N|DIXON|PE|12000.0",
   "N|INOXWIND|CE|55.0",
   "N|LTF|CE|270.0",
-  "N|SAIL|PE|150.0"
+  "N|SAIL|PE|150.0",
+  "N|SUZLON|CE|32.0"
  ],
  "trades": [],
  "reminder": false,
- "pending": [
-  {
-   "trade": {
-    "sym": "CDSL",
-    "side": "PE",
-    "wall": 1360.0,
-    "kind": "SCALP",
-    "time": "2026-12-28 10:00:00",
-    "entry": 1345.75,
-    "stop": 1369.52,
-    "t1": 1322.88,
-    "t2": 1303.9,
-    "room": 3.553677835630642
-   },
-   "breached": "1,360 PE (2.8L)",
-   "next": "1,300"
-  }
- ],
+ "pending": [],
  "mypos": {
   "seen": {},
   "warned": {}
@@ -38,6 +22,7 @@
  },
  "index": {
   "sent": [
+   "BANKNIFTY|CE|63000.0",
    "NIFTY|PE|25200.0"
   ],
   "trades": [],
@@ -47,7 +32,20 @@
    "FINNIFTY": {},
    "MIDCPNIFTY": {}
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "BANKNIFTY",
+    "side": "CE",
+    "strike": 63000,
+    "time": "2026-12-28 10:30:00",
+    "entry": 63065.65,
+    "stop": 62920.0,
+    "t1": 63282.82,
+    "next": 63500.0,
+    "expiry": "2026-12-29",
+    "oi_txt": "63,000 CE (9.2L)"
+   }
+  ]
  },
  "score": {
   "idx_slot": 21,
