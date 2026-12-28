@@ -12,9 +12,25 @@
   "N|SAIL|PE|150.0",
   "N|SONACOMS|CE|1000.0",
   "N|SUZLON|CE|32.0",
+  "N|SUZLON|CE|33.0",
   "N|SWIGGY|CE|210.0"
  ],
- "trades": [],
+ "trades": [
+  {
+   "sym": "PNBHOUSING",
+   "side": "CE",
+   "wall": 1100.0,
+   "kind": "SCALP",
+   "time": "2026-12-28 10:55:00",
+   "entry": 1115.8,
+   "stop": 1092.3,
+   "t1": 1135.4,
+   "t2": 1156.52,
+   "room": 4.589308947299542,
+   "level": 1110.81,
+   "confirmed": true
+  }
+ ],
  "reminder": false,
  "pending": [
   {
@@ -32,22 +48,6 @@
    },
    "breached": "Koi wall nahi (air pocket)",
    "next": "Nahi (runner, trail karo)"
-  },
-  {
-   "trade": {
-    "sym": "PNBHOUSING",
-    "side": "CE",
-    "wall": 1100.0,
-    "kind": "SCALP",
-    "time": "2026-12-28 10:45:00",
-    "entry": 1110.81,
-    "stop": 1092.3,
-    "t1": 1135.4,
-    "t2": 1156.52,
-    "room": 4.589308947299542
-   },
-   "breached": "1,100 CE (0.5L)",
-   "next": "1,160"
   }
  ],
  "mypos": {
@@ -84,7 +84,7 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 21,
+  "idx_slot": 22,
   "stk_slot": "10:00:00"
  },
  "btst": {},
