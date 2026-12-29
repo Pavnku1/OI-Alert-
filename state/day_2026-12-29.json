@@ -332,7 +332,8 @@
     "850.0": 1509750,
     "840.0": 1131750
    },
-   "t1_hit": true
+   "t1_hit": true,
+   "oi_warned": true
   },
   {
    "sym": "GODREJPROP",
@@ -517,7 +518,8 @@
     "PE81700.0": 336700,
     "PE81900.0": 337140,
     "PE80800.0": 315600,
-    "PE81800.0": 366960
+    "PE81800.0": 366960,
+    "CE82000.0": 729500
    }
   },
   "pending": [],
@@ -531,7 +533,9 @@
    "13:00 SENSEX PE 82100.0: jagah kam (room 86, risk 214)",
    "13:05 NIFTY PE 25200.0: writers +47% (baaki +31%)",
    "13:05 SENSEX PE 82100.0: jagah kam (room 7, risk 193)",
-   "13:05 FINNIFTY PE 28200.0: jagah kam (room 65, risk 70)"
+   "13:05 FINNIFTY PE 28200.0: jagah kam (room 65, risk 70)",
+   "13:10 NIFTY PE 25300.0: late (98 door)",
+   "13:10 SENSEX PE 82500.0: late (479 door)"
   ]
  },
  "score": {
