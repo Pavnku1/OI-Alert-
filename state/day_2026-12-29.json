@@ -535,7 +535,9 @@
    "13:05 SENSEX PE 82100.0: jagah kam (room 7, risk 193)",
    "13:05 FINNIFTY PE 28200.0: jagah kam (room 65, risk 70)",
    "13:10 NIFTY PE 25300.0: late (98 door)",
-   "13:10 SENSEX PE 82500.0: late (479 door)"
+   "13:10 SENSEX PE 82500.0: late (479 door)",
+   "13:15 NIFTY PE 25300.0: late (105 door)",
+   "13:15 SENSEX PE 82100.0: jagah kam (room 96, risk 204)"
   ]
  },
  "score": {
@@ -928,7 +930,19 @@
    "KFINTECH|PE|1245",
    "MAZDOCK|CE|1245",
    "NAM-INDIA|CE|1245",
-   "WIPRO|PE|1245"
+   "WIPRO|PE|1245",
+   "ACUTAAS|CE|1300",
+   "ANGELONE|PE|1300",
+   "BHEL|PE|1300",
+   "CDSL|PE|1300",
+   "DABUR|PE|1300",
+   "DELHIVERY|PE|1300",
+   "GODREJCP|PE|1300",
+   "ICICIGI|PE|1300",
+   "MARICO|CE|1300",
+   "NAVINFLUOR|PE|1300",
+   "POLYCAB|PE|1300",
+   "VOLTAS|CE|1300"
   ],
   "n": 10,
   "called": [
