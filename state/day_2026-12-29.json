@@ -112,7 +112,8 @@
    "oi_base": {
     "1040.0": 111500,
     "1030.0": 60500
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "BHEL",
@@ -525,12 +526,14 @@
    "12:45 SENSEX PE 82000.0: jagah kam (room 61, risk 139)",
    "12:50 NIFTY PE 25300.0: late (88 door)",
    "12:55 NIFTY PE 25300.0: late (88 door)",
-   "12:55 FINNIFTY PE 28300.0: late (80 door)"
+   "12:55 FINNIFTY PE 28300.0: late (80 door)",
+   "13:00 NIFTY PE 25300.0: late (96 door)",
+   "13:00 SENSEX PE 82100.0: jagah kam (room 86, risk 214)"
   ]
  },
  "score": {
-  "idx_slot": 25,
-  "stk_slot": "11:30:00"
+  "idx_slot": 26,
+  "stk_slot": "13:00:00"
  },
  "btst": {},
  "swing": {},
@@ -911,7 +914,14 @@
    "MPHASIS|CE|1230",
    "RADICO|PE|1230",
    "VOLTAS|PE|1230",
-   "WIPRO|CE|1230"
+   "WIPRO|CE|1230",
+   "ALKEM|CE|1245",
+   "FORTIS|PE|1245",
+   "INDHOTEL|CE|1245",
+   "KFINTECH|PE|1245",
+   "MAZDOCK|CE|1245",
+   "NAM-INDIA|CE|1245",
+   "WIPRO|PE|1245"
   ],
   "n": 10,
   "called": [
