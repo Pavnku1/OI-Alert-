@@ -303,7 +303,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:50:00",
    "level": 4208.0,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "4200.0": 273200
+   }
   },
   {
    "sym": "HDFCBANK",
@@ -434,7 +437,7 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 21,
+  "idx_slot": 22,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -697,7 +700,23 @@
    "SUPREMEIND|PE|1030",
    "TATAPOWER|PE|1030",
    "TITAN|PE|1030",
-   "UNITDSPR|CE|1030"
+   "UNITDSPR|CE|1030",
+   "BAJFINANCE|PE|1045",
+   "COALINDIA|PE|1045",
+   "CUMMINSIND|PE|1045",
+   "HDFCLIFE|PE|1045",
+   "HINDALCO|PE|1045",
+   "HINDUNILVR|CE|1045",
+   "HYUNDAI|PE|1045",
+   "IDEA|PE|1045",
+   "JSWSTEEL|PE|1045",
+   "LTM|PE|1045",
+   "NATIONALUM|PE|1045",
+   "POWERGRID|PE|1045",
+   "TECHM|PE|1045",
+   "UNITDSPR|PE|1045",
+   "UNOMINDA|PE|1045",
+   "VOLTAS|PE|1045"
   ],
   "n": 10,
   "called": [
