@@ -107,7 +107,8 @@
    "level": 1032.8,
    "confirmed": true,
    "oi_base": {
-    "1040.0": 111500
+    "1040.0": 111500,
+    "1030.0": 60500
    }
   },
   {
@@ -196,7 +197,8 @@
    "level": 14740.0,
    "confirmed": true,
    "oi_base": {
-    "14500.0": 2500
+    "14500.0": 2500,
+    "14750.0": 700
    }
   },
   {
@@ -236,7 +238,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:35:00",
    "level": 968.5,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "960.0": 25625
+   }
   },
   {
    "sym": "INDUSTOWER",
@@ -248,7 +253,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:35:00",
    "level": 358.9,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "355.0": 54400
+   }
   },
   {
    "sym": "MARUTI",
@@ -272,6 +280,18 @@
    "kind": "V2",
    "time": "2026-12-29 10:45:00",
    "level": 188.0,
+   "confirmed": true
+  },
+  {
+   "sym": "BSE",
+   "side": "PE",
+   "entry": 4208.0,
+   "stop": 4250.08,
+   "t1": 4100.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:50:00",
+   "level": 4208.0,
    "confirmed": true
   }
  ],
@@ -607,7 +627,21 @@
    "TCS|CE|1035",
    "ULTRACEMCO|PE|1035",
    "UNIONBANK|CE|1035",
-   "WIPRO|CE|1035"
+   "WIPRO|CE|1035",
+   "AMBUJACEM|PE|1040",
+   "ASIANPAINT|PE|1040",
+   "BSE|PE|1040",
+   "CDSL|PE|1040",
+   "DLF|CE|1040",
+   "INDHOTEL|PE|1040",
+   "KARURVYSYA|CE|1040",
+   "LTM|CE|1040",
+   "MARICO|CE|1040",
+   "MUTHOOTFIN|PE|1040",
+   "NATIONALUM|PE|1040",
+   "PERSISTENT|PE|1040",
+   "SAIL|PE|1040",
+   "VBL|CE|1040"
   ],
   "n": 10,
   "called": [
@@ -619,8 +653,9 @@
    "NAM-INDIA|PE",
    "INDUSTOWER|PE",
    "MARUTI|PE",
-   "ADANIPOWER|PE"
+   "ADANIPOWER|PE",
+   "BSE|PE"
   ],
-  "n5": 9
+  "n5": 10
  }
 }
