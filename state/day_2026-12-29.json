@@ -92,6 +92,54 @@
    "oi_base": {
     "4500.0": 61050
    }
+  },
+  {
+   "sym": "HAVELLS",
+   "side": "CE",
+   "entry": 1032.8,
+   "stop": 1022.47,
+   "t1": 1040.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:55:00",
+   "level": 1032.8,
+   "confirmed": true
+  },
+  {
+   "sym": "BHEL",
+   "side": "CE",
+   "entry": 455.5,
+   "stop": 450.94,
+   "t1": 460.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:55:00",
+   "level": 455.5,
+   "confirmed": true
+  },
+  {
+   "sym": "INDHOTEL",
+   "side": "CE",
+   "entry": 910.5,
+   "stop": 901.39,
+   "t1": 920.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:55:00",
+   "level": 910.5,
+   "confirmed": true
+  },
+  {
+   "sym": "APARINDS",
+   "side": "CE",
+   "entry": 14841.0,
+   "stop": 14692.59,
+   "t1": 15000.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:55:00",
+   "level": 14841.0,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -159,7 +207,9 @@
     "CE14000.0": 103080,
     "CE14500.0": 234120,
     "PE14000.0": 131760,
-    "PE14500.0": 186600
+    "PE14500.0": 186600,
+    "PE14200.0": 76560,
+    "PE14300.0": 75960
    },
    "SENSEX": {
     "CE82500.0": 844360,
@@ -200,7 +250,8 @@
   ]
  },
  "score": {
-  "idx_slot": 19
+  "idx_slot": 20,
+  "stk_slot": "10:00:00"
  },
  "btst": {},
  "swing": {},
@@ -274,8 +325,28 @@
    "SAGILITY|CE|0930",
    "SUNPHARMA|CE|0930",
    "UNITDSPR|PE|0930",
-   "VMM|PE|0930"
+   "VMM|PE|0930",
+   "ANGELONE|CE|0945",
+   "APARINDS|CE|0945",
+   "BHEL|CE|0945",
+   "CDSL|CE|0945",
+   "CHOLAFIN|PE|0945",
+   "DABUR|CE|0945",
+   "DIXON|PE|0945",
+   "DLF|PE|0945",
+   "GMRAIRPORT|CE|0945",
+   "HAVELLS|CE|0945",
+   "INDHOTEL|CE|0945",
+   "INDIANB|CE|0945",
+   "INFY|PE|0945",
+   "MARUTI|CE|0945",
+   "MPHASIS|CE|0945",
+   "NAVINFLUOR|CE|0945",
+   "PGEL|PE|0945",
+   "SBIN|PE|0945",
+   "VBL|PE|0945",
+   "WAAREEENER|PE|0945"
   ],
-  "n": 6
+  "n": 10
  }
 }
