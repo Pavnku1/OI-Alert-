@@ -1,0 +1,17 @@
+{
+ "sent": [
+  "SILVERM|CE|150000.0"
+ ],
+ "trades": [
+  {
+   "sym": "SILVERM",
+   "side": "CE",
+   "wall": 150000.0,
+   "time": "2026-12-29 09:10:00",
+   "entry": 152376.15,
+   "stop": 150000.0,
+   "t1": 153688.08
+  }
+ ],
+ "exit_all": false
+}
