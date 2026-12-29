@@ -175,7 +175,7 @@ class Fyers:
 
     def fut_oi(self, name, today):
         """(future OI change % vs yesterday, future price change %) for the near future of a stock/index, or None.
-        Uses the FYERS market-depth API (fields oi / pdoi / chp)."""
+        Uses FYERS daily history with oi_flag=1 (depth API has no OI)."""
         try:
             m = master("NSE_FO")
             f = m[(m.und == name) & (m.ticker.astype(str).str.endswith("FUT"))].copy()
@@ -184,12 +184,14 @@ class Fyers:
             if len(f) > 1 and (f.iloc[0].exp - today).days <= 2:
                 f = f.iloc[1:]
             sym = str(f.iloc[0].ticker)
-            j = self._get("depth", {"symbol": sym, "ont_flag": 1})
-            q = (j.get("d") or {}).get(sym) or {}
-            oi, pdoi = float(q.get("oi") or 0), float(q.get("pdoi") or 0)
-            if pdoi <= 0:
+            now = datetime.now(IST)                      # daily candles with oi_flag: [t, o, h, l, c, v, OI]
+            j = self._get("history", {"symbol": sym, "resolution": "D", "date_format": 1, "cont_flag": 1, "oi_flag": 1,
+                                      "range_from": (now - timedelta(days=7)).strftime("%Y-%m-%d"),
+                                      "range_to": now.strftime("%Y-%m-%d")})
+            c = [x for x in (j.get("candles") or []) if len(x) >= 7]
+            if len(c) < 2 or not c[-2][6]:
                 return None
-            return round((oi / pdoi - 1) * 100, 1), round(float(q.get("chp") or 0), 2)
+            return round((c[-1][6] / c[-2][6] - 1) * 100, 1), round((c[-1][4] / c[-2][4] - 1) * 100, 2)
         except Exception:
             return None
 

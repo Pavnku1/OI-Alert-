@@ -16,3 +16,4 @@ for path, params in (("depth", {"symbol": sym, "ont_flag": "1"}), ("depth", {"sy
             b = (j.get("d") or {}); b = b.get(sym, b); print(path, sorted(b.keys())[:40], {k: b.get(k) for k in ("oi", "pdoi", "oipercent", "chp")})
     except Exception as e:
         print(path, params.get("resolution", ""), "ERR", str(e)[:150])
+print("fut_oi RELIANCE:", d.fut_oi("RELIANCE", now.date()), "CUMMINSIND:", d.fut_oi("CUMMINSIND", now.date()))
