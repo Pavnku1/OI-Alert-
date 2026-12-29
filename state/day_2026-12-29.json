@@ -397,6 +397,7 @@
  "herozero": [],
  "index": {
   "sent": [
+   "BANKNIFTY|PE|63000.0",
    "FINNIFTY|PE|28400.0",
    "NIFTY|CE|25400.0"
   ],
@@ -489,7 +490,20 @@
     "PE81900.0": 337140
    }
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 62900,
+    "time": "2026-12-29 11:35:00",
+    "entry": 62918.25,
+    "stop": 63080.0,
+    "t1": 62459.12,
+    "next": 62000.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "63,000 PE (5.0L)"
+   }
+  ]
  },
  "score": {
   "idx_slot": 23,
