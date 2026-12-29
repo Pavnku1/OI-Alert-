@@ -299,7 +299,8 @@
    "oi_base": {
     "187.5": 259150,
     "185.0": 2087400
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "BSE",
@@ -393,7 +394,8 @@
    "confirmed": true,
    "oi_base": {
     "245.0": 722750
-   }
+   },
+   "oi_warned": true
   }
  ],
  "reminder": false,
@@ -410,7 +412,18 @@
    "MIDCPNIFTY|PE|14200.0",
    "NIFTY|CE|25400.0"
   ],
-  "trades": [],
+  "trades": [
+   {
+    "name": "MIDCPNIFTY",
+    "side": "PE",
+    "strike": 14200,
+    "time": "2026-12-29 13:00:00",
+    "entry": 14171.35,
+    "stop": 14218.0,
+    "t1": 14092.38,
+    "next": 14000.0
+   }
+  ],
   "oi0": {
    "NIFTY": {
     "CE25300.0": 2230280,
@@ -507,20 +520,7 @@
     "PE81800.0": 366960
    }
   },
-  "pending": [
-   {
-    "name": "MIDCPNIFTY",
-    "side": "PE",
-    "strike": 14200,
-    "time": "2026-12-29 12:40:00",
-    "entry": 14184.75,
-    "stop": 14218.0,
-    "t1": 14092.38,
-    "next": 14000.0,
-    "expiry": "2027-01-25",
-    "oi_txt": "14,200 PE (0.9L, live)"
-   }
-  ],
+  "pending": [],
   "skip": [
    "12:45 NIFTY PE 25300.0: late (91 door)",
    "12:45 SENSEX PE 82000.0: jagah kam (room 61, risk 139)",
@@ -528,7 +528,10 @@
    "12:55 NIFTY PE 25300.0: late (88 door)",
    "12:55 FINNIFTY PE 28300.0: late (80 door)",
    "13:00 NIFTY PE 25300.0: late (96 door)",
-   "13:00 SENSEX PE 82100.0: jagah kam (room 86, risk 214)"
+   "13:00 SENSEX PE 82100.0: jagah kam (room 86, risk 214)",
+   "13:05 NIFTY PE 25200.0: writers +47% (baaki +31%)",
+   "13:05 SENSEX PE 82100.0: jagah kam (room 7, risk 193)",
+   "13:05 FINNIFTY PE 28200.0: jagah kam (room 65, risk 70)"
   ]
  },
  "score": {
