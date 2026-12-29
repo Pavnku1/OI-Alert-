@@ -216,6 +216,30 @@
    "time": "2026-12-29 10:30:00",
    "level": 179.42,
    "confirmed": true
+  },
+  {
+   "sym": "NAM-INDIA",
+   "side": "PE",
+   "entry": 968.5,
+   "stop": 978.19,
+   "t1": 960.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:35:00",
+   "level": 968.5,
+   "confirmed": true
+  },
+  {
+   "sym": "INDUSTOWER",
+   "side": "PE",
+   "entry": 358.9,
+   "stop": 362.49,
+   "t1": 340.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:35:00",
+   "level": 358.9,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -327,7 +351,7 @@
   ]
  },
  "score": {
-  "idx_slot": 20,
+  "idx_slot": 21,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -503,7 +527,24 @@
    "M&M|PE|1020",
    "MANAPPURAM|CE|1020",
    "MANKIND|PE|1020",
-   "NTPC|PE|1020"
+   "NTPC|PE|1020",
+   "APLAPOLLO|PE|1025",
+   "COFORGE|PE|1025",
+   "GVT&D|PE|1025",
+   "INDUSTOWER|PE|1025",
+   "INOXWIND|CE|1025",
+   "LICHSGFIN|PE|1025",
+   "MOTHERSON|PE|1025",
+   "NAM-INDIA|PE|1025",
+   "NBCC|PE|1025",
+   "POLICYBZR|PE|1025",
+   "POLYCAB|PE|1025",
+   "RADICO|CE|1025",
+   "RECLTD|PE|1025",
+   "SHREECEM|CE|1025",
+   "TATACONSUM|CE|1025",
+   "TMPV|PE|1025",
+   "UNITDSPR|CE|1025"
   ],
   "n": 10,
   "called": [
@@ -511,8 +552,10 @@
    "BHARATFORG|PE",
    "APARINDS|PE",
    "AUBANK|PE",
-   "GAIL|PE"
+   "GAIL|PE",
+   "NAM-INDIA|PE",
+   "INDUSTOWER|PE"
   ],
-  "n5": 5
+  "n5": 7
  }
 }
