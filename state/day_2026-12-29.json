@@ -60,6 +60,30 @@
    "oi_base": {
     "1840.0": 23400
    }
+  },
+  {
+   "sym": "AUROPHARMA",
+   "side": "CE",
+   "entry": 1941.9,
+   "stop": 1922.48,
+   "t1": 1960.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:40:00",
+   "level": 1941.9,
+   "confirmed": true
+  },
+  {
+   "sym": "ACUTAAS",
+   "side": "CE",
+   "entry": 4498.9,
+   "stop": 4453.91,
+   "t1": 4600.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:40:00",
+   "level": 4498.9,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -150,7 +174,9 @@
   },
   "pending": []
  },
- "score": {},
+ "score": {
+  "idx_slot": 19
+ },
  "btst": {},
  "swing": {},
  "v2": {
@@ -196,8 +222,35 @@
    "SONACOMS|CE|0915",
    "TATACONSUM|PE|0915",
    "TIINDIA|PE|0915",
-   "TRENT|CE|0915"
+   "TRENT|CE|0915",
+   "ACUTAAS|CE|0930",
+   "ADANIENT|CE|0930",
+   "APOLLOHOSP|CE|0930",
+   "ASIANPAINT|CE|0930",
+   "ASTRAL|CE|0930",
+   "AUROPHARMA|CE|0930",
+   "BHARATFORG|CE|0930",
+   "BHARTIARTL|CE|0930",
+   "BSE|CE|0930",
+   "FEDERALBNK|PE|0930",
+   "FORTIS|CE|0930",
+   "GAIL|CE|0930",
+   "HDFCAMC|CE|0930",
+   "IDFCFIRSTB|PE|0930",
+   "INDIANB|PE|0930",
+   "KEI|CE|0930",
+   "MANKIND|CE|0930",
+   "MOTHERSON|CE|0930",
+   "MOTILALOFS|CE|0930",
+   "NBCC|CE|0930",
+   "OBEROIRLTY|CE|0930",
+   "PAYTM|CE|0930",
+   "POLICYBZR|CE|0930",
+   "SAGILITY|CE|0930",
+   "SUNPHARMA|CE|0930",
+   "UNITDSPR|PE|0930",
+   "VMM|PE|0930"
   ],
-  "n": 4
+  "n": 6
  }
 }
