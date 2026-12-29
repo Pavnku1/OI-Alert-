@@ -414,7 +414,8 @@
    "FINNIFTY|PE|28200.0",
    "FINNIFTY|PE|28400.0",
    "MIDCPNIFTY|PE|14200.0",
-   "NIFTY|CE|25400.0"
+   "NIFTY|CE|25400.0",
+   "NIFTY|PE|25200.0"
   ],
   "trades": [
    {
@@ -537,6 +538,18 @@
     "next": 28100.0,
     "expiry": "2027-01-25",
     "oi_txt": "28,200 PE (0.0L)"
+   },
+   {
+    "name": "NIFTY",
+    "side": "PE",
+    "strike": 25200,
+    "time": "2026-12-29 13:35:00",
+    "entry": 25181.15,
+    "stop": 25230.0,
+    "t1": 25140.58,
+    "next": 25100.0,
+    "expiry": "2027-01-05",
+    "oi_txt": "25,200 PE (15.7L)"
    }
   ],
   "skip": [
@@ -560,7 +573,8 @@
    "13:30 NIFTY PE 25300.0: late (103 door)",
    "13:30 FINNIFTY PE 28300.0: late (101 door)",
    "13:35 NIFTY PE 25300.0: late (100 door)",
-   "13:35 FINNIFTY PE 28300.0: late (95 door)"
+   "13:35 FINNIFTY PE 28300.0: late (95 door)",
+   "13:40 FINNIFTY PE 28300.0: late (108 door)"
   ]
  },
  "score": {
