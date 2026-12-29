@@ -1,7 +1,7 @@
 """STOCK CALLS v2 (29 Dec 2026, Pavan) — replaces the old stock intraday OI-break calls (those lost money).
 
-Rule (5-min candles from 29 Dec 10:15 - Pavan: "aaj ka, recent crossover"; 60-day test: CE +0.04%, PE +0.09%):
-  1. ENTRY ON THE MACD (12,26,9) CROSS candle (the last closed 5-min candle, 9:20-2:30) - "buyers wahin aate hain" (Pavan, 29 Dec). Supertrend is only logged.
+Rule (15-min candles - Pavan 29 Dec 10:50: "bas 15 min ke chart me MACD crossover ho"):
+  1. ENTRY ON THE MACD (12,26,9) CROSS candle = the last CLOSED 15-min candle of today (9:15-2:15 candles) - "buyers wahin aate hain" (Pavan, 29 Dec). Supertrend is only logged.
      60-day test, CE with Nifty same way: 50% wins / +0.11%, and when Supertrend was still opposite 54% / +0.16%.
   2. Price on the right side of VWAP (CE above, PE below).
   3. Nifty moving the same way today (CE: Nifty up from yesterday's close, PE: down).
@@ -115,11 +115,11 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
         df = data.get(s)
         if df is None or len(df) < 120:
             continue
-        b = df.reset_index(drop=True)                        # 29 Dec 10:15 (Pavan): TODAY's fresh cross on the 5-min chart
-        if len(b) < 60 or b.t.iloc[-1].date() != today:
+        b = _bars15(df, today, now)                          # 29 Dec 10:50 (Pavan): "bas 15 min ke chart me MACD crossover"
+        if len(b) < 30 or b.t.iloc[-1].date() != today:
             continue
-        i = len(b) - 1                                       # last CLOSED 5-min candle (bot keeps only closed ones)
-        if not (dtime(9, 20) <= b.t.iloc[i].time() <= dtime(14, 30)):
+        i = len(b) - 1                                       # the last CLOSED 15-min candle, today only
+        if b.n.iloc[i] < 3 or not (dtime(9, 15) <= b.t.iloc[i].time() <= dtime(14, 15)):
             continue
         c, h, l = b.c, b.h, b.l
         mac = c.ewm(span=12).mean() - c.ewm(span=26).mean()
