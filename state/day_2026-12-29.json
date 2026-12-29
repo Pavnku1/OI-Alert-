@@ -337,7 +337,32 @@
    "confirmed": true,
    "oi_base": {
     "1740.0": 43875
-   }
+   },
+   "oi_warned": true
+  },
+  {
+   "sym": "ASHOKLEY",
+   "side": "PE",
+   "entry": 137.91,
+   "stop": 139.29,
+   "t1": 135.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 11:10:00",
+   "level": 137.91,
+   "confirmed": true
+  },
+  {
+   "sym": "ASTRAL",
+   "side": "PE",
+   "entry": 1124.2,
+   "stop": 1135.44,
+   "t1": 1100.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 11:10:00",
+   "level": 1124.2,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -718,7 +743,25 @@
    "TECHM|PE|1045",
    "UNITDSPR|PE|1045",
    "UNOMINDA|PE|1045",
-   "VOLTAS|PE|1045"
+   "VOLTAS|PE|1045",
+   "ACUTAAS|PE|1100",
+   "ASHOKLEY|PE|1100",
+   "ASIANPAINT|PE|1100",
+   "ASTRAL|PE|1100",
+   "CGPOWER|PE|1100",
+   "GMRAIRPORT|PE|1100",
+   "HAVELLS|PE|1100",
+   "HINDUNILVR|PE|1100",
+   "HINDZINC|PE|1100",
+   "INDHOTEL|PE|1100",
+   "IOC|PE|1100",
+   "NESTLEIND|PE|1100",
+   "POWERINDIA|PE|1100",
+   "RECLTD|PE|1100",
+   "SONACOMS|PE|1100",
+   "TATAELXSI|PE|1100",
+   "ULTRACEMCO|CE|1100",
+   "UNIONBANK|PE|1100"
   ],
   "n": 10,
   "called": [
@@ -733,8 +776,10 @@
    "ADANIPOWER|PE",
    "BSE|PE",
    "HDFCBANK|PE",
-   "GODREJPROP|PE"
+   "GODREJPROP|PE",
+   "ASHOKLEY|PE",
+   "ASTRAL|PE"
   ],
-  "n5": 12
+  "n5": 14
  }
 }
