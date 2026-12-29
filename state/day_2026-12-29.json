@@ -189,7 +189,8 @@
    "oi_base": {
     "1840.0": 103500,
     "1860.0": 162500
-   }
+   },
+   "t1_hit": true
   },
   {
    "sym": "APARINDS",
@@ -568,8 +569,8 @@
   ]
  },
  "score": {
-  "idx_slot": 28,
-  "stk_slot": "13:00:00"
+  "idx_slot": 29,
+  "stk_slot": "14:30:00"
  },
  "btst": {},
  "swing": {},
@@ -1039,7 +1040,24 @@
    "OFSS|CE|1400",
    "POLICYBZR|PE|1400",
    "SUZLON|CE|1400",
-   "TATAELXSI|PE|1400"
+   "TATAELXSI|PE|1400",
+   "CHOLAFIN|PE|1415",
+   "COFORGE|PE|1415",
+   "DIXON|CE|1415",
+   "INOXWIND|CE|1415",
+   "IOC|PE|1415",
+   "JUBLFOOD|CE|1415",
+   "KARURVYSYA|CE|1415",
+   "KPITTECH|PE|1415",
+   "LUPIN|PE|1415",
+   "NBCC|CE|1415",
+   "NESTLEIND|CE|1415",
+   "NMDC|CE|1415",
+   "OFSS|PE|1415",
+   "SRF|CE|1415",
+   "TATAPOWER|PE|1415",
+   "VBL|CE|1415",
+   "ZYDUSLIFE|CE|1415"
   ],
   "n": 10,
   "called": [
