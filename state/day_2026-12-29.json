@@ -409,6 +409,7 @@
  "index": {
   "sent": [
    "BANKNIFTY|PE|63000.0",
+   "FINNIFTY|PE|28200.0",
    "FINNIFTY|PE|28400.0",
    "MIDCPNIFTY|PE|14200.0",
    "NIFTY|CE|25400.0"
@@ -522,7 +523,20 @@
     "CE82000.0": 729500
    }
   },
-  "pending": [],
+  "pending": [
+   {
+    "name": "FINNIFTY",
+    "side": "PE",
+    "strike": 28200,
+    "time": "2026-12-29 13:15:00",
+    "entry": 28172.75,
+    "stop": 28235.0,
+    "t1": 28136.38,
+    "next": 28100.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "28,200 PE (0.0L)"
+   }
+  ],
   "skip": [
    "12:45 NIFTY PE 25300.0: late (91 door)",
    "12:45 SENSEX PE 82000.0: jagah kam (room 61, risk 139)",
@@ -537,7 +551,8 @@
    "13:10 NIFTY PE 25300.0: late (98 door)",
    "13:10 SENSEX PE 82500.0: late (479 door)",
    "13:15 NIFTY PE 25300.0: late (105 door)",
-   "13:15 SENSEX PE 82100.0: jagah kam (room 96, risk 204)"
+   "13:15 SENSEX PE 82100.0: jagah kam (room 96, risk 204)",
+   "13:20 NIFTY PE 25200.0: writers +55% (baaki +33%)"
   ]
  },
  "score": {
