@@ -358,6 +358,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         import swing
         swing.retest_check(now, data, msgs, split_days, today)
         swing.run(now, st, msgs, dhan)
+        try:
+            import positional
+            positional.run(now, st, msgs)
+        except Exception as e:
+            print("positional error:", repr(e)[:200])
         import railway
         railway.run(now, st, msgs)
     except Exception as e:
