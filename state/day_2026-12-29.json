@@ -179,7 +179,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:25:00",
    "level": 1856.0,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1840.0": 103500
+   }
   },
   {
    "sym": "APARINDS",
@@ -191,7 +194,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:25:00",
    "level": 14740.0,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "14500.0": 2500
+   }
   },
   {
    "sym": "AUBANK",
@@ -335,20 +341,7 @@
     "CE85000.0": 576340
    }
   },
-  "pending": [
-   {
-    "name": "FINNIFTY",
-    "side": "PE",
-    "strike": 28400,
-    "time": "2026-12-29 10:20:00",
-    "entry": 28378.7,
-    "stop": 28435.0,
-    "t1": 28339.35,
-    "next": 28300.0,
-    "expiry": "2027-01-25",
-    "oi_txt": "28,400 PE (0.0L, live)"
-   }
-  ]
+  "pending": []
  },
  "score": {
   "idx_slot": 21,
@@ -544,7 +537,30 @@
    "SHREECEM|CE|1025",
    "TATACONSUM|CE|1025",
    "TMPV|PE|1025",
-   "UNITDSPR|CE|1025"
+   "UNITDSPR|CE|1025",
+   "ABB|PE|1030",
+   "ACUTAAS|CE|1030",
+   "ADANIGREEN|PE|1030",
+   "AMBER|CE|1030",
+   "ASTRAL|PE|1030",
+   "BIOCON|PE|1030",
+   "DIXON|CE|1030",
+   "HAVELLS|PE|1030",
+   "INFY|CE|1030",
+   "ITC|PE|1030",
+   "KAYNES|CE|1030",
+   "LAURUSLABS|PE|1030",
+   "MCX|PE|1030",
+   "MFSL|PE|1030",
+   "NAM-INDIA|CE|1030",
+   "OBEROIRLTY|PE|1030",
+   "PAGEIND|CE|1030",
+   "PERSISTENT|PE|1030",
+   "PFC|PE|1030",
+   "SOLARINDS|CE|1030",
+   "TCS|PE|1030",
+   "UNIONBANK|PE|1030",
+   "ZYDUSLIFE|PE|1030"
   ],
   "n": 10,
   "called": [
