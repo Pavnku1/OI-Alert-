@@ -187,9 +187,9 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
             new.append((room, s, side, e, sl, wall, oi, b.t.iloc[i], fut, tg))
     new.sort(key=lambda r: r[0])                             # nearest live resistance first: more reachable intraday
     for room, s, side, e, sl, wall, oi, t, fut, tg in new[:MAX_PER_SCAN]:
-        if v2["n"] >= MAX_PER_DAY:
+        if v2.get("n5", 0) >= MAX_PER_DAY:
             break
-        v2["n"] += 1
+        v2["n5"] = v2.get("n5", 0) + 1
         v2.setdefault("called", []).append(f"{s}|{side}")
         ce = side == "CE"
         st.setdefault("trades", []).append({"sym": s, "side": side, "entry": round(e, 2), "stop": round(sl, 2),
