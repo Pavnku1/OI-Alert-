@@ -523,7 +523,9 @@
   "skip": [
    "12:45 NIFTY PE 25300.0: late (91 door)",
    "12:45 SENSEX PE 82000.0: jagah kam (room 61, risk 139)",
-   "12:50 NIFTY PE 25300.0: late (88 door)"
+   "12:50 NIFTY PE 25300.0: late (88 door)",
+   "12:55 NIFTY PE 25300.0: late (88 door)",
+   "12:55 FINNIFTY PE 28300.0: late (80 door)"
   ]
  },
  "score": {
