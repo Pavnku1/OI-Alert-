@@ -406,6 +406,7 @@
   "sent": [
    "BANKNIFTY|PE|63000.0",
    "FINNIFTY|PE|28400.0",
+   "MIDCPNIFTY|PE|14200.0",
    "NIFTY|CE|25400.0"
   ],
   "trades": [],
@@ -466,7 +467,8 @@
     "PE29300.0": 0,
     "CE28500.0": 360,
     "PE27500.0": 0,
-    "CE28300.0": 240
+    "CE28300.0": 240,
+    "CE28600.0": 300
    },
    "MIDCPNIFTY": {
     "CE14000.0": 103080,
@@ -504,7 +506,24 @@
     "PE81800.0": 366960
    }
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "MIDCPNIFTY",
+    "side": "PE",
+    "strike": 14200,
+    "time": "2026-12-29 12:40:00",
+    "entry": 14184.75,
+    "stop": 14218.0,
+    "t1": 14092.38,
+    "next": 14000.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "14,200 PE (0.9L, live)"
+   }
+  ],
+  "skip": [
+   "12:45 NIFTY PE 25300.0: late (91 door)",
+   "12:45 SENSEX PE 82000.0: jagah kam (room 61, risk 139)"
+  ]
  },
  "score": {
   "idx_slot": 25,
@@ -878,7 +897,18 @@
    "UNITDSPR|PE|1215",
    "VEDL|PE|1215",
    "VMM|CE|1215",
-   "WIPRO|PE|1215"
+   "WIPRO|PE|1215",
+   "ASTRAL|CE|1230",
+   "BAJAJ-AUTO|PE|1230",
+   "COFORGE|CE|1230",
+   "ENRIN|CE|1230",
+   "HAL|CE|1230",
+   "HDFCAMC|PE|1230",
+   "INDIGO|PE|1230",
+   "MPHASIS|CE|1230",
+   "RADICO|PE|1230",
+   "VOLTAS|PE|1230",
+   "WIPRO|CE|1230"
   ],
   "n": 10,
   "called": [
