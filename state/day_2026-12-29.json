@@ -465,7 +465,8 @@
     "PE29200.0": 0,
     "PE29300.0": 0,
     "CE28500.0": 360,
-    "PE27500.0": 0
+    "PE27500.0": 0,
+    "CE28300.0": 240
    },
    "MIDCPNIFTY": {
     "CE14000.0": 103080,
@@ -498,13 +499,15 @@
     "CE85000.0": 576340,
     "CE82400.0": 432580,
     "PE81700.0": 336700,
-    "PE81900.0": 337140
+    "PE81900.0": 337140,
+    "PE80800.0": 315600,
+    "PE81800.0": 366960
    }
   },
   "pending": []
  },
  "score": {
-  "idx_slot": 24,
+  "idx_slot": 25,
   "stk_slot": "11:30:00"
  },
  "btst": {},
@@ -861,7 +864,21 @@
    "OFSS|PE|1200",
    "POLICYBZR|PE|1200",
    "TATAELXSI|CE|1200",
-   "TVSMOTOR|PE|1200"
+   "TVSMOTOR|PE|1200",
+   "360ONE|PE|1215",
+   "APLAPOLLO|CE|1215",
+   "COFORGE|PE|1215",
+   "COLPAL|CE|1215",
+   "DRREDDY|PE|1215",
+   "MPHASIS|PE|1215",
+   "SAIL|PE|1215",
+   "SBICARD|PE|1215",
+   "SUNPHARMA|PE|1215",
+   "SYRMA|PE|1215",
+   "UNITDSPR|PE|1215",
+   "VEDL|PE|1215",
+   "VMM|CE|1215",
+   "WIPRO|PE|1215"
   ],
   "n": 10,
   "called": [
