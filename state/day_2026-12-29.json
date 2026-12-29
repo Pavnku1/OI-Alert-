@@ -203,7 +203,8 @@
    "oi_base": {
     "14500.0": 2500,
     "14750.0": 700
-   }
+   },
+   "closed": "stop"
   },
   {
    "sym": "AUBANK",
@@ -428,7 +429,8 @@
     "PE25400.0": 2283320,
     "PE25500.0": 2686710,
     "CE25900.0": 2068885,
-    "PE24500.0": 3207230
+    "PE24500.0": 3207230,
+    "CE25550.0": 2444130
    },
    "BANKNIFTY": {
     "CE63000.0": 414330,
@@ -840,7 +842,25 @@
    "TATACONSUM|CE|1145",
    "TCS|PE|1145",
    "UJJIVANSFB|CE|1145",
-   "UNITDSPR|CE|1145"
+   "UNITDSPR|CE|1145",
+   "ALKEM|PE|1200",
+   "APARINDS|CE|1200",
+   "APOLLOHOSP|PE|1200",
+   "AXISBANK|PE|1200",
+   "BIOCON|PE|1200",
+   "DRREDDY|CE|1200",
+   "FORCEMOT|PE|1200",
+   "GVT&D|PE|1200",
+   "HINDUNILVR|CE|1200",
+   "ITC|PE|1200",
+   "LICI|PE|1200",
+   "M&M|PE|1200",
+   "MFSL|PE|1200",
+   "MOTILALOFS|CE|1200",
+   "OFSS|PE|1200",
+   "POLICYBZR|PE|1200",
+   "TATAELXSI|CE|1200",
+   "TVSMOTOR|PE|1200"
   ],
   "n": 10,
   "called": [
