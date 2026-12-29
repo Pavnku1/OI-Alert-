@@ -371,6 +371,18 @@
    "oi_base": {
     "1120.0": 76925
    }
+  },
+  {
+   "sym": "TMPV",
+   "side": "PE",
+   "entry": 247.8,
+   "stop": 250.28,
+   "t1": 245.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 11:25:00",
+   "level": 247.8,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -477,8 +489,8 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 22,
-  "stk_slot": "10:00:00"
+  "idx_slot": 23,
+  "stk_slot": "11:30:00"
  },
  "btst": {},
  "swing": {},
@@ -774,7 +786,20 @@
    "SONACOMS|PE|1100",
    "TATAELXSI|PE|1100",
    "ULTRACEMCO|CE|1100",
-   "UNIONBANK|PE|1100"
+   "UNIONBANK|PE|1100",
+   "ACUTAAS|CE|1115",
+   "APLAPOLLO|CE|1115",
+   "DMART|PE|1115",
+   "HINDPETRO|PE|1115",
+   "ICICIBANK|PE|1115",
+   "MANAPPURAM|CE|1115",
+   "MANKIND|PE|1115",
+   "NBCC|PE|1115",
+   "OIL|PE|1115",
+   "RBLBANK|CE|1115",
+   "SHRIRAMFIN|PE|1115",
+   "TMPV|PE|1115",
+   "ULTRACEMCO|PE|1115"
   ],
   "n": 10,
   "called": [
@@ -791,8 +816,9 @@
    "HDFCBANK|PE",
    "GODREJPROP|PE",
    "ASHOKLEY|PE",
-   "ASTRAL|PE"
+   "ASTRAL|PE",
+   "TMPV|PE"
   ],
-  "n5": 14
+  "n5": 15
  }
 }
