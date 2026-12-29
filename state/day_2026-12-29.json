@@ -382,7 +382,10 @@
    "kind": "V2",
    "time": "2026-12-29 11:25:00",
    "level": 247.8,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "245.0": 722750
+   }
   }
  ],
  "reminder": false,
