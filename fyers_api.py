@@ -173,6 +173,26 @@ class Fyers:
         df["t"] = pd.to_datetime(df.t, unit="s", utc=True).dt.tz_convert(IST).dt.tz_localize(None)
         return df
 
+    def fut_oi(self, name, today):
+        """(future OI change % vs yesterday, future price change %) for the near future of a stock/index, or None.
+        Uses the FYERS market-depth API (fields oi / pdoi / chp)."""
+        try:
+            m = master("NSE_FO")
+            f = m[(m.und == name) & (m.ticker.astype(str).str.endswith("FUT"))].copy()
+            f["exp"] = pd.to_datetime(pd.to_numeric(f.expiry, errors="coerce"), unit="s", utc=True).dt.tz_convert(IST).dt.date
+            f = f[f.exp >= today].sort_values("exp")
+            if len(f) > 1 and (f.iloc[0].exp - today).days <= 2:
+                f = f.iloc[1:]
+            sym = str(f.iloc[0].ticker)
+            j = self._get("depth", {"symbol": sym, "ont_flag": 1})
+            q = (j.get("d") or {}).get(sym) or {}
+            oi, pdoi = float(q.get("oi") or 0), float(q.get("pdoi") or 0)
+            if pdoi <= 0:
+                return None
+            return round((oi / pdoi - 1) * 100, 1), round(float(q.get("chp") or 0), 2)
+        except Exception:
+            return None
+
     def fut_vwap(self, name, today):
         """VWAP of the near index future today, or None."""
         try:

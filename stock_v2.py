@@ -5,7 +5,9 @@ Rule (15-min candles, from the 9:15 candle i.e. first check at 9:30):
      60-day test, CE with Nifty same way: 50% wins / +0.11%, and when Supertrend was still opposite 54% / +0.16%.
   2. Price on the right side of VWAP (CE above, PE below).
   3. Nifty moving the same way today (CE: Nifty up from yesterday's close, PE: down).
-  4. Next OI wall >= 1% away (CE: call wall above, PE: put wall below) -> that wall is the target.
+  4. Target = LIVE resistance/support from the chain at the signal: nearest of the big OI wall and the strike where
+     writers are adding OI today (Pavan 29 Dec: no fixed 1%/3%). Skip if it is under 0.5% away.
+  4b. Future OI (FYERS depth): no CE on short buildup (price down + OI up), no PE on long buildup.
   5. Live OI at the signal (FYERS chain, strikes +-3%):
        CE: call unwinding (call OI below yesterday) OR put writing >= 10%
        PE: put unwinding OR call writing >= 10%
@@ -49,6 +51,42 @@ def _supertrend(h, l, c, n=10, m=3):
         fl[i] = lb[i] if (lb[i] > fl[i - 1] or cv[i - 1] < fl[i - 1]) else fl[i - 1]
         d[i] = 1 if cv[i] > fu[i - 1] else -1 if cv[i] < fl[i - 1] else d[i - 1]
     return d, np.where(d > 0, fl, fu)
+
+
+def _chain(dhan, sym):
+    if dhan is None or not getattr(dhan, "ok", False):
+        return None
+    try:
+        import mypos
+        _, ch = mypos.chain(dhan, sym, None, skip_near_days=2)
+        return ch if ch is not None and len(ch) else None
+    except Exception:
+        return None
+
+
+def _target(ch, e, bull):
+    """Live resistance (CE) / support (PE) from the option chain at the signal:
+    nearest of (a) the nearest big OI wall (>= 40% of the biggest within 6%) and (b) the strike where writers are
+    adding the most OI today. Returns (strike, OI change % at that strike, why) or None."""
+    if bull:
+        x = ch[(ch.index > e * 1.002) & (ch.index <= e * 1.06)]
+        oi, oi0 = x.ce, x.ce0
+    else:
+        x = ch[(ch.index < e * 0.998) & (ch.index >= e * 0.94)]
+        oi, oi0 = x.pe, x.pe0
+    if x.empty or oi.max() <= 0:
+        return None
+    walls = oi[oi >= 0.4 * oi.max()].index
+    wall = (min(walls) if bull else max(walls)) if len(walls) else None
+    add = (oi - oi0)
+    wr = add.idxmax() if add.max() > 0 else None
+    cands = [k for k in (wall, wr) if k is not None]
+    k = min(cands) if bull else max(cands)
+    chg = (oi[k] / oi0[k] - 1) * 100 if oi0[k] > 0 else None
+    if chg is not None and chg > 300:
+        chg = None                                           # tiny base -> % is meaningless
+    why = "sabse badi wall" if k == wall and k != wr else "writers abhi yahan OI badha rahe" if k == wr and k != wall else "wall + writers dono"
+    return float(k), (round(chg) if chg is not None else None), why
 
 
 def _live_oi(dhan, sym, spot):
@@ -99,37 +137,52 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
         vwap = float(((td.h + td.l + td.c) / 3 * td.v).sum() / max(td.v.sum(), 1))
         e = float(c[i])
         side = "CE" if bull else "PE"
-        walls = [k for k in w["ce_walls"] if k > e * 1.002] if bull else [k for k in w["pe_walls"] if k < e * 0.998]
-        wall = (min(walls) if bull else max(walls)) if walls else None
-        room = abs(wall / e - 1) * 100 if wall else None
         why = []
         if (e <= vwap) if bull else (e >= vwap):
             why.append("VWAP ulta")
         if (nchg <= 0) if bull else (nchg >= 0):
             why.append("Nifty ulta")
-        if room is None or room < 1.0:
-            why.append("agli wall 1% se paas" if wall else "agli wall nahi")
-        oi = None
+        oi = fut = tg = None
+        wall = room = None
         if not why:
-            oi = _live_oi(dhan, s, e)
-            if oi is None:
+            ch = _chain(dhan, s)
+            if ch is None:
                 why.append("live OI nahi mila")
             else:
-                ok = (oi[0] < 0 or oi[1] >= 10) if bull else (oi[1] < 0 or oi[0] >= 10)
-                if not ok:
+                n_ = ch[(ch.index > e * 0.97) & (ch.index < e * 1.03)]
+                oi = (round((n_.ce.sum() / n_.ce0.sum() - 1) * 100, 1) if n_.ce0.sum() > 0 else 0.0,
+                      round((n_.pe.sum() / n_.pe0.sum() - 1) * 100, 1) if n_.pe0.sum() > 0 else 0.0)
+                if not ((oi[0] < 0 or oi[1] >= 10) if bull else (oi[1] < 0 or oi[0] >= 10)):
                     why.append("OI saath nahi")
+                tg = _target(ch, e, bull)
+                if tg is None:
+                    why.append("resistance/support nahi mila")
+                else:
+                    wall = tg[0]; room = abs(wall / e - 1) * 100
+                    if room < 0.5:
+                        why.append(f"resistance sirf {room:.1f}% door")
+                if hasattr(dhan, "fut_oi"):
+                    fut = dhan.fut_oi(s, today)
+                    if fut:
+                        short_bu = fut[0] > 0 and fut[1] < 0          # price down + OI up
+                        long_bu = fut[0] > 0 and fut[1] > 0
+                        if bull and short_bu:
+                            why.append("future mein short buildup")
+                        if not bull and long_bu:
+                            why.append("future mein long buildup")
         sl = e * 0.99 if bull else e * 1.01                  # 60-day test: fixed 1% SL did best at the MACD cross
         st_same = (d[i] > 0) == bull
         rec = {"date": str(today), "time": f"{b.t.iloc[i]:%H:%M}", "sym": s, "side": side, "entry": round(e, 2),
                "sl": round(sl, 2), "wall": wall, "room": round(room, 2) if room else None, "vwap": round(vwap, 2),
                "nifty": round(nchg, 2), "oi_ce": oi[0] if oi else None, "oi_pe": oi[1] if oi else None,
+               "fut_oi": fut[0] if fut else None, "fut_px": fut[1] if fut else None, "tgt_why": tg[2] if tg else None,
+               "tgt_oi": tg[1] if tg else None,
                "st_same": bool(st_same), "sent": not why, "skip": ", ".join(why)}
         log.append(rec)
         if not why:
-            new.append((room, s, side, e, sl, wall, oi, b.t.iloc[i]))
-    new.sort(key=lambda r: r[0])                             # nearest valid wall (>=1%) first: more reachable intraday
-    for room, s, side, e, sl, wall, oi, t in new[:MAX_PER_SCAN]:
-        wall = min(wall, round(e * 1.03, 2)) if side == "CE" else max(wall, round(e * 0.97, 2))   # intraday cap 3%
+            new.append((room, s, side, e, sl, wall, oi, b.t.iloc[i], fut, tg))
+    new.sort(key=lambda r: r[0])                             # nearest live resistance first: more reachable intraday
+    for room, s, side, e, sl, wall, oi, t, fut, tg in new[:MAX_PER_SCAN]:
         if v2["n"] >= MAX_PER_DAY:
             break
         v2["n"] += 1
@@ -138,7 +191,10 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
                                             "t1": wall, "t2": None, "kind": "V2", "time": str(t + pd.Timedelta(minutes=10)),
                                             "level": round(e, 2), "confirmed": True})
         msgs.append(call_card(side, f"{s} ATM {side} (intraday · TEST)", e, sl, wall, None,
-                              f"Entry MACD cross pe · target (OI wall) tak ruko · 3:10 tak bahar\n"
-                              f"OI: call {oi[0]:+.0f}% · put {oi[1]:+.0f}% · chhoti quantity",
+                              f"Target = {'resistance' if ce else 'support'} {fmt(wall)} ({tg[2]}"
+                              + (f", OI aaj {tg[1]:+d}%" if tg[1] is not None else "") + ")\n"
+                              f"Entry MACD cross pe · target tak ruko · 3:10 tak bahar\n"
+                              f"OI: call {oi[0]:+.0f}% · put {oi[1]:+.0f}%"
+                              + (f" · future OI {fut[0]:+.1f}% (daam {fut[1]:+.1f}%)" if fut else "") + " · chhoti quantity",
                               f"{s} share"))
     save("v2_log.json", log[-3000:])
