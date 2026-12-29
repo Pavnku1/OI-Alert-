@@ -1,0 +1,19 @@
+name: research option candles
+on:
+  workflow_dispatch: {}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - env:
+          FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+          FYERS_SECRET: ${{ secrets.FYERS_SECRET }}
+        run: python research/fetch_opt.py
+      - uses: actions/upload-artifact@v4
+        with: { name: opt5, path: opt5.pkl, retention-days: 3 }
