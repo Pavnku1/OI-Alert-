@@ -212,7 +212,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:30:00",
    "level": 956.4,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "950.0": 243000
+   }
   },
   {
    "sym": "GAIL",
@@ -257,7 +260,8 @@
    "confirmed": true,
    "oi_base": {
     "355.0": 54400
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "MARUTI",
@@ -269,7 +273,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:45:00",
    "level": 13177.0,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "13100.0": 4800
+   }
   },
   {
    "sym": "ADANIPOWER",
@@ -281,7 +288,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:45:00",
    "level": 188.0,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "187.5": 259150
+   }
   },
   {
    "sym": "BSE",
@@ -305,7 +315,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:40:00",
    "level": 854.8,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "850.0": 1509750
+   }
   },
   {
    "sym": "GODREJPROP",
@@ -317,7 +330,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:40:00",
    "level": 1755.4,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1740.0": 43875
+   }
   }
  ],
  "reminder": false,
