@@ -556,11 +556,13 @@
    "13:15 SENSEX PE 82100.0: jagah kam (room 96, risk 204)",
    "13:20 NIFTY PE 25200.0: writers +55% (baaki +33%)",
    "13:25 NIFTY PE 25300.0: late (103 door)",
-   "13:25 FINNIFTY PE 28300.0: late (99 door)"
+   "13:25 FINNIFTY PE 28300.0: late (99 door)",
+   "13:30 NIFTY PE 25300.0: late (103 door)",
+   "13:30 FINNIFTY PE 28300.0: late (101 door)"
   ]
  },
  "score": {
-  "idx_slot": 26,
+  "idx_slot": 27,
   "stk_slot": "13:00:00"
  },
  "btst": {},
@@ -961,7 +963,23 @@
    "MARICO|CE|1300",
    "NAVINFLUOR|PE|1300",
    "POLYCAB|PE|1300",
-   "VOLTAS|CE|1300"
+   "VOLTAS|CE|1300",
+   "ABB|PE|1315",
+   "ALKEM|PE|1315",
+   "AUROPHARMA|PE|1315",
+   "BEL|CE|1315",
+   "COCHINSHIP|CE|1315",
+   "COFORGE|PE|1315",
+   "DIVISLAB|PE|1315",
+   "ETERNAL|CE|1315",
+   "INDHOTEL|PE|1315",
+   "INOXWIND|CE|1315",
+   "LICHSGFIN|CE|1315",
+   "MARICO|PE|1315",
+   "MPHASIS|PE|1315",
+   "NAUKRI|PE|1315",
+   "PAYTM|PE|1315",
+   "SOLARINDS|CE|1315"
   ],
   "n": 10,
   "called": [
