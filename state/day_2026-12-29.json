@@ -221,7 +221,10 @@
    "kind": "V2",
    "time": "2026-12-29 10:30:00",
    "level": 179.42,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "177.5": 305300
+   }
   },
   {
    "sym": "NAM-INDIA",
@@ -245,6 +248,30 @@
    "kind": "V2",
    "time": "2026-12-29 10:35:00",
    "level": 358.9,
+   "confirmed": true
+  },
+  {
+   "sym": "MARUTI",
+   "side": "PE",
+   "entry": 13177.0,
+   "stop": 13308.77,
+   "t1": 13000.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:45:00",
+   "level": 13177.0,
+   "confirmed": true
+  },
+  {
+   "sym": "ADANIPOWER",
+   "side": "PE",
+   "entry": 188.0,
+   "stop": 189.88,
+   "t1": 185.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:45:00",
+   "level": 188.0,
    "confirmed": true
   }
  ],
@@ -560,7 +587,27 @@
    "SOLARINDS|CE|1030",
    "TCS|PE|1030",
    "UNIONBANK|PE|1030",
-   "ZYDUSLIFE|PE|1030"
+   "ZYDUSLIFE|PE|1030",
+   "ADANIENSOL|PE|1035",
+   "ADANIPOWER|PE|1035",
+   "BHARTIARTL|PE|1035",
+   "BOSCHLTD|PE|1035",
+   "CAMS|CE|1035",
+   "DATAPATTNS|CE|1035",
+   "GMRAIRPORT|PE|1035",
+   "HAL|CE|1035",
+   "JINDALSTEL|PE|1035",
+   "KPITTECH|CE|1035",
+   "MARUTI|PE|1035",
+   "PERSISTENT|CE|1035",
+   "SBICARD|PE|1035",
+   "SUNPHARMA|PE|1035",
+   "TATAPOWER|PE|1035",
+   "TATASTEEL|PE|1035",
+   "TCS|CE|1035",
+   "ULTRACEMCO|PE|1035",
+   "UNIONBANK|CE|1035",
+   "WIPRO|CE|1035"
   ],
   "n": 10,
   "called": [
@@ -570,8 +617,10 @@
    "AUBANK|PE",
    "GAIL|PE",
    "NAM-INDIA|PE",
-   "INDUSTOWER|PE"
+   "INDUSTOWER|PE",
+   "MARUTI|PE",
+   "ADANIPOWER|PE"
   ],
-  "n5": 7
+  "n5": 9
  }
 }
