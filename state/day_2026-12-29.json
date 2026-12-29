@@ -182,7 +182,8 @@
    "level": 1856.0,
    "confirmed": true,
    "oi_base": {
-    "1840.0": 103500
+    "1840.0": 103500,
+    "1860.0": 162500
    }
   },
   {
@@ -293,6 +294,30 @@
    "time": "2026-12-29 10:50:00",
    "level": 4208.0,
    "confirmed": true
+  },
+  {
+   "sym": "HDFCBANK",
+   "side": "PE",
+   "entry": 854.8,
+   "stop": 863.35,
+   "t1": 850.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:40:00",
+   "level": 854.8,
+   "confirmed": true
+  },
+  {
+   "sym": "GODREJPROP",
+   "side": "PE",
+   "entry": 1755.4,
+   "stop": 1772.95,
+   "t1": 1740.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:40:00",
+   "level": 1755.4,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -326,7 +351,8 @@
     "PE25200.0": 1712555,
     "PE25300.0": 2568735,
     "PE25400.0": 2283320,
-    "PE25500.0": 2686710
+    "PE25500.0": 2686710,
+    "CE25900.0": 2068885
    },
    "BANKNIFTY": {
     "CE63000.0": 414330,
@@ -385,7 +411,8 @@
     "PE82500.0": 994080,
     "PE82600.0": 399700,
     "CE82800.0": 334620,
-    "CE85000.0": 576340
+    "CE85000.0": 576340,
+    "CE82400.0": 432580
    }
   },
   "pending": []
@@ -641,7 +668,20 @@
    "NATIONALUM|PE|1040",
    "PERSISTENT|PE|1040",
    "SAIL|PE|1040",
-   "VBL|CE|1040"
+   "VBL|CE|1040",
+   "APLAPOLLO|PE|1030",
+   "BPCL|PE|1030",
+   "GODREJPROP|PE|1030",
+   "HCLTECH|PE|1030",
+   "HDFCBANK|PE|1030",
+   "NMDC|PE|1030",
+   "PATANJALI|PE|1030",
+   "PIDILITIND|PE|1030",
+   "PIIND|PE|1030",
+   "SUPREMEIND|PE|1030",
+   "TATAPOWER|PE|1030",
+   "TITAN|PE|1030",
+   "UNITDSPR|CE|1030"
   ],
   "n": 10,
   "called": [
@@ -654,8 +694,10 @@
    "INDUSTOWER|PE",
    "MARUTI|PE",
    "ADANIPOWER|PE",
-   "BSE|PE"
+   "BSE|PE",
+   "HDFCBANK|PE",
+   "GODREJPROP|PE"
   ],
-  "n5": 10
+  "n5": 12
  }
 }
