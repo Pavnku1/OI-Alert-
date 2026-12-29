@@ -228,7 +228,13 @@ def run(now, data, bh, today, st, msgs, dhan=None):
             if W["live"]:
                 base = oi0.get(f"{side}{k}")
                 cur = int((ce if up else pe).get(k, 0))
-                if base and cur > base * 1.05:          # writers still adding at the broken strike: no entry
+                # 29 Dec: on expiry / rollover days OI rises at EVERY strike of the next series, which blocked all
+                # entries. Compare the broken strike with the average growth of the other walls on that side.
+                ser = ce if up else pe
+                pairs = [(oi0[f"{side}{x}"], int(ser.get(x, 0))) for x in (cw if up else pw)
+                         if x != k and oi0.get(f"{side}{x}")]
+                drift = (sum(c_ for _, c_ in pairs) / sum(b_ for b_, _ in pairs)) if pairs and sum(b_ for b_, _ in pairs) else 1.0
+                if base and cur > base * 1.05 * max(1.0, drift):   # writers adding MORE than everywhere else: no entry
                     continue
             if abs(C - k) > cfg["min_room"]:              # wall broke long ago / gap: late, don't chase
                 continue
