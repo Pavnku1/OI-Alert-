@@ -164,7 +164,8 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                                     f"{fmt(k)} {'CE' if ce else 'PE'} OI {(oi / base - 1) * 100:+.0f}%. Profit book karo")
 
     # ------------------------------------------------ new signals
-    entries_allowed = now.time() <= dtime(14, 30)
+    # 29 Dec: old stock OI-break entries switched off (lost money in backtest) -> stock_v2 (15-min MACD+Supertrend+OI)
+    entries_allowed = False
     ent, near = [], []
     for s in syms:
         if s not in data:
@@ -306,6 +307,12 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     for score, key, m in sorted(near, key=lambda x: -x[0])[:MAX_NEAR]:
         sent.add(key)
         msgs.append(m)
+
+    try:
+        import stock_v2
+        stock_v2.run(now, data, W, st, msgs, dhan, today, nchg)
+    except Exception as e:
+        print("stock_v2 error:", repr(e)[:200])
 
     # ------------------------------------------------ Pavan's own Dhan positions: live OI watch (read-only)
     try:
