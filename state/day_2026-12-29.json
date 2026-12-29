@@ -131,7 +131,8 @@
    "confirmed": true,
    "oi_base": {
     "460.0": 1288750
-   }
+   },
+   "closed": "stop"
   },
   {
    "sym": "INDHOTEL",
