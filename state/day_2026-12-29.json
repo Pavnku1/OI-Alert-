@@ -408,7 +408,7 @@
    "t1_hit": true
   }
  ],
- "reminder": false,
+ "reminder": true,
  "pending": [],
  "mypos": {
   "seen": {},
@@ -577,7 +577,9 @@
   "stk_slot": "14:30:00"
  },
  "btst": {},
- "swing": {},
+ "swing": {
+  "sent": true
+ },
  "v2": {
   "sent": [
    "ACUTAAS|PE|0915",
