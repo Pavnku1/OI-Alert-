@@ -23,7 +23,10 @@
    "kind": "V2",
    "time": "2026-12-29 09:25:00",
    "level": 1722.3,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1720.0": 46200
+   }
   },
   {
    "sym": "BEL",
@@ -35,7 +38,10 @@
    "kind": "V2",
    "time": "2026-12-29 09:25:00",
    "level": 406.8,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "405.0": 480225
+   }
   },
   {
    "sym": "MAZDOCK",
@@ -47,7 +53,10 @@
    "kind": "V2",
    "time": "2026-12-29 09:25:00",
    "level": 1838.5,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1840.0": 23400
+   }
   }
  ],
  "reminder": false,
