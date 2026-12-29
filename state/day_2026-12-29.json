@@ -574,7 +574,8 @@
    "13:30 FINNIFTY PE 28300.0: late (101 door)",
    "13:35 NIFTY PE 25300.0: late (100 door)",
    "13:35 FINNIFTY PE 28300.0: late (95 door)",
-   "13:40 FINNIFTY PE 28300.0: late (108 door)"
+   "13:40 FINNIFTY PE 28300.0: late (108 door)",
+   "13:45 FINNIFTY PE 28300.0: late (111 door)"
   ]
  },
  "score": {
@@ -995,7 +996,21 @@
    "MPHASIS|PE|1315",
    "NAUKRI|PE|1315",
    "PAYTM|PE|1315",
-   "SOLARINDS|CE|1315"
+   "SOLARINDS|CE|1315",
+   "BDL|CE|1330",
+   "BOSCHLTD|PE|1330",
+   "BPCL|CE|1330",
+   "CAMS|CE|1330",
+   "DATAPATTNS|PE|1330",
+   "GLENMARK|PE|1330",
+   "LICI|CE|1330",
+   "MANAPPURAM|PE|1330",
+   "OIL|PE|1330",
+   "PETRONET|CE|1330",
+   "POLICYBZR|CE|1330",
+   "TATAELXSI|PE|1330",
+   "TRENT|PE|1330",
+   "ZYDUSLIFE|PE|1330"
   ],
   "n": 10,
   "called": [
