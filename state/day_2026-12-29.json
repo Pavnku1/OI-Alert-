@@ -526,20 +526,7 @@
     "CE82000.0": 729500
    }
   },
-  "pending": [
-   {
-    "name": "NIFTY",
-    "side": "PE",
-    "strike": 25200,
-    "time": "2026-12-29 13:35:00",
-    "entry": 25181.15,
-    "stop": 25230.0,
-    "t1": 25140.58,
-    "next": 25100.0,
-    "expiry": "2027-01-05",
-    "oi_txt": "25,200 PE (15.7L)"
-   }
-  ],
+  "pending": [],
   "skip": [
    "12:45 NIFTY PE 25300.0: late (91 door)",
    "12:45 SENSEX PE 82000.0: jagah kam (room 61, risk 139)",
@@ -567,11 +554,13 @@
    "13:50 NIFTY PE 25300.0: late (97 door)",
    "13:50 FINNIFTY PE 28300.0: late (81 door)",
    "13:55 NIFTY PE 25300.0: late (83 door)",
-   "13:55 FINNIFTY PE 28300.0: late (72 door)"
+   "13:55 FINNIFTY PE 28300.0: late (72 door)",
+   "14:00 NIFTY PE 25300.0: late (73 door)",
+   "14:00 FINNIFTY PE 28300.0: jagah kam (room 20, risk 115)"
   ]
  },
  "score": {
-  "idx_slot": 27,
+  "idx_slot": 28,
   "stk_slot": "13:00:00"
  },
  "btst": {},
@@ -1002,7 +991,36 @@
    "POLICYBZR|CE|1330",
    "TATAELXSI|PE|1330",
    "TRENT|PE|1330",
-   "ZYDUSLIFE|PE|1330"
+   "ZYDUSLIFE|PE|1330",
+   "ANGELONE|CE|1345",
+   "APLAPOLLO|PE|1345",
+   "BAJAJFINSV|CE|1345",
+   "BAJFINANCE|CE|1345",
+   "BHARTIARTL|CE|1345",
+   "CDSL|CE|1345",
+   "COFORGE|CE|1345",
+   "CONCOR|CE|1345",
+   "CROMPTON|PE|1345",
+   "FEDERALBNK|CE|1345",
+   "FORCEMOT|CE|1345",
+   "GAIL|CE|1345",
+   "GODFRYPHLP|CE|1345",
+   "GODREJCP|CE|1345",
+   "INOXWIND|PE|1345",
+   "IOC|CE|1345",
+   "JSWSTEEL|CE|1345",
+   "MAHABANK|CE|1345",
+   "MARICO|CE|1345",
+   "NHPC|CE|1345",
+   "OIL|CE|1345",
+   "PATANJALI|CE|1345",
+   "RELIANCE|CE|1345",
+   "RVNL|CE|1345",
+   "SOLARINDS|PE|1345",
+   "TATAELXSI|CE|1345",
+   "TATAPOWER|CE|1345",
+   "TITAN|CE|1345",
+   "WIPRO|CE|1345"
   ],
   "n": 10,
   "called": [
