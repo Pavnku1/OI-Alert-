@@ -235,8 +235,10 @@ def run(now, data, bh, today, st, msgs, dhan=None):
                          if x != k and oi0.get(f"{side}{x}")]
                 drift = (sum(c_ for _, c_ in pairs) / sum(b_ for b_, _ in pairs)) if pairs and sum(b_ for b_, _ in pairs) else 1.0
                 if base and cur > base * 1.05 * max(1.0, drift):   # writers adding MORE than everywhere else: no entry
+                    ix.setdefault("skip", []).append(f"{now:%H:%M} {name} {side} {k}: writers +{(cur/base-1)*100:.0f}% (baaki {(drift-1)*100:+.0f}%)")
                     continue
             if abs(C - k) > cfg["min_room"]:              # wall broke long ago / gap: late, don't chase
+                ix.setdefault("skip", []).append(f"{now:%H:%M} {name} {side} {k}: late ({abs(C-k):.0f} door)")
                 continue
             nxt = [x for x in (cw if up else pw) if (x > C if up else x < C)]
             n = (nxt[0] if up else nxt[-1]) if nxt else None
@@ -245,6 +247,7 @@ def run(now, data, bh, today, st, msgs, dhan=None):
             risk = abs(entry - sl)
             room = abs(n - entry) if n else None
             if room is not None and (room < cfg["min_room"] or room < risk):   # too little room, or reward < risk
+                ix.setdefault("skip", []).append(f"{now:%H:%M} {name} {side} {k}: jagah kam (room {room:.0f}, risk {risk:.0f})")
                 continue
             t1 = (entry + (n - entry) / 2) if (up and n) else (entry - (entry - n) / 2) if n else (entry + 1.5 * risk if up else entry - 1.5 * risk)
             strike = round(C / cfg["step"]) * cfg["step"]
@@ -255,4 +258,5 @@ def run(now, data, bh, today, st, msgs, dhan=None):
                                                  "entry": round(entry, 2), "stop": round(sl, 2), "t1": round(t1, 2), "next": n,
                                                  "expiry": W["expiry"], "oi_txt": oi_txt})
             break
+    ix["skip"] = ix.get("skip", [])[-60:]
     ix["sent"] = sorted(sent)
