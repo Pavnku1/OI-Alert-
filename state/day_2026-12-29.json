@@ -153,7 +153,8 @@
    "level": 14841.0,
    "confirmed": true,
    "oi_base": {
-    "15000.0": 11450
+    "15000.0": 11450,
+    "14750.0": 50
    }
   },
   {
@@ -166,6 +167,30 @@
    "kind": "V2",
    "time": "2026-12-29 10:20:00",
    "level": 293.15,
+   "confirmed": true
+  },
+  {
+   "sym": "BHARATFORG",
+   "side": "PE",
+   "entry": 1856.0,
+   "stop": 1874.56,
+   "t1": 1840.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:25:00",
+   "level": 1856.0,
+   "confirmed": true
+  },
+  {
+   "sym": "APARINDS",
+   "side": "PE",
+   "entry": 14740.0,
+   "stop": 14887.4,
+   "t1": 14000.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:25:00",
+   "level": 14740.0,
    "confirmed": true
   }
  ],
@@ -387,12 +412,50 @@
    "SONACOMS|PE|1010",
    "SRF|PE|1010",
    "TECHM|PE|1010",
-   "VOLTAS|PE|1010"
+   "VOLTAS|PE|1010",
+   "ABCAPITAL|PE|1015",
+   "ADANIENT|PE|1015",
+   "ANANDRATHI|PE|1015",
+   "APARINDS|PE|1015",
+   "ASHOKLEY|PE|1015",
+   "BAJAJ-AUTO|PE|1015",
+   "BAJAJFINSV|PE|1015",
+   "BAJFINANCE|PE|1015",
+   "BHARATFORG|PE|1015",
+   "CGPOWER|PE|1015",
+   "DABUR|PE|1015",
+   "DIVISLAB|PE|1015",
+   "DMART|PE|1015",
+   "HCLTECH|PE|1015",
+   "HYUNDAI|PE|1015",
+   "ICICIBANK|PE|1015",
+   "INDIANB|PE|1015",
+   "INDIGO|PE|1015",
+   "JIOFIN|PE|1015",
+   "JSWSTEEL|PE|1015",
+   "LTF|PE|1015",
+   "NMDC|PE|1015",
+   "ONGC|PE|1015",
+   "PETRONET|CE|1015",
+   "PIDILITIND|PE|1015",
+   "PIIND|PE|1015",
+   "POWERINDIA|PE|1015",
+   "SIEMENS|PE|1015",
+   "SOLARINDS|PE|1015",
+   "SYRMA|PE|1015",
+   "TIINDIA|PE|1015",
+   "TVSMOTOR|PE|1015",
+   "UJJIVANSFB|PE|1015",
+   "UNOMINDA|PE|1015",
+   "UPL|PE|1015",
+   "WIPRO|PE|1015"
   ],
   "n": 10,
   "called": [
-   "NATIONALUM|CE"
+   "NATIONALUM|CE",
+   "BHARATFORG|PE",
+   "APARINDS|PE"
   ],
-  "n5": 1
+  "n5": 3
  }
 }
