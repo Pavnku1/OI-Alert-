@@ -1,6 +1,55 @@
 {
  "sent": [],
- "trades": [],
+ "trades": [
+  {
+   "sym": "MAXHEALTH",
+   "side": "PE",
+   "entry": 1108.3,
+   "stop": 1119.38,
+   "t1": 1100.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:25:00",
+   "level": 1108.3,
+   "confirmed": true
+  },
+  {
+   "sym": "OBEROIRLTY",
+   "side": "PE",
+   "entry": 1722.3,
+   "stop": 1739.52,
+   "t1": 1700.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:25:00",
+   "level": 1722.3,
+   "confirmed": true
+  },
+  {
+   "sym": "BEL",
+   "side": "PE",
+   "entry": 406.8,
+   "stop": 410.87,
+   "t1": 400.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:25:00",
+   "level": 406.8,
+   "confirmed": true
+  },
+  {
+   "sym": "MAZDOCK",
+   "side": "PE",
+   "entry": 1838.5,
+   "stop": 1856.88,
+   "t1": 1800.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 09:25:00",
+   "level": 1838.5,
+   "confirmed": true
+  }
+ ],
  "reminder": false,
  "pending": [],
  "mypos": {
@@ -11,9 +60,111 @@
  "index": {
   "sent": [],
   "trades": [],
-  "oi0": {}
+  "oi0": {
+   "NIFTY": {
+    "CE25300.0": 2230280,
+    "CE25400.0": 2762110,
+    "CE25500.0": 4392310,
+    "CE25600.0": 2499705,
+    "CE25700.0": 2118935,
+    "CE25800.0": 2656420,
+    "CE26000.0": 4483505,
+    "PE24600.0": 1686295,
+    "PE24700.0": 1407835,
+    "PE24800.0": 1835340,
+    "PE24900.0": 2077400,
+    "PE25000.0": 1985360,
+    "PE25100.0": 1857960,
+    "PE25200.0": 1712555,
+    "PE25300.0": 2568735,
+    "PE25400.0": 2283320,
+    "PE25500.0": 2686710
+   },
+   "BANKNIFTY": {
+    "CE63000.0": 414330,
+    "CE64000.0": 406080,
+    "CE65000.0": 605970,
+    "PE62000.0": 318660,
+    "PE63000.0": 498690,
+    "PE65000.0": 540150
+   },
+   "FINNIFTY": {
+    "CE28000.0": 180,
+    "PE27600.0": 0,
+    "PE27700.0": 0,
+    "PE27800.0": 0,
+    "PE27900.0": 0,
+    "PE28000.0": 0,
+    "PE28100.0": 0,
+    "PE28200.0": 0,
+    "PE28300.0": 0,
+    "PE28400.0": 0,
+    "PE28500.0": 0,
+    "PE28600.0": 0,
+    "PE28700.0": 0,
+    "PE28800.0": 0,
+    "PE28900.0": 0,
+    "PE29000.0": 0,
+    "PE29100.0": 0,
+    "PE29200.0": 0
+   },
+   "MIDCPNIFTY": {
+    "CE14000.0": 103080,
+    "CE14500.0": 234120,
+    "PE14000.0": 131760,
+    "PE14500.0": 186600
+   }
+  },
+  "pending": []
  },
  "score": {},
  "btst": {},
- "swing": {}
+ "swing": {},
+ "v2": {
+  "sent": [
+   "ACUTAAS|PE|0915",
+   "ALKEM|CE|0915",
+   "AMBER|PE|0915",
+   "AMBUJACEM|PE|0915",
+   "APARINDS|PE|0915",
+   "ASIANPAINT|PE|0915",
+   "ASTRAL|PE|0915",
+   "ATHERENERG|CE|0915",
+   "BAJAJ-AUTO|CE|0915",
+   "BDL|PE|0915",
+   "BEL|PE|0915",
+   "BSE|PE|0915",
+   "CAMS|PE|0915",
+   "CANBK|PE|0915",
+   "CGPOWER|CE|0915",
+   "CHOLAFIN|CE|0915",
+   "COCHINSHIP|PE|0915",
+   "DIVISLAB|CE|0915",
+   "DRREDDY|CE|0915",
+   "GAIL|PE|0915",
+   "IRFC|PE|0915",
+   "KAYNES|PE|0915",
+   "KEI|PE|0915",
+   "KFINTECH|CE|0915",
+   "M&M|CE|0915",
+   "MAXHEALTH|PE|0915",
+   "MAZDOCK|PE|0915",
+   "MFSL|CE|0915",
+   "MPHASIS|PE|0915",
+   "NAM-INDIA|PE|0915",
+   "NAVINFLUOR|PE|0915",
+   "NBCC|PE|0915",
+   "NHPC|PE|0915",
+   "OBEROIRLTY|PE|0915",
+   "PETRONET|PE|0915",
+   "POWERGRID|PE|0915",
+   "RVNL|PE|0915",
+   "SHREECEM|PE|0915",
+   "SONACOMS|CE|0915",
+   "TATACONSUM|PE|0915",
+   "TIINDIA|PE|0915",
+   "TRENT|CE|0915"
+  ],
+  "n": 4
+ }
 }
