@@ -192,6 +192,30 @@
    "time": "2026-12-29 10:25:00",
    "level": 14740.0,
    "confirmed": true
+  },
+  {
+   "sym": "AUBANK",
+   "side": "PE",
+   "entry": 956.4,
+   "stop": 965.96,
+   "t1": 950.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:30:00",
+   "level": 956.4,
+   "confirmed": true
+  },
+  {
+   "sym": "GAIL",
+   "side": "PE",
+   "entry": 179.42,
+   "stop": 181.21,
+   "t1": 177.5,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:30:00",
+   "level": 179.42,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -203,6 +227,7 @@
  "herozero": [],
  "index": {
   "sent": [
+   "FINNIFTY|PE|28400.0",
    "NIFTY|CE|25400.0"
   ],
   "trades": [],
@@ -286,7 +311,20 @@
     "CE85000.0": 576340
    }
   },
-  "pending": []
+  "pending": [
+   {
+    "name": "FINNIFTY",
+    "side": "PE",
+    "strike": 28400,
+    "time": "2026-12-29 10:20:00",
+    "entry": 28378.7,
+    "stop": 28435.0,
+    "t1": 28339.35,
+    "next": 28300.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "28,400 PE (0.0L, live)"
+   }
+  ]
  },
  "score": {
   "idx_slot": 20,
@@ -448,14 +486,33 @@
    "UJJIVANSFB|PE|1015",
    "UNOMINDA|PE|1015",
    "UPL|PE|1015",
-   "WIPRO|PE|1015"
+   "WIPRO|PE|1015",
+   "AUBANK|PE|1020",
+   "AXISBANK|PE|1020",
+   "BANKINDIA|PE|1020",
+   "DABUR|CE|1020",
+   "DATAPATTNS|PE|1020",
+   "DELHIVERY|PE|1020",
+   "EICHERMOT|PE|1020",
+   "FORTIS|CE|1020",
+   "GAIL|PE|1020",
+   "HINDZINC|PE|1020",
+   "IOC|PE|1020",
+   "JUBLFOOD|PE|1020",
+   "KPITTECH|PE|1020",
+   "M&M|PE|1020",
+   "MANAPPURAM|CE|1020",
+   "MANKIND|PE|1020",
+   "NTPC|PE|1020"
   ],
   "n": 10,
   "called": [
    "NATIONALUM|CE",
    "BHARATFORG|PE",
-   "APARINDS|PE"
+   "APARINDS|PE",
+   "AUBANK|PE",
+   "GAIL|PE"
   ],
-  "n5": 3
+  "n5": 5
  }
 }
