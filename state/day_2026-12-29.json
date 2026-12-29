@@ -48,7 +48,8 @@
     "405.0": 480225,
     "400.0": 1318125
    },
-   "oi_warned": true
+   "oi_warned": true,
+   "t1_hit": true
   },
   {
    "sym": "MAZDOCK",
@@ -283,7 +284,8 @@
    "oi_base": {
     "13100.0": 4800,
     "13000.0": 40950
-   }
+   },
+   "t1_hit": true
   },
   {
    "sym": "ADANIPOWER",
@@ -560,7 +562,9 @@
    "14:05 NIFTY PE 25300.0: late (68 door)",
    "14:05 FINNIFTY PE 28300.0: jagah kam (room 23, risk 112)",
    "14:10 NIFTY PE 25300.0: late (80 door)",
-   "14:10 FINNIFTY PE 28300.0: late (82 door)"
+   "14:10 FINNIFTY PE 28300.0: late (82 door)",
+   "14:15 NIFTY PE 25300.0: late (97 door)",
+   "14:15 FINNIFTY PE 28300.0: late (99 door)"
   ]
  },
  "score": {
@@ -1024,7 +1028,18 @@
    "TATAELXSI|CE|1345",
    "TATAPOWER|CE|1345",
    "TITAN|CE|1345",
-   "WIPRO|CE|1345"
+   "WIPRO|CE|1345",
+   "BAJFINANCE|PE|1400",
+   "CANBK|CE|1400",
+   "CHOLAFIN|CE|1400",
+   "HDFCAMC|CE|1400",
+   "HYUNDAI|CE|1400",
+   "INDIANB|CE|1400",
+   "INDUSTOWER|CE|1400",
+   "OFSS|CE|1400",
+   "POLICYBZR|PE|1400",
+   "SUZLON|CE|1400",
+   "TATAELXSI|PE|1400"
   ],
   "n": 10,
   "called": [
