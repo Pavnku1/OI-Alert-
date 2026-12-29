@@ -1,15 +1,15 @@
 """STOCK CALLS v2 (29 Dec 2026, Pavan) — replaces the old stock intraday OI-break calls (those lost money).
 
 Rule (15-min candles, from the 9:15 candle i.e. first check at 9:30):
-  1. MACD (12,26,9) crosses, and within 3 candles Supertrend (10,3) flips the SAME way -> entry on the flip candle
-     (Cummins 28 Dec: MACD 10:15, Supertrend 10:30, entry 4,230 -> 4,300 wall).
+  1. ENTRY ON THE MACD (12,26,9) CROSS candle - "buyers wahin aate hain" (Pavan, 29 Dec). Supertrend is only logged.
+     60-day test, CE with Nifty same way: 50% wins / +0.11%, and when Supertrend was still opposite 54% / +0.16%.
   2. Price on the right side of VWAP (CE above, PE below).
   3. Nifty moving the same way today (CE: Nifty up from yesterday's close, PE: down).
   4. Next OI wall >= 1% away (CE: call wall above, PE: put wall below) -> that wall is the target.
   5. Live OI at the signal (FYERS chain, strikes +-3%):
        CE: call unwinding (call OI below yesterday) OR put writing >= 10%
        PE: put unwinding OR call writing >= 10%
-SL = Supertrend line. Target 1 = halfway to the wall (book half, SL to entry), Target 2 = the wall. Exit by 3:10.
+SL = 1% from entry. Target = the OI wall (wait for it). Exit by 3:10.
 60-day test (Oct-Dec, 15-min): rule alone 53% wins / +0.09%; with Nifty same way 59% / +0.23%; with
 same-day call unwinding 68% / +0.36% (that OI was end-of-day, so live numbers will be lower) -> TEST calls.
 Every signal is logged to state/v2_log.json (sent or not) so the filters can be checked after 2 weeks.
@@ -86,13 +86,11 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
         mac = c.ewm(span=12).mean() - c.ewm(span=26).mean()
         sig = mac.ewm(span=9).mean()
         d, line = _supertrend(h, l, c)
-        if d[i] == d[i - 1]:
-            continue                                         # Supertrend did not flip on the last closed candle
-        bull = d[i] > 0
-        cross = [(mac[j] > sig[j]) != (mac[j - 1] > sig[j - 1]) and ((mac[j] > sig[j]) == bull)
-                 for j in range(max(1, i - 3), i + 1)]
-        if not any(cross):
-            continue
+        up_x = mac[i] > sig[i] and mac[i - 1] <= sig[i - 1]
+        dn_x = mac[i] < sig[i] and mac[i - 1] >= sig[i - 1]
+        if not (up_x or dn_x):
+            continue                                         # 29 Dec (Pavan): entry ON the MACD cross candle
+        bull = bool(up_x)
         key = f"{s}|{'CE' if bull else 'PE'}|{b.t.iloc[i]:%H%M}"
         if key in v2["sent"]:
             continue
@@ -120,25 +118,27 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
                 ok = (oi[0] < 0 or oi[1] >= 10) if bull else (oi[1] < 0 or oi[0] >= 10)
                 if not ok:
                     why.append("OI saath nahi")
-        sl = float(line[i])
+        sl = e * 0.99 if bull else e * 1.01                  # 60-day test: fixed 1% SL did best at the MACD cross
+        st_same = (d[i] > 0) == bull
         rec = {"date": str(today), "time": f"{b.t.iloc[i]:%H:%M}", "sym": s, "side": side, "entry": round(e, 2),
                "sl": round(sl, 2), "wall": wall, "room": round(room, 2) if room else None, "vwap": round(vwap, 2),
                "nifty": round(nchg, 2), "oi_ce": oi[0] if oi else None, "oi_pe": oi[1] if oi else None,
-               "sent": not why, "skip": ", ".join(why)}
+               "st_same": bool(st_same), "sent": not why, "skip": ", ".join(why)}
         log.append(rec)
         if not why:
             new.append((room, s, side, e, sl, wall, oi, b.t.iloc[i]))
-    new.sort(key=lambda r: -r[0])
+    new.sort(key=lambda r: r[0])                             # nearest valid wall (>=1%) first: more reachable intraday
     for room, s, side, e, sl, wall, oi, t in new[:MAX_PER_SCAN]:
+        wall = min(wall, round(e * 1.03, 2)) if side == "CE" else max(wall, round(e * 0.97, 2))   # intraday cap 3%
         if v2["n"] >= MAX_PER_DAY:
             break
         v2["n"] += 1
         ce = side == "CE"
-        t1 = e + (wall - e) / 2
         st.setdefault("trades", []).append({"sym": s, "side": side, "entry": round(e, 2), "stop": round(sl, 2),
-                                            "t1": round(t1, 2), "t2": wall, "kind": "V2", "time": str(t + pd.Timedelta(minutes=10)),
+                                            "t1": wall, "t2": None, "kind": "V2", "time": str(t + pd.Timedelta(minutes=10)),
                                             "level": round(e, 2), "confirmed": True})
-        msgs.append(call_card(side, f"{s} ATM {side} (intraday · TEST)", e, sl, t1, wall,
-                              f"OI: call {oi[0]:+.0f}% · put {oi[1]:+.0f}% · chhoti quantity · 3:10 tak bahar",
+        msgs.append(call_card(side, f"{s} ATM {side} (intraday · TEST)", e, sl, wall, None,
+                              f"Entry MACD cross pe · target (OI wall) tak ruko · 3:10 tak bahar\n"
+                              f"OI: call {oi[0]:+.0f}% · put {oi[1]:+.0f}% · chhoti quantity",
                               f"{s} share"))
     save("v2_log.json", log[-3000:])
