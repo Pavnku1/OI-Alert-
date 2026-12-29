@@ -61,7 +61,8 @@
    "confirmed": true,
    "oi_base": {
     "1840.0": 23400
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "AUROPHARMA",
@@ -154,6 +155,18 @@
    "oi_base": {
     "15000.0": 11450
    }
+  },
+  {
+   "sym": "NATIONALUM",
+   "side": "CE",
+   "entry": 293.15,
+   "stop": 290.22,
+   "t1": 300.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-29 10:20:00",
+   "level": 293.15,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -248,20 +261,7 @@
     "CE85000.0": 576340
    }
   },
-  "pending": [
-   {
-    "name": "NIFTY",
-    "side": "CE",
-    "strike": 25400,
-    "time": "2026-12-29 09:45:00",
-    "entry": 25422.5,
-    "stop": 25370.0,
-    "t1": 25461.25,
-    "next": 25500.0,
-    "expiry": "2027-01-05",
-    "oi_txt": "25,400 CE (28.8L, live)"
-   }
-  ]
+  "pending": []
  },
  "score": {
   "idx_slot": 20,
@@ -359,8 +359,40 @@
    "PGEL|PE|0945",
    "SBIN|PE|0945",
    "VBL|PE|0945",
-   "WAAREEENER|PE|0945"
+   "WAAREEENER|PE|0945",
+   "ACUTAAS|PE|1010",
+   "ADANIPORTS|PE|1010",
+   "ALKEM|PE|1010",
+   "ATHERENERG|PE|1010",
+   "BLUESTARCO|PE|1010",
+   "CUB|PE|1010",
+   "FORCEMOT|PE|1010",
+   "FORTIS|PE|1010",
+   "HDFCBANK|PE|1010",
+   "HDFCLIFE|PE|1010",
+   "HEROMOTOCO|PE|1010",
+   "INDUSTOWER|CE|1010",
+   "KALYANKJIL|PE|1010",
+   "KAYNES|PE|1010",
+   "KOTAKBANK|PE|1010",
+   "LTM|PE|1010",
+   "MAHABANK|PE|1010",
+   "MOTILALOFS|PE|1010",
+   "NATIONALUM|CE|1010",
+   "NAVINFLUOR|PE|1010",
+   "PNBHOUSING|PE|1010",
+   "SAIL|CE|1010",
+   "SBILIFE|PE|1010",
+   "SHRIRAMFIN|PE|1010",
+   "SONACOMS|PE|1010",
+   "SRF|PE|1010",
+   "TECHM|PE|1010",
+   "VOLTAS|PE|1010"
   ],
-  "n": 10
+  "n": 10,
+  "called": [
+   "NATIONALUM|CE"
+  ],
+  "n5": 1
  }
 }
