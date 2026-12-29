@@ -1,7 +1,7 @@
 """STOCK CALLS v2 (29 Dec 2026, Pavan) — replaces the old stock intraday OI-break calls (those lost money).
 
-Rule (15-min candles, from the 9:15 candle i.e. first check at 9:30):
-  1. ENTRY ON THE MACD (12,26,9) CROSS candle - "buyers wahin aate hain" (Pavan, 29 Dec). Supertrend is only logged.
+Rule (5-min candles from 29 Dec 10:15 - Pavan: "aaj ka, recent crossover"; 60-day test: CE +0.04%, PE +0.09%):
+  1. ENTRY ON THE MACD (12,26,9) CROSS candle (the last closed 5-min candle, 9:20-2:30) - "buyers wahin aate hain" (Pavan, 29 Dec). Supertrend is only logged.
      60-day test, CE with Nifty same way: 50% wins / +0.11%, and when Supertrend was still opposite 54% / +0.16%.
   2. Price on the right side of VWAP (CE above, PE below).
   3. Nifty moving the same way today (CE: Nifty up from yesterday's close, PE: down).
@@ -23,7 +23,7 @@ import pandas as pd
 
 from common import call_card, fmt, load, save
 
-MAX_PER_SCAN, MAX_PER_DAY = 4, 12
+MAX_PER_SCAN, MAX_PER_DAY = 2, 15            # 5-min crosses are many: spread the calls through the day
 
 
 def _bars15(df, today, now):
@@ -105,20 +105,21 @@ def _live_oi(dhan, sym, spot):
 
 
 def run(now, data, W, st, msgs, dhan, today, nchg):
-    if now.time() < dtime(9, 30) or now.time() > dtime(14, 45):
+    if now.time() < dtime(9, 25) or now.time() > dtime(14, 40):
         return
     v2 = st.setdefault("v2", {"sent": [], "n": 0})
     log = load("v2_log.json", [])
     new = []
+    looked = 0                                              # FYERS limit: max 8 chain lookups per scan
     for s, w in W.items():
         df = data.get(s)
         if df is None or len(df) < 120:
             continue
-        b = _bars15(df, today, now)
-        if len(b) < 40 or b.t.iloc[-1].date() != today:
+        b = df.reset_index(drop=True)                        # 29 Dec 10:15 (Pavan): TODAY's fresh cross on the 5-min chart
+        if len(b) < 60 or b.t.iloc[-1].date() != today:
             continue
-        i = len(b) - 1
-        if b.n.iloc[i] < 3 or b.t.iloc[i].time() > dtime(14, 15):     # last 15-min candle must be complete
+        i = len(b) - 1                                       # last CLOSED 5-min candle (bot keeps only closed ones)
+        if not (dtime(9, 20) <= b.t.iloc[i].time() <= dtime(14, 30)):
             continue
         c, h, l = b.c, b.h, b.l
         mac = c.ewm(span=12).mean() - c.ewm(span=26).mean()
@@ -130,8 +131,8 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
             continue                                         # 29 Dec (Pavan): entry ON the MACD cross candle
         bull = bool(up_x)
         key = f"{s}|{'CE' if bull else 'PE'}|{b.t.iloc[i]:%H%M}"
-        if key in v2["sent"]:
-            continue
+        if key in v2["sent"] or f"{s}|{'CE' if bull else 'PE'}" in v2.setdefault("called", []):
+            continue                                          # one call per stock+side per day
         v2["sent"].append(key)
         td = df[df.t.dt.date == today]
         vwap = float(((td.h + td.l + td.c) / 3 * td.v).sum() / max(td.v.sum(), 1))
@@ -144,7 +145,10 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
             why.append("Nifty ulta")
         oi = fut = tg = None
         wall = room = None
+        if not why and looked >= 8:
+            why.append("is scan mein OI lookup ki seema")
         if not why:
+            looked += 1
             ch = _chain(dhan, s)
             if ch is None:
                 why.append("live OI nahi mila")
@@ -186,6 +190,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
         if v2["n"] >= MAX_PER_DAY:
             break
         v2["n"] += 1
+        v2.setdefault("called", []).append(f"{s}|{side}")
         ce = side == "CE"
         st.setdefault("trades", []).append({"sym": s, "side": side, "entry": round(e, 2), "stop": round(sl, 2),
                                             "t1": wall, "t2": None, "kind": "V2", "time": str(t + pd.Timedelta(minutes=10)),
