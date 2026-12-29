@@ -528,18 +528,6 @@
   },
   "pending": [
    {
-    "name": "FINNIFTY",
-    "side": "PE",
-    "strike": 28200,
-    "time": "2026-12-29 13:15:00",
-    "entry": 28172.75,
-    "stop": 28235.0,
-    "t1": 28136.38,
-    "next": 28100.0,
-    "expiry": "2027-01-25",
-    "oi_txt": "28,200 PE (0.0L)"
-   },
-   {
     "name": "NIFTY",
     "side": "PE",
     "strike": 25200,
@@ -575,7 +563,9 @@
    "13:35 NIFTY PE 25300.0: late (100 door)",
    "13:35 FINNIFTY PE 28300.0: late (95 door)",
    "13:40 FINNIFTY PE 28300.0: late (108 door)",
-   "13:45 FINNIFTY PE 28300.0: late (111 door)"
+   "13:45 FINNIFTY PE 28300.0: late (111 door)",
+   "13:50 NIFTY PE 25300.0: late (97 door)",
+   "13:50 FINNIFTY PE 28300.0: late (81 door)"
   ]
  },
  "score": {
