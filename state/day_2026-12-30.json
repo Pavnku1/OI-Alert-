@@ -111,6 +111,18 @@
    "oi_base": {
     "1800.0": 130625
    }
+  },
+  {
+   "sym": "CUB",
+   "side": "PE",
+   "entry": 188.73,
+   "stop": 190.62,
+   "t1": 185.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-30 13:25:00",
+   "level": 188.73,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -131,9 +143,10 @@
     "strike": 62900,
     "time": "2026-12-30 11:30:00",
     "entry": 62827.9,
-    "stop": 63080.0,
+    "stop": 62827.9,
     "t1": 62415.62,
-    "next": 62000.0
+    "next": 62000.0,
+    "t1_hit": true
    }
   ],
   "oi0": {
@@ -239,10 +252,6 @@
    }
   },
   "skip": [
-   "12:10 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)",
-   "12:15 NIFTY PE 25250.0: writers +39% (baaki -9%)",
-   "12:15 SENSEX PE 82300.0: jagah kam (room 6, risk 194)",
-   "12:15 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
    "12:15 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)",
    "12:20 NIFTY PE 25250.0: writers +32% (baaki -9%)",
    "12:20 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
@@ -298,12 +307,16 @@
    "13:25 NIFTY PE 25200.0: late (105 door)",
    "13:25 SENSEX PE 82000.0: jagah kam (room 27, risk 273)",
    "13:25 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
-   "13:25 MIDCPNIFTY PE 14100.0: late (63 door)"
+   "13:25 MIDCPNIFTY PE 14100.0: late (63 door)",
+   "13:30 NIFTY PE 25100.0: writers +11% (baaki -11%)",
+   "13:30 SENSEX PE 81800.0: jagah kam (room 67, risk 133)",
+   "13:30 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
+   "13:30 MIDCPNIFTY PE 14100.0: late (70 door)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 26,
+  "idx_slot": 27,
   "stk_slot": "13:00:00"
  },
  "btst": {},
@@ -628,7 +641,17 @@
    "KAYNES|CE|1300",
    "IDFCFIRSTB|PE|1300",
    "MARUTI|PE|1300",
-   "LTM|CE|1300"
+   "LTM|CE|1300",
+   "RADICO|PE|1315",
+   "MAXHEALTH|CE|1315",
+   "TVSMOTOR|PE|1315",
+   "POLICYBZR|CE|1315",
+   "TORNTPHARM|PE|1315",
+   "COROMANDEL|CE|1315",
+   "LTM|PE|1315",
+   "MAHABANK|CE|1315",
+   "CUB|PE|1315",
+   "NAUKRI|CE|1315"
   ],
   "n": 0,
   "called": [
@@ -638,8 +661,9 @@
    "TVSMOTOR|CE",
    "EICHERMOT|CE",
    "PETRONET|CE",
-   "HYUNDAI|PE"
+   "HYUNDAI|PE",
+   "CUB|PE"
   ],
-  "n5": 7
+  "n5": 8
  }
 }
