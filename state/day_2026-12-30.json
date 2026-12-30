@@ -181,7 +181,7 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 21,
+  "idx_slot": 22,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -343,7 +343,27 @@
    "VBL|PE|1030",
    "LTF|PE|1030",
    "ASTRAL|PE|1030",
-   "LUPIN|PE|1030"
+   "LUPIN|PE|1030",
+   "NMDC|PE|1045",
+   "CHOLAFIN|PE|1045",
+   "MAXHEALTH|PE|1045",
+   "JSWENERGY|PE|1045",
+   "PREMIERENE|CE|1045",
+   "MCX|PE|1045",
+   "MAZDOCK|PE|1045",
+   "GODFRYPHLP|PE|1045",
+   "SOLARINDS|PE|1045",
+   "PATANJALI|PE|1045",
+   "COCHINSHIP|PE|1045",
+   "GMRAIRPORT|PE|1045",
+   "360ONE|PE|1045",
+   "LICI|PE|1045",
+   "MANAPPURAM|PE|1045",
+   "NBCC|PE|1045",
+   "UNOMINDA|PE|1045",
+   "PNBHOUSING|PE|1045",
+   "HAVELLS|PE|1045",
+   "SAGILITY|PE|1045"
   ],
   "n": 0,
   "called": [
