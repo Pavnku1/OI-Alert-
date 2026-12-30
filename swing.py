@@ -142,17 +142,17 @@ def run(now, st, msgs, dhan=None):
         t["days"] = t.get("days", 0) + 1
         if t.get("side") == "PE":                       # put trade: stock must fall
             if l <= t["target"]:
-                upd.append(f"🎯 {t['sym']} PE — TARGET {fmt(t['target'])} hit (stock −10%), entry {fmt(t['entry'])} ({t['date']})")
+                upd.append(f"🎯 {t['sym']} PE — TARGET {fmt(t['target'])} hit (stock {(t['target']/t['entry']-1)*100:+.0f}%), entry {fmt(t['entry'])} ({t['date']})")
                 book["closed"].append(dict(t, result="target")); continue
             if h >= t["stop"]:
-                r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit (stock +5%)"
+                r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit (stock {(t['stop']/t['entry']-1)*100:+.0f}%)"
                 upd.append(f"🛑 {t['sym']} PE — {r}, entry {fmt(t['entry'])} ({t['date']})")
                 book["closed"].append(dict(t, result="be" if t.get("be") else "stop")); continue
             if not t.get("be") and l <= t["entry"] * 0.95:
                 t["be"], t["stop"] = True, t["entry"]
                 upd.append(f"✅ {t['sym']} PE — −5% aa gaya, SL ab entry {fmt(t['entry'])} pe")
-            if t["days"] >= 20:
-                upd.append(f"⏳ {t['sym']} PE — 20 din pure, bahar niklo ({fmt(c)})")
+            if t["days"] >= t.get("max_days", 20):
+                upd.append(f"⏳ {t['sym']} PE — {t.get('max_days', 20)} din pure, bahar niklo ({fmt(c)})")
                 book["closed"].append(dict(t, result="time")); continue
             keep.append(t); continue
         if h >= t["target"]:
