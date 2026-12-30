@@ -360,10 +360,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         swing.retest_check(now, data, msgs, split_days, today)
         swing.run(now, st, msgs, dhan)
         try:
-            import leader                    # 30 Dec: replaces swing5 (SWING 5%), which did not hold up
-            leader.run(now, st, msgs)
+            import leader_tf                 # 31 Dec: LEADER 4H CALL + KAMZOR 1H PUT, replaces LEADER BREAKOUT (leader.py)
+            leader_tf.run(now, st, msgs)
         except Exception as e:
-            print("leader error:", repr(e)[:200])
+            print("leader_tf error:", repr(e)[:200])
         try:
             import positional
             positional.run(now, st, msgs)
