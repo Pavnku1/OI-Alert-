@@ -24,7 +24,10 @@ import pandas as pd
 from common import call_card, fmt, load, save
 
 MAX_LOOKUPS = 16                                            # FYERS chain lookups per scan (limit 50 calls/min)
-MAX_PER_SCAN, MAX_PER_DAY = 2, 15            # 5-min crosses are many: spread the calls through the day
+# 30 Dec (Pavan): "best wala hi chahiye, din ke 5 ya 10". 60 days: volume of the cross candle was the best ranking
+# (picked +0.18% per call vs +0.10% for random picks), so: 1 best call per 15-min candle, 2 per hour, 8 per day.
+MAX_PER_CANDLE, MAX_PER_HOUR, MAX_PER_DAY = 1, 2, 8
+MIN_VOLX = 2.0                                              # cross candle volume vs average of the previous 20 candles
 
 
 def _bars15(df, today, now):
@@ -158,6 +161,10 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
         # (60 days: 55% / +0.16% vs 53% / +0.10%). CE keeps yesterday's close: the change did not help there.
         if (nchg <= 0) if bull else ((navg if navg is not None else nchg) >= 0):
             why.append("Nifty ulta")
+        base20 = float(b.v.iloc[max(0, i - 20):i].mean())
+        volx = float(b.v.iloc[i] / base20) if base20 > 0 else 0.0
+        if volx < MIN_VOLX:
+            why.append("volume kam")
         oi = fut = tg = None
         wall = room = None
         age = (pd.Timestamp(now).tz_localize(None) - b.t.iloc[i]).total_seconds() / 60 - 15   # minutes since the candle closed
@@ -203,14 +210,22 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
                "nifty": round(nchg, 2), "navg": round(navg, 2) if navg is not None else None, "oi_ce": oi[0] if oi else None, "oi_pe": oi[1] if oi else None,
                "fut_oi": fut[0] if fut else None, "fut_px": fut[1] if fut else None, "tgt_why": tg[2] if tg else None,
                "tgt_oi": tg[1] if tg else None,
-               "st_same": bool(st_same), "sent": not why, "skip": ", ".join(why)}
+               "st_same": bool(st_same), "volx": round(volx, 1), "sent": not why, "skip": ", ".join(why)}
         log.append(rec)
         if not why:
-            new.append((room, s, side, e, sl, wall, oi, b.t.iloc[i], fut, tg))
-    new.sort(key=lambda r: r[0])                             # nearest live resistance first: more reachable intraday
-    for room, s, side, e, sl, wall, oi, t, fut, tg in new[:MAX_PER_SCAN]:
-        if v2.get("n5", 0) >= MAX_PER_DAY:
-            break
+            new.append((volx, s, side, e, sl, wall, oi, b.t.iloc[i], fut, tg, rec))
+    new.sort(key=lambda r: -r[0])                            # biggest volume first
+    cnt = v2.setdefault("by", {})                            # calls sent per candle and per hour
+    for volx, s, side, e, sl, wall, oi, t, fut, tg, rec in new:
+        ck, hk = f"c{t:%H%M}", f"h{t:%H}"
+        full = ("din ki limit" if v2.get("n5", 0) >= MAX_PER_DAY else
+                "is candle ki best call ja chuki" if cnt.get(ck, 0) >= MAX_PER_CANDLE else
+                "ghante ki limit" if cnt.get(hk, 0) >= MAX_PER_HOUR else None)
+        if full:
+            rec["sent"], rec["skip"] = False, full
+            continue
+        cnt[ck] = cnt.get(ck, 0) + 1
+        cnt[hk] = cnt.get(hk, 0) + 1
         v2["n5"] = v2.get("n5", 0) + 1
         v2.setdefault("called", []).append(f"{s}|{side}")
         ce = side == "CE"
@@ -220,7 +235,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
         msgs.append(call_card(side, f"{s} ATM {side} (intraday · TEST)", e, sl, wall, None,
                               f"Target = {'resistance' if ce else 'support'} {fmt(wall)} ({tg[2]}"
                               + (f", OI aaj {tg[1]:+d}%" if tg[1] is not None else "") + ")\n"
-                              f"Entry MACD cross pe · target tak ruko · 3:10 tak bahar\n"
+                              f"Volume {volx:.1f}x · Entry MACD cross pe · target tak ruko · 3:10 tak bahar\n"
                               f"OI: call {oi[0]:+.0f}% · put {oi[1]:+.0f}%"
                               + (f" · future OI {fut[0]:+.1f}% (daam {fut[1]:+.1f}%)" if fut else "") + " · chhoti quantity",
                               f"{s} share"))
