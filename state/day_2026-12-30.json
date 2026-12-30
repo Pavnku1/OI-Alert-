@@ -78,6 +78,18 @@
    "oi_base": {
     "8500.0": 86400
    }
+  },
+  {
+   "sym": "PETRONET",
+   "side": "CE",
+   "entry": 342.7,
+   "stop": 339.27,
+   "t1": 345.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-30 11:55:00",
+   "level": 342.7,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -224,12 +236,16 @@
    "11:55 NIFTY PE 25300.0: jagah kam (room 15, risk 65)",
    "11:55 SENSEX PE 82300.0: jagah kam (room 4, risk 196)",
    "11:55 FINNIFTY PE 28500.0: writers +14% (baaki +0%)",
-   "11:55 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)"
+   "11:55 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)",
+   "12:00 NIFTY PE 25300.0: jagah kam (room 9, risk 89)",
+   "12:00 SENSEX PE 82300.0: jagah kam (room 61, risk 139)",
+   "12:00 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
+   "12:00 MIDCPNIFTY PE 14200.0: writers +19% (baaki +8%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 23,
+  "idx_slot": 24,
   "stk_slot": "11:30:00"
  },
  "btst": {},
@@ -470,7 +486,22 @@
    "ICICIBANK|PE|1130",
    "ASIANPAINT|PE|1130",
    "ICICIGI|PE|1130",
-   "PIDILITIND|PE|1130"
+   "PIDILITIND|PE|1130",
+   "ANANDRATHI|PE|1145",
+   "TECHM|PE|1145",
+   "PETRONET|CE|1145",
+   "HINDPETRO|PE|1145",
+   "TRENT|PE|1145",
+   "NHPC|PE|1145",
+   "WIPRO|PE|1145",
+   "LTM|PE|1145",
+   "ASHOKLEY|PE|1145",
+   "BPCL|PE|1145",
+   "INDIGO|PE|1145",
+   "NESTLEIND|PE|1145",
+   "APOLLOHOSP|PE|1145",
+   "NAUKRI|PE|1145",
+   "MPHASIS|PE|1145"
   ],
   "n": 0,
   "called": [
@@ -478,8 +509,9 @@
    "ADANIPORTS|CE",
    "ALKEM|CE",
    "TVSMOTOR|CE",
-   "EICHERMOT|CE"
+   "EICHERMOT|CE",
+   "PETRONET|CE"
   ],
-  "n5": 5
+  "n5": 6
  }
 }
