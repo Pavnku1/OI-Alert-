@@ -189,7 +189,8 @@
     "PE81900.0": 1150060,
     "PE80000.0": 1687920,
     "PE82100.0": 1252120,
-    "PE81700.0": 1047020
+    "PE81700.0": 1047020,
+    "CE82300.0": 2057420
    }
   },
   "skip": [
@@ -219,7 +220,11 @@
    "11:50 NIFTY PE 25400.0: late (103 door)",
    "11:50 SENSEX PE 82300.0: jagah kam (room 86, risk 214)",
    "11:50 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
-   "11:50 MIDCPNIFTY PE 14200.0: writers +17% (baaki +7%)"
+   "11:50 MIDCPNIFTY PE 14200.0: writers +17% (baaki +7%)",
+   "11:55 NIFTY PE 25300.0: jagah kam (room 15, risk 65)",
+   "11:55 SENSEX PE 82300.0: jagah kam (room 4, risk 196)",
+   "11:55 FINNIFTY PE 28500.0: writers +14% (baaki +0%)",
+   "11:55 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)"
   ],
   "pending": []
  },
