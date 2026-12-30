@@ -47,7 +47,8 @@
    "oi_base": {
     "5300.0": 4750
    },
-   "oi_warned": true
+   "oi_warned": true,
+   "closed": "stop"
   },
   {
    "sym": "TVSMOTOR",
@@ -252,7 +253,11 @@
    "12:10 NIFTY PE 25300.0: jagah kam (room 46, risk 84)",
    "12:10 SENSEX PE 82300.0: jagah kam (room 49, risk 151)",
    "12:10 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
-   "12:10 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)"
+   "12:10 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)",
+   "12:15 NIFTY PE 25250.0: writers +39% (baaki -9%)",
+   "12:15 SENSEX PE 82300.0: jagah kam (room 6, risk 194)",
+   "12:15 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
+   "12:15 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)"
   ],
   "pending": []
  },
@@ -513,7 +518,33 @@
    "NESTLEIND|PE|1145",
    "APOLLOHOSP|PE|1145",
    "NAUKRI|PE|1145",
-   "MPHASIS|PE|1145"
+   "MPHASIS|PE|1145",
+   "ALKEM|PE|1200",
+   "HYUNDAI|CE|1200",
+   "MANKIND|CE|1200",
+   "NAM-INDIA|PE|1200",
+   "BAJAJ-AUTO|PE|1200",
+   "INDUSTOWER|PE|1200",
+   "MARICO|PE|1200",
+   "JINDALSTEL|PE|1200",
+   "COALINDIA|PE|1200",
+   "DLF|PE|1200",
+   "POWERGRID|PE|1200",
+   "HINDZINC|PE|1200",
+   "GAIL|PE|1200",
+   "CAMS|PE|1200",
+   "HCLTECH|PE|1200",
+   "SBIN|PE|1200",
+   "RELIANCE|PE|1200",
+   "GRASIM|PE|1200",
+   "SBILIFE|PE|1200",
+   "BANKINDIA|PE|1200",
+   "INDUSINDBK|PE|1200",
+   "TATAPOWER|PE|1200",
+   "DELHIVERY|PE|1200",
+   "INFY|PE|1200",
+   "PREMIERENE|PE|1200",
+   "PAGEIND|PE|1200"
   ],
   "n": 0,
   "called": [
