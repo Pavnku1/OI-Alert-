@@ -392,10 +392,12 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
 
     if now.time() >= dtime(15, 10) and not st["reminder"]:
         st["reminder"] = True
-        open_tr = [f"{t['sym']} {t['side']}" for t in st["trades"] if not t.get("closed")]
+        from common import MUTE_STOCK
+        open_tr = [] if MUTE_STOCK else [f"{t['sym']} {t['side']}" for t in st["trades"] if not t.get("closed")]
         open_tr += [f"{t['name']} {fmt(t['strike'])} {t['side']}" for t in st.get("index", {}).get("trades", []) if not t.get("closed")]
-        msgs.append("⏰ EXIT ALL — 3:10, saare intraday trade band karo" +
-                    ("\n" + ", ".join(open_tr) if open_tr else ""))
+        if open_tr or not MUTE_STOCK:                       # muted stock calls: remind only about open index trades
+            msgs.append("⏰ EXIT ALL — 3:10, saare intraday trade band karo" +
+                        ("\n" + ", ".join(open_tr) if open_tr else ""))
 
     st["sent"] = sorted(sent)
     save(sfile, st)

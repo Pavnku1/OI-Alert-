@@ -132,6 +132,10 @@ def run(now, st, msgs, dhan=None):
         if x.c < prev.c.iloc[-20:].min() and x.c < sma200 and ema50 < sma200 and volx >= 1.7 and pos <= 0.4:
             warns.append((volx, s, x.c, prev.c.iloc[-20:].min()))
     # ---- update open swing picks
+    from common import MUTE_STOCK
+    # muted stock calls get no exit lines either; trades opened up to 30 Dec were sent, so theirs still come
+    loud = {(t["sym"], t.get("side", "CE")) for t in book["open"]
+            if not MUTE_STOCK or t.get("source") in ("leader 4h", "weak 1h") or t["date"] <= "2026-12-30"}
     upd, keep = [], []
     for t in book["open"]:
         if t["sym"] not in px:
@@ -301,6 +305,7 @@ def run(now, st, msgs, dhan=None):
     for p_, s_, c_, sig in (pe_picks[:6] if nifty_dn else []):
         msgs.append(call_card("PE", f"{s_} (swing, next month expiry)", c_, c_ * 1.05, c_ * 0.95, c_ * 0.90,
                               "Kal tak entry · −5% pe SL entry pe le aao", f"{s_} share"))
+    upd = [u for u in upd if (u.split()[1], "PE" if u.split()[2:3] == ["PE"] else "CE") in loud]
     if upd:
         msgs.append("📌 SWING TRADES UPDATE\n" + "\n".join(upd))
 

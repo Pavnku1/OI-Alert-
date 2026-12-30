@@ -1,4 +1,5 @@
 """Shared helpers: time, NSE bhavcopy (OI walls + F&O universe), Yahoo candles, Dhan live OI, Telegram, state."""
+import re
 import io
 import json
 import os
@@ -218,11 +219,20 @@ DROP = ("👀 WATCH", "🎯 PAVAN SCORE", "💥 HERO-ZERO", "📌 POSITION", "�
         "🚆 RAILWAY WATCH shuru", "🌙", "🪙", "📊 Crypto", "📈 CHART")
 
 
+# 31 Dec (Pavan ok): of the STOCK calls only LEADER 4H and KAMZOR 1H go to Telegram (index calls unchanged).
+# The others keep running and are recorded in state/ for later review. Set MUTE_STOCK = False to get them back.
+MUTE_STOCK = True
+MUTED = ("(intraday", "(positional", "(POSITIONAL", "(swing,", "(retest,")
+_STOCK_EXIT = re.compile(r"EXIT [A-Z0-9&\-]+ (CE|PE) ")     # index exits carry a strike between name and CE/PE
+
+
 def keep(m):
     """SIMPLE mode: only trade calls (CALL LO / PUT LO) and their exits go to Telegram."""
     if not SIMPLE:
         return True
     first = m.lstrip().split("\n", 1)[0]
+    if MUTE_STOCK and (any(k in first for k in MUTED) or "RETEST ALERT" in first or _STOCK_EXIT.search(first)):
+        return False
     return not (first.startswith(DROP) or "HERO-ZERO" in first or "(paper)" in first or "PAVAN SCORE" in first)
 
 
