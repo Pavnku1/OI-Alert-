@@ -1,6 +1,7 @@
 {
  "sent": [
-  "CRUDEOILM|PE|7300.0"
+  "CRUDEOILM|PE|7300.0",
+  "GOLDM|PE|123000.0"
  ],
  "trades": [
   {
@@ -11,6 +12,15 @@
    "entry": 7285.36,
    "stop": 7325.74,
    "t1": 7142.68
+  },
+  {
+   "sym": "GOLDM",
+   "side": "PE",
+   "wall": 123000.0,
+   "time": "2026-12-30 21:50:00",
+   "entry": 122898.52,
+   "stop": 123497.3,
+   "t1": 121449.26
   }
  ],
  "exit_all": false,
