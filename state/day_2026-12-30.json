@@ -91,7 +91,18 @@
   "sent": [
    "BANKNIFTY|PE|63000.0"
   ],
-  "trades": [],
+  "trades": [
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 62900,
+    "time": "2026-12-30 11:30:00",
+    "entry": 62827.9,
+    "stop": 63080.0,
+    "t1": 62415.62,
+    "next": 62000.0
+   }
+  ],
   "oi0": {
    "NIFTY": {
     "CE25200.0": 3330080,
@@ -192,22 +203,13 @@
    "11:30 NIFTY PE 25300.0: jagah kam (room 10, risk 90)",
    "11:30 SENSEX PE 82300.0: jagah kam (room 24, risk 176)",
    "11:30 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
-   "11:30 MIDCPNIFTY PE 14200.0: writers +16% (baaki +7%)"
+   "11:30 MIDCPNIFTY PE 14200.0: writers +16% (baaki +7%)",
+   "11:35 NIFTY PE 25300.0: jagah kam (room 8, risk 88)",
+   "11:35 SENSEX PE 82300.0: jagah kam (room 77, risk 223)",
+   "11:35 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
+   "11:35 MIDCPNIFTY PE 14200.0: writers +16% (baaki +7%)"
   ],
-  "pending": [
-   {
-    "name": "BANKNIFTY",
-    "side": "PE",
-    "strike": 62900,
-    "time": "2026-12-30 11:25:00",
-    "entry": 62831.25,
-    "stop": 63080.0,
-    "t1": 62415.62,
-    "next": 62000.0,
-    "expiry": "2027-01-25",
-    "oi_txt": "63,000 PE (7.9L, live)"
-   }
-  ]
+  "pending": []
  },
  "score": {
   "idx_slot": 23,
