@@ -216,6 +216,58 @@
    "level": 776.8,
    "source": "pe top picks",
    "points": 3
+  },
+  {
+   "sym": "KAYNES",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 2330.6,
+   "stop": 2400.52,
+   "target": 2260.68,
+   "level": 2330.6,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 6.7,
+   "chg": -9.98
+  },
+  {
+   "sym": "PATANJALI",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 229.5,
+   "stop": 236.39,
+   "target": 222.61,
+   "level": 229.5,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 6.33,
+   "chg": -21.95
+  },
+  {
+   "sym": "GVT&D",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 3928.1,
+   "stop": 4045.94,
+   "target": 3810.26,
+   "level": 3928.1,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 4.23,
+   "chg": -4.15
+  },
+  {
+   "sym": "SAIL",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 141.14,
+   "stop": 145.37,
+   "target": 136.91,
+   "level": 141.14,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 3.22,
+   "chg": -5.34
   }
  ],
  "closed": [

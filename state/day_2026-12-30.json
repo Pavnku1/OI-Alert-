@@ -341,9 +341,12 @@
   "sent": true
  },
  "pos4h": {
-  "0": true
+  "0": true,
+  "1": true
  },
- "posred": {},
+ "posred": {
+  "sent": true
+ },
  "v2": {
   "sent": [
    "ABCAPITAL|CE|0915",
