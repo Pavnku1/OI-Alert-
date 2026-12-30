@@ -122,7 +122,10 @@
    "kind": "V2",
    "time": "2026-12-30 13:25:00",
    "level": 188.73,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "185.0": 406875
+   }
   }
  ],
  "reminder": false,
@@ -252,10 +255,6 @@
    }
   },
   "skip": [
-   "12:15 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)",
-   "12:20 NIFTY PE 25250.0: writers +32% (baaki -9%)",
-   "12:20 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
-   "12:20 MIDCPNIFTY PE 14200.0: writers +25% (baaki +7%)",
    "12:25 NIFTY PE 25250.0: writers +19% (baaki -10%)",
    "12:25 SENSEX PE 82200.0: jagah kam (room 61, risk 139)",
    "12:25 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
@@ -311,7 +310,11 @@
    "13:30 NIFTY PE 25100.0: writers +11% (baaki -11%)",
    "13:30 SENSEX PE 81800.0: jagah kam (room 67, risk 133)",
    "13:30 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
-   "13:30 MIDCPNIFTY PE 14100.0: late (70 door)"
+   "13:30 MIDCPNIFTY PE 14100.0: late (70 door)",
+   "13:35 NIFTY PE 25100.0: writers +12% (baaki -12%)",
+   "13:35 SENSEX PE 82000.0: late (252 door)",
+   "13:35 FINNIFTY PE 28500.0: writers +30% (baaki +0%)",
+   "13:35 MIDCPNIFTY PE 14100.0: late (72 door)"
   ],
   "pending": []
  },
