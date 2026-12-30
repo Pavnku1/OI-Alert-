@@ -180,7 +180,7 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 20,
+  "idx_slot": 21,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -316,7 +316,19 @@
    "SAIL|PE|1000",
    "SIEMENS|PE|1000",
    "TIINDIA|PE|1000",
-   "VOLTAS|PE|1000"
+   "VOLTAS|PE|1000",
+   "CUMMINSIND|PE|1015",
+   "AUBANK|PE|1015",
+   "KEI|PE|1015",
+   "POWERINDIA|PE|1015",
+   "BSE|PE|1015",
+   "ANGELONE|PE|1015",
+   "RVNL|PE|1015",
+   "ENRIN|PE|1015",
+   "ADANIENSOL|PE|1015",
+   "FORTIS|PE|1015",
+   "SUZLON|PE|1015",
+   "VMM|PE|1015"
   ],
   "n": 0,
   "called": [
