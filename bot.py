@@ -310,7 +310,8 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
 
     try:
         import stock_v2
-        stock_v2.run(now, data, W, st, msgs, dhan, today, nchg)
+        _navg = float(((nt.h + nt.l + nt.c) / 3).mean())        # today's running average of NIFTY
+        stock_v2.run(now, data, W, st, msgs, dhan, today, nchg, (float(nt.c.iloc[-1]) / _navg - 1) * 100)
     except Exception as e:
         print("stock_v2 error:", repr(e)[:200])
 

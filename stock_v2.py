@@ -116,7 +116,7 @@ def _surge(df, today):
         return 0.0
 
 
-def run(now, data, W, st, msgs, dhan, today, nchg):
+def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
     if now.time() < dtime(9, 25) or now.time() > dtime(14, 40):
         return
     v2 = st.setdefault("v2", {"sent": [], "n": 0})
@@ -154,7 +154,9 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
         why = []
         if (e <= vwap) if bull else (e >= vwap):
             why.append("VWAP ulta")
-        if (nchg <= 0) if bull else (nchg >= 0):
+        # 30 Dec (Pavan ok): PE needs NIFTY below its own average of TODAY, not below yesterday's close
+        # (60 days: 55% / +0.16% vs 53% / +0.10%). CE keeps yesterday's close: the change did not help there.
+        if (nchg <= 0) if bull else ((navg if navg is not None else nchg) >= 0):
             why.append("Nifty ulta")
         oi = fut = tg = None
         wall = room = None
@@ -198,7 +200,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
         st_same = (d[i] > 0) == bull
         rec = {"date": str(today), "time": f"{b.t.iloc[i]:%H:%M}", "sym": s, "side": side, "entry": round(e, 2),
                "sl": round(sl, 2), "wall": wall, "room": round(room, 2) if room else None, "vwap": round(vwap, 2),
-               "nifty": round(nchg, 2), "oi_ce": oi[0] if oi else None, "oi_pe": oi[1] if oi else None,
+               "nifty": round(nchg, 2), "navg": round(navg, 2) if navg is not None else None, "oi_ce": oi[0] if oi else None, "oi_pe": oi[1] if oi else None,
                "fut_oi": fut[0] if fut else None, "fut_px": fut[1] if fut else None, "tgt_why": tg[2] if tg else None,
                "tgt_oi": tg[1] if tg else None,
                "st_same": bool(st_same), "sent": not why, "skip": ", ".join(why)}
