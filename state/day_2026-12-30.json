@@ -88,7 +88,9 @@
  },
  "herozero": [],
  "index": {
-  "sent": [],
+  "sent": [
+   "BANKNIFTY|PE|63000.0"
+  ],
   "trades": [],
   "oi0": {
    "NIFTY": {
@@ -186,13 +188,30 @@
    "09:55 SENSEX CE 82800.0: jagah kam (room 14, risk 186)",
    "10:00 SENSEX CE 82800.0: jagah kam (room 3, risk 197)",
    "10:05 SENSEX CE 82800.0: jagah kam (room 57, risk 143)",
-   "10:10 SENSEX CE 82800.0: writers +30% (baaki +21%)"
+   "10:10 SENSEX CE 82800.0: writers +30% (baaki +21%)",
+   "11:30 NIFTY PE 25300.0: jagah kam (room 10, risk 90)",
+   "11:30 SENSEX PE 82300.0: jagah kam (room 24, risk 176)",
+   "11:30 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
+   "11:30 MIDCPNIFTY PE 14200.0: writers +16% (baaki +7%)"
   ],
-  "pending": []
+  "pending": [
+   {
+    "name": "BANKNIFTY",
+    "side": "PE",
+    "strike": 62900,
+    "time": "2026-12-30 11:25:00",
+    "entry": 62831.25,
+    "stop": 63080.0,
+    "t1": 62415.62,
+    "next": 62000.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "63,000 PE (7.9L, live)"
+   }
+  ]
  },
  "score": {
-  "idx_slot": 22,
-  "stk_slot": "10:00:00"
+  "idx_slot": 23,
+  "stk_slot": "11:30:00"
  },
  "btst": {},
  "swing": {},
@@ -399,7 +418,31 @@
    "POLICYBZR|PE|1100",
    "ITC|PE|1100",
    "LICHSGFIN|PE|1100",
-   "SBICARD|PE|1100"
+   "SBICARD|PE|1100",
+   "DIXON|CE|1115",
+   "JSWSTEEL|PE|1115",
+   "ZYDUSLIFE|PE|1115",
+   "HDFCAMC|PE|1115",
+   "MOTILALOFS|PE|1115",
+   "HEROMOTOCO|PE|1115",
+   "ABCAPITAL|PE|1115",
+   "SHREECEM|PE|1115",
+   "HAL|PE|1115",
+   "AUROPHARMA|PE|1115",
+   "ADANIENT|PE|1115",
+   "EICHERMOT|PE|1115",
+   "BAJFINANCE|PE|1115",
+   "TATASTEEL|PE|1115",
+   "M&M|PE|1115",
+   "AXISBANK|PE|1115",
+   "TATAELXSI|PE|1115",
+   "NTPC|PE|1115",
+   "ONGC|PE|1115",
+   "ADANIPORTS|PE|1115",
+   "BLUESTARCO|PE|1115",
+   "INOXWIND|PE|1115",
+   "HYUNDAI|PE|1115",
+   "ICICILIFE|PE|1115"
   ],
   "n": 0,
   "called": [
