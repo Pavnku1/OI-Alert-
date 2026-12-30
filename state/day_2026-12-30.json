@@ -238,10 +238,6 @@
    }
   },
   "skip": [
-   "12:00 NIFTY PE 25300.0: jagah kam (room 9, risk 89)",
-   "12:00 SENSEX PE 82300.0: jagah kam (room 61, risk 139)",
-   "12:00 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
-   "12:00 MIDCPNIFTY PE 14200.0: writers +19% (baaki +8%)",
    "12:05 NIFTY PE 25300.0: jagah kam (room 1, risk 79)",
    "12:05 SENSEX CE 82300.0: VWAP ulta (82339 vs 82562)",
    "12:05 SENSEX PE 82500.0: jagah kam (room 37, risk 263)",
@@ -297,7 +293,11 @@
    "13:10 NIFTY PE 25150.0: jagah kam (room 22, risk 58)",
    "13:10 SENSEX PE 82000.0: jagah kam (room 97, risk 203)",
    "13:10 FINNIFTY PE 28500.0: writers +30% (baaki +0%)",
-   "13:10 MIDCPNIFTY PE 14100.0: late (53 door)"
+   "13:10 MIDCPNIFTY PE 14100.0: late (53 door)",
+   "13:15 NIFTY PE 25150.0: jagah kam (room 10, risk 70)",
+   "13:15 SENSEX PE 82000.0: jagah kam (room 91, risk 209)",
+   "13:15 FINNIFTY PE 28500.0: writers +30% (baaki +0%)",
+   "13:15 MIDCPNIFTY PE 14100.0: late (56 door)"
   ],
   "pending": []
  },
@@ -621,7 +621,11 @@
    "TITAN|CE|1245",
    "ETERNAL|PE|1245",
    "CIPLA|PE|1245",
-   "HYUNDAI|PE|1245"
+   "HYUNDAI|PE|1245",
+   "KAYNES|CE|1300",
+   "IDFCFIRSTB|PE|1300",
+   "MARUTI|PE|1300",
+   "LTM|CE|1300"
   ],
   "n": 0,
   "called": [
