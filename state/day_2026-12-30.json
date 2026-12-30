@@ -31,7 +31,8 @@
    "oi_base": {
     "1860.0": 260300,
     "1840.0": 267425
-   }
+   },
+   "closed": "stop"
   },
   {
    "sym": "ALKEM",
@@ -172,7 +173,8 @@
     "PE14000.0": 171840,
     "PE14200.0": 168000,
     "PE14300.0": 123120,
-    "PE14500.0": 217560
+    "PE14500.0": 217560,
+    "PE13800.0": 86160
    },
    "SENSEX": {
     "CE82500.0": 1005640,
@@ -206,7 +208,8 @@
     "PE80000.0": 1687920,
     "PE82100.0": 1252120,
     "PE81700.0": 1047020,
-    "CE82300.0": 2057420
+    "CE82300.0": 2057420,
+    "CE82200.0": 2152880
    }
   },
   "skip": [
@@ -260,7 +263,11 @@
    "12:15 MIDCPNIFTY PE 14200.0: writers +18% (baaki +8%)",
    "12:20 NIFTY PE 25250.0: writers +32% (baaki -9%)",
    "12:20 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
-   "12:20 MIDCPNIFTY PE 14200.0: writers +25% (baaki +7%)"
+   "12:20 MIDCPNIFTY PE 14200.0: writers +25% (baaki +7%)",
+   "12:25 NIFTY PE 25250.0: writers +19% (baaki -10%)",
+   "12:25 SENSEX PE 82200.0: jagah kam (room 61, risk 139)",
+   "12:25 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
+   "12:25 MIDCPNIFTY PE 14200.0: writers +27% (baaki +6%)"
   ],
   "pending": []
  },
