@@ -34,6 +34,7 @@ def _pick_exp(exps, today, skip_days=0):
     lim = str(date.fromisoformat(str(today)[:10]) + timedelta(days=skip_days)) if skip_days else str(today)
     ok = [e for e in exps if e[:10] > lim] if skip_days else [e for e in exps if e[:10] != str(today)]
     return (ok or exps)[0]
+REF_DAY = False     # 30 Dec: a wall counts as broken from the DAY's high/low too, not only from yesterday's close
 BAND = 0.03          # only strikes within 3% of spot count
 
 
@@ -121,6 +122,9 @@ def run(now, data, bh, today, st, msgs, dhan=None):
         if W is None:
             continue
         vwap = fut_vwap(dhan, cfg["fut"], today) if (dhan.ok and cfg["fut"]) else None
+        if vwap is not None and getattr(dhan, "fyers", False):
+            # 30 Dec: the future trades 100+ points above the index, so compare the future with ITS OWN VWAP
+            vwap = C - (dhan.fut_last - vwap) if getattr(dhan, "fut_last", None) else None
         if vwap is None:
             vwap = float(((td.h + td.l + td.c) / 3).mean())
         ce, pe = W["ce"], W["pe"]
@@ -214,12 +218,16 @@ def run(now, data, bh, today, st, msgs, dhan=None):
         for side in ("CE", "PE"):
             up = side == "CE"
             if up:
-                broken = [k for k in cw if pdc * 0.998 < k and k + cfg["buf"] < C]
+                ref = min(pdc * 0.998, float(td.l.min())) if REF_DAY else pdc * 0.998
+                broken = [k for k in cw if ref < k and k + cfg["buf"] < C]
                 ok = broken and C > vwap
             else:
-                broken = [k for k in pw if k < pdc * 1.002 and k - cfg["buf"] > C]
+                ref = max(pdc * 1.002, float(td.h.max())) if REF_DAY else pdc * 1.002
+                broken = [k for k in pw if k < ref and k - cfg["buf"] > C]
                 ok = broken and C < vwap
             if not ok:
+                if broken and abs(C - (max(broken) if up else min(broken))) <= cfg["min_room"]:
+                    ix.setdefault("skip", []).append(f"{now:%H:%M} {name} {side} {max(broken) if up else min(broken)}: VWAP ulta ({C:.0f} vs {vwap:.0f})")
                 continue
             k = max(broken) if up else min(broken)
             key = f"{name}|{side}|{k}"

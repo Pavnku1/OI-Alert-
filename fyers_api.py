@@ -196,7 +196,8 @@ class Fyers:
             return None
 
     def fut_vwap(self, name, today):
-        """VWAP of the near index future today, or None."""
+        """VWAP of the near index future today, or None. Its last price is left in self.fut_last."""
+        self.fut_last = None
         try:
             m = master("NSE_FO")
             f = m[(m.und == name) & (m.ticker.astype(str).str.endswith("FUT"))].copy()
@@ -204,7 +205,10 @@ class Fyers:
             f = f[f.exp >= today].sort_values("exp")
             df = self.history(str(f.iloc[0].ticker), 5, 0)
             df = df[df.t.dt.date == today]
-            return float((df.c * df.v).sum() / df.v.sum()) if len(df) and df.v.sum() > 0 else None
+            if not len(df) or df.v.sum() <= 0:
+                return None
+            self.fut_last = float(df.c.iloc[-1])
+            return float((df.c * df.v).sum() / df.v.sum())
         except Exception:
             return None
 
