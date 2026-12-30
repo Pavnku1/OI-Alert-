@@ -23,6 +23,7 @@ import pandas as pd
 
 from common import call_card, fmt, load, save
 
+MAX_LOOKUPS = 16                                            # FYERS chain lookups per scan (limit 50 calls/min)
 MAX_PER_SCAN, MAX_PER_DAY = 2, 15            # 5-min crosses are many: spread the calls through the day
 
 
@@ -104,14 +105,26 @@ def _live_oi(dhan, sym, spot):
         return None
 
 
+def _surge(df, today):
+    """Volume of the last 15 minutes vs the same clock time on earlier days (for ordering the OI lookups)."""
+    try:
+        last = df[df.t.dt.date == today].tail(3)
+        old = df[(df.t.dt.date < today) & df.t.dt.time.isin(set(last.t.dt.time))]
+        base = old.groupby(old.t.dt.date).v.sum().mean()
+        return float(last.v.sum() / base) if base > 0 else 0.0
+    except Exception:
+        return 0.0
+
+
 def run(now, data, W, st, msgs, dhan, today, nchg):
     if now.time() < dtime(9, 25) or now.time() > dtime(14, 40):
         return
     v2 = st.setdefault("v2", {"sent": [], "n": 0})
     log = load("v2_log.json", [])
     new = []
-    looked = 0                                              # FYERS limit: max 8 chain lookups per scan
-    for s, w in W.items():
+    looked = 0                                              # FYERS limit: at most MAX_LOOKUPS chain lookups per scan
+    # 30 Dec: was A-Z, so RADICO's 9:30 signal never got its OI check -> biggest volume surge first
+    for s in sorted(W, key=lambda k: -_surge(data[k], today) if data.get(k) is not None else 0):
         df = data.get(s)
         if df is None or len(df) < 120:
             continue
@@ -145,7 +158,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
             why.append("Nifty ulta")
         oi = fut = tg = None
         wall = room = None
-        if not why and looked >= 8:
+        if not why and looked >= MAX_LOOKUPS:
             why.append("is scan mein OI lookup ki seema")
         if not why:
             looked += 1
