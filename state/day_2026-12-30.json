@@ -256,10 +256,6 @@
    }
   },
   "skip": [
-   "12:35 NIFTY PE 25200.0: writers +9% (baaki -11%)",
-   "12:35 SENSEX PE 82100.0: writers +10% (baaki -1%)",
-   "12:35 FINNIFTY PE 28500.0: writers +18% (baaki +0%)",
-   "12:35 MIDCPNIFTY PE 14200.0: writers +27% (baaki +5%)",
    "12:40 NIFTY PE 25200.0: writers +7% (baaki -11%)",
    "12:40 SENSEX PE 82100.0: jagah kam (room 19, risk 181)",
    "12:40 FINNIFTY PE 28500.0: writers +18% (baaki +0%)",
@@ -315,7 +311,11 @@
    "13:45 NIFTY PE 25100.0: writers +13% (baaki -12%)",
    "13:45 SENSEX PE 81700.0: writers +25% (baaki +6%)",
    "13:45 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
-   "13:45 MIDCPNIFTY PE 14100.0: late (49 door)"
+   "13:45 MIDCPNIFTY PE 14100.0: late (49 door)",
+   "13:50 NIFTY PE 25100.0: writers +12% (baaki -11%)",
+   "13:50 SENSEX PE 81700.0: writers +26% (baaki +11%)",
+   "13:50 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
+   "13:50 MIDCPNIFTY PE 14100.0: late (55 door)"
   ],
   "pending": []
  },
