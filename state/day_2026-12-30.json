@@ -180,7 +180,8 @@
     "PE24600.0": 3403465,
     "PE25250.0": 3146260,
     "PE24500.0": 5500235,
-    "PE25150.0": 2916095
+    "PE25150.0": 2916095,
+    "PE25050.0": 2608190
    },
    "BANKNIFTY": {
     "CE63000.0": 674340,
@@ -255,10 +256,6 @@
    }
   },
   "skip": [
-   "12:25 NIFTY PE 25250.0: writers +19% (baaki -10%)",
-   "12:25 SENSEX PE 82200.0: jagah kam (room 61, risk 139)",
-   "12:25 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
-   "12:25 MIDCPNIFTY PE 14200.0: writers +27% (baaki +6%)",
    "12:30 NIFTY PE 25300.0: late (104 door)",
    "12:30 SENSEX PE 82200.0: jagah kam (room 13, risk 187)",
    "12:30 FINNIFTY PE 28500.0: writers +18% (baaki +0%)",
@@ -314,7 +311,11 @@
    "13:35 NIFTY PE 25100.0: writers +12% (baaki -12%)",
    "13:35 SENSEX PE 82000.0: late (252 door)",
    "13:35 FINNIFTY PE 28500.0: writers +30% (baaki +0%)",
-   "13:35 MIDCPNIFTY PE 14100.0: late (72 door)"
+   "13:35 MIDCPNIFTY PE 14100.0: late (72 door)",
+   "13:40 NIFTY PE 25100.0: writers +13% (baaki -12%)",
+   "13:40 SENSEX PE 82000.0: late (297 door)",
+   "13:40 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
+   "13:40 MIDCPNIFTY PE 14100.0: late (68 door)"
   ],
   "pending": []
  },
