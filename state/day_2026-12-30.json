@@ -306,7 +306,16 @@
    "POLYCAB|PE|0945",
    "RBLBANK|PE|0945",
    "TVSMOTOR|CE|0945",
-   "VEDL|PE|0945"
+   "VEDL|PE|0945",
+   "ALKEM|PE|1000",
+   "BIOCON|PE|1000",
+   "DRREDDY|PE|1000",
+   "MOTHERSON|PE|1000",
+   "PIIND|PE|1000",
+   "SAIL|PE|1000",
+   "SIEMENS|PE|1000",
+   "TIINDIA|PE|1000",
+   "VOLTAS|PE|1000"
   ],
   "n": 0,
   "called": [
