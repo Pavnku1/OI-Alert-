@@ -96,6 +96,18 @@
     "345.0": 174800,
     "342.5": 5700
    }
+  },
+  {
+   "sym": "HYUNDAI",
+   "side": "PE",
+   "entry": 1811.1,
+   "stop": 1829.21,
+   "t1": 1800.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-30 12:55:00",
+   "level": 1811.1,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -176,7 +188,8 @@
     "PE14200.0": 168000,
     "PE14300.0": 123120,
     "PE14500.0": 217560,
-    "PE13800.0": 86160
+    "PE13800.0": 86160,
+    "PE14100.0": 86880
    },
    "SENSEX": {
     "CE82500.0": 1005640,
@@ -221,10 +234,6 @@
    }
   },
   "skip": [
-   "11:45 NIFTY PE 25300.0: jagah kam (room 3, risk 77)",
-   "11:45 SENSEX PE 82300.0: jagah kam (room 71, risk 229)",
-   "11:45 FINNIFTY PE 28500.0: writers +14% (baaki +0%)",
-   "11:45 MIDCPNIFTY PE 14200.0: writers +18% (baaki +7%)",
    "11:50 NIFTY PE 25400.0: late (103 door)",
    "11:50 SENSEX PE 82300.0: jagah kam (room 86, risk 214)",
    "11:50 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
@@ -280,13 +289,17 @@
    "12:55 NIFTY PE 25200.0: jagah kam (room 6, risk 86)",
    "12:55 SENSEX PE 82000.0: jagah kam (room 36, risk 164)",
    "12:55 FINNIFTY PE 28500.0: writers +27% (baaki +0%)",
-   "12:55 MIDCPNIFTY PE 14200.0: writers +28% (baaki +11%)"
+   "12:55 MIDCPNIFTY PE 14200.0: writers +28% (baaki +11%)",
+   "13:00 NIFTY PE 25200.0: jagah kam (room 45, risk 85)",
+   "13:00 SENSEX PE 82000.0: jagah kam (room 81, risk 219)",
+   "13:00 FINNIFTY PE 28500.0: writers +28% (baaki +0%)",
+   "13:00 MIDCPNIFTY PE 14100.0: late (57 door)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 25,
-  "stk_slot": "11:30:00"
+  "idx_slot": 26,
+  "stk_slot": "13:00:00"
  },
  "btst": {},
  "swing": {},
@@ -594,7 +607,17 @@
    "PNB|PE|1230",
    "PRESTIGE|PE|1230",
    "MAHABANK|PE|1230",
-   "TORNTPHARM|PE|1230"
+   "TORNTPHARM|PE|1230",
+   "GLENMARK|CE|1245",
+   "LAURUSLABS|CE|1245",
+   "TORNTPHARM|CE|1245",
+   "AUROPHARMA|PE|1245",
+   "GODREJPROP|PE|1245",
+   "UNITDSPR|PE|1245",
+   "TITAN|CE|1245",
+   "ETERNAL|PE|1245",
+   "CIPLA|PE|1245",
+   "HYUNDAI|PE|1245"
   ],
   "n": 0,
   "called": [
@@ -603,8 +626,9 @@
    "ALKEM|CE",
    "TVSMOTOR|CE",
    "EICHERMOT|CE",
-   "PETRONET|CE"
+   "PETRONET|CE",
+   "HYUNDAI|PE"
   ],
-  "n5": 6
+  "n5": 7
  }
 }
