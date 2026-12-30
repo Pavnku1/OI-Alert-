@@ -34,7 +34,7 @@ def _pick_exp(exps, today, skip_days=0):
     lim = str(date.fromisoformat(str(today)[:10]) + timedelta(days=skip_days)) if skip_days else str(today)
     ok = [e for e in exps if e[:10] > lim] if skip_days else [e for e in exps if e[:10] != str(today)]
     return (ok or exps)[0]
-REF_DAY = False     # 30 Dec: a wall counts as broken from the DAY's high/low too, not only from yesterday's close
+REF_DAY = True      # 30 Dec: a wall counts as broken from the DAY's high/low too, not only from yesterday's close
 BAND = 0.03          # only strikes within 3% of spot count
 
 
