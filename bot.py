@@ -360,6 +360,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         swing.retest_check(now, data, msgs, split_days, today)
         swing.run(now, st, msgs, dhan)
         try:
+            import swing5
+            swing5.run(now, st, msgs)
+        except Exception as e:
+            print("swing5 error:", repr(e)[:200])
+        try:
             import positional
             positional.run(now, st, msgs)
         except Exception as e:
@@ -369,9 +374,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             positional4h.run(now, st, msgs)
         except Exception as e:
             print("positional4h error:", repr(e)[:200])
-        try:
-            import positional_red
-            positional_red.run(now, st, msgs)
+        try:                                 # 30 Dec: big red candle PUT switched off (10-year test: too weak). Set True to re-enable
+            if False:
+                import positional_red
+                positional_red.run(now, st, msgs)
         except Exception as e:
             print("positional_red error:", repr(e)[:200])
         import railway
