@@ -96,8 +96,10 @@
    "confirmed": true,
    "oi_base": {
     "345.0": 174800,
-    "342.5": 5700
-   }
+    "342.5": 5700,
+    "347.5": 0
+   },
+   "t1_hit": true
   },
   {
    "sym": "HYUNDAI",
@@ -324,7 +326,7 @@
   "pending": []
  },
  "score": {
-  "idx_slot": 29,
+  "idx_slot": 30,
   "stk_slot": "14:30:00"
  },
  "btst": {},
