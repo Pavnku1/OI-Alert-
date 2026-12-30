@@ -79,7 +79,7 @@ def split_days(df, today):
 def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     now = now or now_ist().replace(tzinfo=None)
     today = now.date()
-    if now.weekday() >= 5 or not (dtime(9, 20) <= now.time() <= dtime(15, 25)):
+    if now.weekday() >= 5 or not (dtime(9, 20) <= now.time() <= dtime(15, 28)):
         print("outside market hours")
         return []
     bday, bh = bhav if bhav is not None else bhavcopy(today)

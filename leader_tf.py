@@ -70,7 +70,7 @@ def slots(t):
     out = []
     if dtime(13, 16) <= t <= dtime(13, 50):
         out.append(("CE", "4a", dtime(13, 15)))
-    if dtime(15, 16) <= t <= dtime(15, 29):
+    if dtime(15, 15) <= t <= dtime(15, 29):
         out.append(("CE", "4b", dtime(15, 30)))
     for h in range(11, 16):
         if dtime(h, 16) <= t <= (dtime(h, 45) if h < 15 else dtime(15, 29)):
@@ -99,18 +99,25 @@ def run(now, st, msgs):
     for side, slot, endt in due:
         ce = side == "CE"
         tf, end = ("4H" if ce else "1H"), datetime.combine(today, endt)
-        s_.setdefault("done", []).append(slot)
+        want = dtime(9, 15) if slot == "4a" else dtime(13, 15) if slot == "4b" else dtime(endt.hour - 1, 15)
+        nb = bars(nd, tf, end)
+        if nb.t.iloc[-1].date() != today or nb.t.iloc[-1].time() != want:
+            continue                                        # NIFTY candle not there yet: the next scan tries again
         if nifty_side(nd, tf, end) != (1 if ce else -1):
+            s_.setdefault("done", []).append(slot)
             print(f"leader_tf {slot}: NIFTY not on the {side} side")
             continue
         names = s_["up"] if ce else s_["dn"]
         data = candles(names, rng="6mo", interval="60m")
+        if len(data) < 0.8 * len(names):
+            print(f"leader_tf {slot}: only {len(data)}/{len(names)} loaded, will retry")
+            continue
+        s_.setdefault("done", []).append(slot)
         hits = []
         for s in names:                                     # strongest / weakest first
             try:
                 b = bars(data[s], tf, end)
                 last = b.t.iloc[-1]
-                want = dtime(9, 15) if slot == "4a" else dtime(13, 15) if slot == "4b" else dtime(endt.hour - 1, 15)
                 if last.date() != today or last.time() != want or len(b) < 80:
                     continue
                 if (turned_green(b) if ce else macd_down(b)):

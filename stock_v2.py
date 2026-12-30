@@ -23,7 +23,7 @@ import pandas as pd
 
 from common import call_card, fmt, load, save
 
-MAX_LOOKUPS = 16                                            # FYERS chain lookups per scan (limit 50 calls/min)
+MAX_LOOKUPS = 6                                             # FYERS chain lookups per scan (limit 50 calls/min)
 # 30 Dec (Pavan): "best wala hi chahiye, din ke 5 ya 10". 60 days: volume of the cross candle was the best ranking
 # (picked +0.18% per call vs +0.10% for random picks), so: 1 best call per 15-min candle, 2 per hour, 8 per day.
 MAX_PER_CANDLE, MAX_PER_HOUR, MAX_PER_DAY = 1, 2, 8

@@ -256,11 +256,16 @@ def telegram(text):
         return False
     for chat in chats:                        # TELEGRAM_CHAT_ID can hold several IDs: "123,456,-100789"
         for i in range(0, len(text), 3900):
-            try:
-                requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
-                              data={"chat_id": chat, "text": text[i:i + 3900], "disable_web_page_preview": "true"})
-            except Exception:
-                pass
+            for k in range(3):                    # a failed send was lost silently before (31 Dec): try three times
+                try:
+                    r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=20,
+                                      data={"chat_id": chat, "text": text[i:i + 3900], "disable_web_page_preview": "true"})
+                    if r.status_code == 200:
+                        break
+                    print("telegram HTTP", r.status_code)
+                except Exception as e:
+                    print("telegram error", type(e).__name__)      # never print the URL: it holds the token
+                time.sleep(3 * (k + 1))
     return True
 
 

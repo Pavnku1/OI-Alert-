@@ -76,6 +76,11 @@ class Fyers:
         _LAST[0] = time.time()
         r = requests.get(f"{DATA}/{path}", params=params, timeout=25,
                          headers={"Authorization": f"{self.cid}:{self.tok}"})
+        if r.status_code == 429:                            # 50 calls/min used up (bot.py + commodity_live share it): one retry
+            time.sleep(20)
+            _LAST[0] = time.time()
+            r = requests.get(f"{DATA}/{path}", params=params, timeout=25,
+                             headers={"Authorization": f"{self.cid}:{self.tok}"})
         try:
             j = r.json()
         except Exception:
