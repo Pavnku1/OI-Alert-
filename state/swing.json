@@ -6,43 +6,10 @@
    "entry": 4240.1,
    "stop": 4028.1,
    "target": 4664.11,
-   "days": 7,
+   "days": 8,
    "level": 4211.0,
    "retest_alert": "2026-12-29",
    "confirm_sent": "2026-12-29"
-  },
-  {
-   "sym": "CIPLA",
-   "date": "2026-12-18",
-   "entry": 1582.0,
-   "stop": 1502.9,
-   "target": 1740.2,
-   "days": 6,
-   "level": 1523.0,
-   "retest_alert": "2026-12-30",
-   "confirm_sent": "2026-12-29"
-  },
-  {
-   "sym": "LAURUSLABS",
-   "date": "2026-12-22",
-   "entry": 2849.0,
-   "stop": 2706.55,
-   "target": 3133.9,
-   "level": 2826.5,
-   "retest_alert": "2026-12-29",
-   "days": 2,
-   "confirm_sent": "2026-12-29",
-   "retest_done": true
-  },
-  {
-   "sym": "ACUTAAS",
-   "date": "2026-12-22",
-   "entry": 4434.6,
-   "stop": 4212.87,
-   "target": 4878.06,
-   "level": 4356.1,
-   "days": 2,
-   "retest_alert": "2026-12-30"
   },
   {
    "sym": "ZYDUSLIFE",
@@ -53,7 +20,7 @@
    "level": 1264.5,
    "window": 24,
    "source": "chart breakout list",
-   "days": 2
+   "days": 3
   },
   {
    "sym": "BANKINDIA",
@@ -65,7 +32,7 @@
    "level": 158.86,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "CAMS",
@@ -77,7 +44,7 @@
    "level": 709.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "DMART",
@@ -89,7 +56,7 @@
    "level": 3427.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "HINDALCO",
@@ -101,7 +68,7 @@
    "level": 915.05,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "ITC",
@@ -113,7 +80,7 @@
    "level": 296.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "LICI",
@@ -125,18 +92,20 @@
    "level": 401.2,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "APARINDS",
    "side": "PE",
    "date": "2026-12-29",
    "entry": 14734.0,
-   "stop": 15470.7,
+   "stop": 14734.0,
    "target": 13260.6,
    "level": 14734.0,
    "source": "pe top picks",
-   "points": 4
+   "points": 4,
+   "days": 1,
+   "be": true
   },
   {
    "sym": "BAJAJFINSV",
@@ -147,7 +116,8 @@
    "target": 1639.62,
    "level": 1821.8,
    "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "GRASIM",
@@ -158,18 +128,8 @@
    "target": 2786.67,
    "level": 3096.3,
    "source": "pe top picks",
-   "points": 3
-  },
-  {
-   "sym": "LODHA",
-   "side": "PE",
-   "date": "2026-12-29",
-   "entry": 1195.3,
-   "stop": 1255.07,
-   "target": 1075.77,
-   "level": 1195.3,
-   "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "M&M",
@@ -179,6 +139,81 @@
    "stop": 3612.21,
    "target": 3096.18,
    "level": 3440.2,
+   "source": "pe top picks",
+   "points": 3,
+   "days": 1
+  },
+  {
+   "sym": "SONACOMS",
+   "date": "2026-12-30",
+   "entry": 1026.45,
+   "stop": 975.13,
+   "target": 1129.09,
+   "level": 1026.45,
+   "source": "top picks (nifty neeche)",
+   "points": 2
+  },
+  {
+   "sym": "COFORGE",
+   "date": "2026-12-30",
+   "entry": 2299.1,
+   "stop": 2184.15,
+   "target": 2529.01,
+   "level": 2299.1,
+   "source": "top picks (nifty neeche)",
+   "points": 1
+  },
+  {
+   "sym": "GLENMARK",
+   "date": "2026-12-30",
+   "entry": 3348.1,
+   "stop": 3180.7,
+   "target": 3682.91,
+   "level": 3348.1,
+   "source": "top picks (nifty neeche)",
+   "points": 1
+  },
+  {
+   "sym": "MOTHERSON",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 164.86,
+   "stop": 173.1,
+   "target": 148.37,
+   "level": 164.86,
+   "source": "pe top picks",
+   "points": 4
+  },
+  {
+   "sym": "AXISBANK",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 1389.6,
+   "stop": 1459.08,
+   "target": 1250.64,
+   "level": 1389.6,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "BEL",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 396.35,
+   "stop": 416.17,
+   "target": 356.72,
+   "level": 396.35,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "DLF",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 776.8,
+   "stop": 815.64,
+   "target": 699.12,
+   "level": 776.8,
    "source": "pe top picks",
    "points": 3
   }
@@ -210,6 +245,55 @@
    "target": 3454.0,
    "level": 2955.0,
    "retest_alert": "2026-12-24",
+   "days": 1,
+   "result": "stop"
+  },
+  {
+   "sym": "CIPLA",
+   "date": "2026-12-18",
+   "entry": 1582.0,
+   "stop": 1502.9,
+   "target": 1740.2,
+   "days": 7,
+   "level": 1523.0,
+   "retest_alert": "2026-12-30",
+   "confirm_sent": "2026-12-29",
+   "result": "stop"
+  },
+  {
+   "sym": "LAURUSLABS",
+   "date": "2026-12-22",
+   "entry": 2849.0,
+   "stop": 2706.55,
+   "target": 3133.9,
+   "level": 2826.5,
+   "retest_alert": "2026-12-29",
+   "days": 3,
+   "confirm_sent": "2026-12-29",
+   "retest_done": true,
+   "result": "stop"
+  },
+  {
+   "sym": "ACUTAAS",
+   "date": "2026-12-22",
+   "entry": 4434.6,
+   "stop": 4212.87,
+   "target": 4878.06,
+   "level": 4356.1,
+   "days": 3,
+   "retest_alert": "2026-12-30",
+   "result": "stop"
+  },
+  {
+   "sym": "LODHA",
+   "side": "PE",
+   "date": "2026-12-29",
+   "entry": 1195.3,
+   "stop": 1255.07,
+   "target": 1075.77,
+   "level": 1195.3,
+   "source": "pe top picks",
+   "points": 3,
    "days": 1,
    "result": "stop"
   }

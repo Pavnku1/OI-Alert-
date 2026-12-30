@@ -135,7 +135,7 @@
    }
   }
  ],
- "reminder": false,
+ "reminder": true,
  "pending": [],
  "mypos": {
   "seen": {},
@@ -332,7 +332,9 @@
   "stk_slot": "14:30:00"
  },
  "btst": {},
- "swing": {},
+ "swing": {
+  "sent": true
+ },
  "positional": {},
  "pos4h": {
   "0": true
