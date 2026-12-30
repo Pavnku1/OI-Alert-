@@ -89,7 +89,10 @@
    "kind": "V2",
    "time": "2026-12-30 11:55:00",
    "level": 342.7,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "345.0": 174800
+   }
   }
  ],
  "reminder": false,
@@ -240,7 +243,12 @@
    "12:00 NIFTY PE 25300.0: jagah kam (room 9, risk 89)",
    "12:00 SENSEX PE 82300.0: jagah kam (room 61, risk 139)",
    "12:00 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
-   "12:00 MIDCPNIFTY PE 14200.0: writers +19% (baaki +8%)"
+   "12:00 MIDCPNIFTY PE 14200.0: writers +19% (baaki +8%)",
+   "12:05 NIFTY PE 25300.0: jagah kam (room 1, risk 79)",
+   "12:05 SENSEX CE 82300.0: VWAP ulta (82339 vs 82562)",
+   "12:05 SENSEX PE 82500.0: jagah kam (room 37, risk 263)",
+   "12:05 FINNIFTY PE 28500.0: writers +15% (baaki +0%)",
+   "12:05 MIDCPNIFTY PE 14200.0: writers +19% (baaki +8%)"
   ],
   "pending": []
  },

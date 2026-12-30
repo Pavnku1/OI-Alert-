@@ -41,7 +41,8 @@
    "stop": 4212.87,
    "target": 4878.06,
    "level": 4356.1,
-   "days": 2
+   "days": 2,
+   "retest_alert": "2026-12-30"
   },
   {
    "sym": "ZYDUSLIFE",
