@@ -158,6 +158,13 @@ def run(now, data, W, st, msgs, dhan, today, nchg):
             why.append("Nifty ulta")
         oi = fut = tg = None
         wall = room = None
+        age = (pd.Timestamp(now).tz_localize(None) - b.t.iloc[i]).total_seconds() / 60 - 15   # minutes since the candle closed
+        if not why and looked >= MAX_LOOKUPS and age < 10:
+            v2["sent"].remove(key)                           # 30 Dec: not dropped any more, checked in the next scan
+            continue
+        px = float(td.c.iloc[-1])
+        if not why and age >= 5 and abs(px / e - 1) > 0.005 and (px > e) == bull:
+            why.append("daam 0.5% nikal gaya")               # late check: do not chase
         if not why and looked >= MAX_LOOKUPS:
             why.append("is scan mein OI lookup ki seema")
         if not why:
