@@ -267,12 +267,16 @@
    "12:25 NIFTY PE 25250.0: writers +19% (baaki -10%)",
    "12:25 SENSEX PE 82200.0: jagah kam (room 61, risk 139)",
    "12:25 FINNIFTY PE 28500.0: writers +16% (baaki +0%)",
-   "12:25 MIDCPNIFTY PE 14200.0: writers +27% (baaki +6%)"
+   "12:25 MIDCPNIFTY PE 14200.0: writers +27% (baaki +6%)",
+   "12:30 NIFTY PE 25300.0: late (104 door)",
+   "12:30 SENSEX PE 82200.0: jagah kam (room 13, risk 187)",
+   "12:30 FINNIFTY PE 28500.0: writers +18% (baaki +0%)",
+   "12:30 MIDCPNIFTY PE 14200.0: writers +27% (baaki +5%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 24,
+  "idx_slot": 25,
   "stk_slot": "11:30:00"
  },
  "btst": {},
@@ -554,7 +558,26 @@
    "DELHIVERY|PE|1200",
    "INFY|PE|1200",
    "PREMIERENE|PE|1200",
-   "PAGEIND|PE|1200"
+   "PAGEIND|PE|1200",
+   "MFSL|PE|1215",
+   "NAVINFLUOR|CE|1215",
+   "HAL|CE|1215",
+   "AUROPHARMA|CE|1215",
+   "INDIANB|PE|1215",
+   "UNIONBANK|PE|1215",
+   "DMART|PE|1215",
+   "SYRMA|CE|1215",
+   "HDFCLIFE|PE|1215",
+   "OFSS|PE|1215",
+   "COFORGE|CE|1215",
+   "BHARTIARTL|PE|1215",
+   "JUBLFOOD|PE|1215",
+   "CANBK|PE|1215",
+   "BOSCHLTD|CE|1215",
+   "KOTAKBANK|PE|1215",
+   "BANDHANBNK|PE|1215",
+   "SRF|PE|1215",
+   "CUB|CE|1215"
   ],
   "n": 0,
   "called": [
