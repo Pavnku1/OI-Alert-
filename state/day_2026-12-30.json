@@ -56,7 +56,10 @@
    "kind": "V2",
    "time": "2026-12-30 09:55:00",
    "level": 4323.3,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "4350.0": 56525
+   }
   },
   {
    "sym": "EICHERMOT",
@@ -68,7 +71,10 @@
    "kind": "V2",
    "time": "2026-12-30 09:55:00",
    "level": 8488.5,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "8500.0": 86400
+   }
   }
  ],
  "reminder": false,
@@ -165,7 +171,8 @@
    "09:45 SENSEX CE 82500.0: late (206 door)",
    "09:50 SENSEX CE 82800.0: jagah kam (room 42, risk 158)",
    "09:55 SENSEX CE 82800.0: jagah kam (room 14, risk 186)",
-   "10:00 SENSEX CE 82800.0: jagah kam (room 3, risk 197)"
+   "10:00 SENSEX CE 82800.0: jagah kam (room 3, risk 197)",
+   "10:05 SENSEX CE 82800.0: jagah kam (room 57, risk 143)"
   ],
   "pending": []
  },
