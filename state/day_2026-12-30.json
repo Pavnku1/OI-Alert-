@@ -44,7 +44,8 @@
    "confirmed": true,
    "oi_base": {
     "5300.0": 4750
-   }
+   },
+   "oi_warned": true
   },
   {
    "sym": "TVSMOTOR",
@@ -172,7 +173,8 @@
    "09:50 SENSEX CE 82800.0: jagah kam (room 42, risk 158)",
    "09:55 SENSEX CE 82800.0: jagah kam (room 14, risk 186)",
    "10:00 SENSEX CE 82800.0: jagah kam (room 3, risk 197)",
-   "10:05 SENSEX CE 82800.0: jagah kam (room 57, risk 143)"
+   "10:05 SENSEX CE 82800.0: jagah kam (room 57, risk 143)",
+   "10:10 SENSEX CE 82800.0: writers +30% (baaki +21%)"
   ],
   "pending": []
  },
