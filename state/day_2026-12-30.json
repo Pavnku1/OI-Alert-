@@ -93,7 +93,8 @@
    "level": 342.7,
    "confirmed": true,
    "oi_base": {
-    "345.0": 174800
+    "345.0": 174800,
+    "342.5": 5700
    }
   }
  ],
@@ -214,14 +215,11 @@
     "PE80800.0": 917380,
     "PE81300.0": 913080,
     "PE81400.0": 995380,
-    "PE81600.0": 908560
+    "PE81600.0": 908560,
+    "CE82000.0": 2244640
    }
   },
   "skip": [
-   "11:35 NIFTY PE 25300.0: jagah kam (room 8, risk 88)",
-   "11:35 SENSEX PE 82300.0: jagah kam (room 77, risk 223)",
-   "11:35 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
-   "11:35 MIDCPNIFTY PE 14200.0: writers +16% (baaki +7%)",
    "11:40 NIFTY PE 25300.0: jagah kam (room 11, risk 91)",
    "11:40 SENSEX PE 82300.0: jagah kam (room 1, risk 199)",
    "11:40 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
@@ -277,7 +275,11 @@
    "12:45 NIFTY PE 25200.0: jagah kam (room 45, risk 85)",
    "12:45 SENSEX PE 82100.0: jagah kam (room 62, risk 138)",
    "12:45 FINNIFTY PE 28500.0: late (475 door)",
-   "12:45 MIDCPNIFTY PE 14200.0: late (146 door)"
+   "12:45 MIDCPNIFTY PE 14200.0: late (146 door)",
+   "12:50 NIFTY PE 25200.0: jagah kam (room 42, risk 88)",
+   "12:50 SENSEX PE 82000.0: jagah kam (room 64, risk 136)",
+   "12:50 FINNIFTY PE 28500.0: writers +22% (baaki +0%)",
+   "12:50 MIDCPNIFTY PE 14200.0: writers +28% (baaki +9%)"
   ],
   "pending": []
  },
