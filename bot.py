@@ -363,6 +363,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             positional.run(now, st, msgs)
         except Exception as e:
             print("positional error:", repr(e)[:200])
+        try:
+            import positional4h
+            positional4h.run(now, st, msgs)
+        except Exception as e:
+            print("positional4h error:", repr(e)[:200])
         import railway
         railway.run(now, st, msgs)
     except Exception as e:
