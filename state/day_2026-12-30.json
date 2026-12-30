@@ -30,6 +30,18 @@
    "oi_base": {
     "1860.0": 260300
    }
+  },
+  {
+   "sym": "ALKEM",
+   "side": "CE",
+   "entry": 5323.0,
+   "stop": 5269.77,
+   "t1": 5400.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-30 09:40:00",
+   "level": 5323.0,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -115,15 +127,19 @@
     "PE82500.0": 3432440,
     "PE82600.0": 2108080,
     "PE82700.0": 2129540,
-    "PE82800.0": 1689660
+    "PE82800.0": 1689660,
+    "PE82200.0": 1487220
    }
   },
   "skip": [
-   "09:40 SENSEX CE 82700.0: jagah kam (room 52, risk 148)"
+   "09:40 SENSEX CE 82700.0: jagah kam (room 52, risk 148)",
+   "09:45 SENSEX CE 82500.0: late (206 door)"
   ],
   "pending": []
  },
- "score": {},
+ "score": {
+  "idx_slot": 19
+ },
  "btst": {},
  "swing": {},
  "positional": {},
@@ -213,13 +229,36 @@
    "TRENT|CE|0915",
    "ULTRACEMCO|CE|0915",
    "UNIONBANK|CE|0915",
-   "VOLTAS|CE|0915"
+   "VOLTAS|CE|0915",
+   "ALKEM|CE|0930",
+   "APLAPOLLO|PE|0930",
+   "ASHOKLEY|CE|0930",
+   "COFORGE|CE|0930",
+   "DATAPATTNS|CE|0930",
+   "DRREDDY|CE|0930",
+   "HINDALCO|CE|0930",
+   "HINDZINC|CE|0930",
+   "IDFCFIRSTB|CE|0930",
+   "INDHOTEL|CE|0930",
+   "KALYANKJIL|PE|0930",
+   "LUPIN|CE|0930",
+   "MOTHERSON|CE|0930",
+   "NATIONALUM|PE|0930",
+   "POWERINDIA|CE|0930",
+   "SAGILITY|CE|0930",
+   "SONACOMS|CE|0930",
+   "SWIGGY|CE|0930",
+   "TATAELXSI|CE|0930",
+   "TORNTPHARM|CE|0930",
+   "UJJIVANSFB|PE|0930",
+   "VEDL|CE|0930"
   ],
   "n": 0,
   "called": [
    "APOLLOHOSP|CE",
-   "ADANIPORTS|CE"
+   "ADANIPORTS|CE",
+   "ALKEM|CE"
   ],
-  "n5": 2
+  "n5": 3
  }
 }
