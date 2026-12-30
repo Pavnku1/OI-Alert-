@@ -1,10 +1,13 @@
-"""Two TEST calls from bigger charts (Pavan, 31 Dec 2026). Target 4%, SL 2% on the share, out after 3 trading days.
+"""TEST calls from bigger charts (Pavan, 31 Dec 2026). Target 4%, SL 2% on the share, out after 3 trading days.
 
 CALL: 4-hour chart (9:15-1:15, 1:15-close), at most 1 a day. Share in the top 15% of F&O by BOTH 6-month and 1-year
   return; its 4H Supertrend(10,3) turns green; NIFTY above its own 4H 20-EMA.
   Jan 2024 - Dec 2026: 161 signals, 57% up, avg +1.05% (2024 +1.64, 2025 +0.36, 2026 +1.19).
 PUT: 1-hour chart, at most 1 a day, candles closing 11:15 to 3:15. Share in the bottom 15% by both returns; 1H
   MACD(12,26,9) crosses down; NIFTY below its own 1H 20-EMA. (Candle closing 10:15 left out: weak.)
+DAILY CALL: at most 1 a day after 3:15. Leader share above its 55-day high (first day), NIFTY above its daily 20-EMA.
+  Target 15%, SL 5%, out after 20 trading days. 2018-2026: 1,217 signals, 44% up, 21% hit 15%, avg +1.74% on the share
+  (any leader on any day: +1.08%). The most traded share first when there are several (easier option fills; +1.90%).
 Best of about 200 combinations looked at, so live results may well be lower.
 """
 from datetime import date, datetime, time as dtime, timedelta
@@ -65,6 +68,27 @@ def macd_down(b):
     return g[-1] < 0 <= g[-2]
 
 
+def daily_break(names, today):
+    """[(turnover, share, price, volume surge)] of leaders above their 55-day high today (not yesterday); None = no data yet."""
+    data = candles(list(names) + ["^NSEI"], rng="1y", interval="1d")
+    n = data.pop("^NSEI", None)
+    if n is None or n.t.iloc[-1].date() != today or len(data) < 0.8 * len(names):
+        return None
+    if n.c.iloc[-1] <= n.c.ewm(span=20).mean().iloc[-1]:
+        print("leader_tf daily: NIFTY below its 20-EMA")
+        return []
+    out = []
+    for s, d in data.items():
+        if len(d) < 80 or d.t.iloc[-1].date() != today:
+            continue
+        hh = d.h.shift(1).rolling(55).max()
+        if d.c.iloc[-1] > hh.iloc[-1] and d.c.iloc[-2] <= hh.iloc[-2]:
+            out.append((float((d.c * d.v).iloc[-20:].mean()), s, float(d.c.iloc[-1]),
+                        float(d.v.iloc[-1] / max(d.v.iloc[-21:-1].mean(), 1))))
+    print(f"leader_tf daily: {len(data)}/{len(names)} loaded, hits {[x[1] for x in out]}")
+    return sorted(out, reverse=True)
+
+
 def slots(t):
     """Which checks are due at clock time t: [(kind, slot name, candle end)]."""
     out = []
@@ -80,8 +104,9 @@ def slots(t):
 
 def run(now, st, msgs):
     s_ = st.setdefault("ltf", {})
+    day_due = dtime(15, 15) <= now.time() <= dtime(15, 29) and "daily" not in s_.get("done", [])
     due = [x for x in slots(now.time()) if x[1] not in s_.get("done", []) and x[0] not in s_.get("called", [])]
-    if not due:
+    if not due and not day_due:
         return
     today = now.date()
     if "up" not in s_:
@@ -92,6 +117,23 @@ def run(now, st, msgs):
             return                                          # data incomplete: the next scan tries again
         s_["up"], s_["dn"] = groups(daily, today)
         print(f"leader_tf: {len(daily)} daily, leaders {s_['up']}, weak {s_['dn']}")
+    if day_due:
+        hits = daily_break(s_["up"], today)
+        if hits is not None:
+            s_.setdefault("done", []).append("daily")
+            book = load("swing.json", {"open": [], "closed": []})
+            hits = [h for h in hits if not any(x["sym"] == h[1] and x.get("source") == "leader daily" for x in book["open"])]
+            if hits:
+                _, s, px, vx = hits[0]
+                msgs.append(call_card("CE", f"{s} (LEADER DAILY · TEST, 20 din tak, next month expiry)", px, px * 0.95,
+                                      px * 1.15, None, f"Leader share, 55 din ka high toda, volume {vx:.1f}x · bada target · "
+                                      "20 din baad bahar", f"{s} share"))
+                book["open"].append({"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(px * 0.95, 2),
+                                     "target": round(px * 1.15, 2), "level": round(px, 2), "source": "leader daily",
+                                     "max_days": 20, "nobe": True})
+                save("swing.json", book)
+    if not due:
+        return
     nd = candles(["^NSEI"], rng="6mo", interval="60m").get("^NSEI")
     if nd is None or nd.t.iloc[-1].date() != today:
         return

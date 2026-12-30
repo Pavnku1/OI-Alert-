@@ -135,7 +135,7 @@ def run(now, st, msgs, dhan=None):
     from common import MUTE_STOCK
     # muted stock calls get no exit lines either; trades opened up to 30 Dec were sent, so theirs still come
     loud = {(t["sym"], t.get("side", "CE")) for t in book["open"]
-            if not MUTE_STOCK or t.get("source") in ("leader 4h", "weak 1h") or t["date"] <= "2026-12-30"}
+            if not MUTE_STOCK or t.get("source") in ("leader 4h", "weak 1h", "leader daily") or t["date"] <= "2026-12-30"}
     upd, keep = [], []
     for t in book["open"]:
         if t["sym"] not in px:
@@ -166,7 +166,7 @@ def run(now, st, msgs, dhan=None):
             r = "breakeven pe bahar (0%)" if t.get("be") else f"STOP {fmt(t['stop'])} hit ({(t['stop']/t['entry']-1)*100:+.0f}%)"
             upd.append(f"🛑 {t['sym']} — {r}, entry {fmt(t['entry'])} ({t['date']})")
             book["closed"].append(dict(t, result="be" if t.get("be") else "stop")); continue
-        if not t.get("be") and h >= t["entry"] * 1.05:
+        if not t.get("be") and not t.get("nobe") and h >= t["entry"] * 1.05:
             t["be"], t["stop"] = True, t["entry"]
             upd.append(f"🔒 {t['sym']} — +5% chhua: ab SL = entry {fmt(t['entry'])} (no-loss trade)")
         if t["days"] >= t.get("max_days", 60):
@@ -359,7 +359,7 @@ def retest_check(now, data, msgs, split_days, today):
     changed = False
     confirm_time = dtime(15, 15) <= now.time() <= dtime(15, 27)
     for t in book["open"]:
-        if t.get("side") == "PE" or t.get("source") in ("sector pick", "positional", "positional 4h", "swing 5%", "leader", "leader 4h", "weak 1h"):
+        if t.get("side") == "PE" or t.get("source") in ("sector pick", "positional", "positional 4h", "swing 5%", "leader", "leader 4h", "weak 1h", "leader daily"):
             continue
         lvl = t.get("level")
         if not lvl or t["date"] == str(today):
