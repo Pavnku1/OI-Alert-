@@ -360,10 +360,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         swing.retest_check(now, data, msgs, split_days, today)
         swing.run(now, st, msgs, dhan)
         try:
-            import swing5
-            swing5.run(now, st, msgs)
+            import leader                    # 30 Dec: replaces swing5 (SWING 5%), which did not hold up
+            leader.run(now, st, msgs)
         except Exception as e:
-            print("swing5 error:", repr(e)[:200])
+            print("leader error:", repr(e)[:200])
         try:
             import positional
             positional.run(now, st, msgs)

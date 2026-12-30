@@ -354,7 +354,7 @@ def retest_check(now, data, msgs, split_days, today):
     changed = False
     confirm_time = dtime(15, 15) <= now.time() <= dtime(15, 27)
     for t in book["open"]:
-        if t.get("side") == "PE" or t.get("source") in ("sector pick", "positional", "positional 4h", "swing 5%"):
+        if t.get("side") == "PE" or t.get("source") in ("sector pick", "positional", "positional 4h", "swing 5%", "leader"):
             continue
         lvl = t.get("level")
         if not lvl or t["date"] == str(today):

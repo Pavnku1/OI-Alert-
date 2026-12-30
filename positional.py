@@ -60,7 +60,7 @@ def run(now, st, msgs):
         return
     picks.sort(reverse=True)
     book = load("swing.json", {"open": [], "closed": []})
-    picks = [p for p in picks if p[1] != st.get("swing5", {}).get("sym")]      # already sent as SWING 5%
+    picks = [p for p in picks if p[1] not in st.get("leader", {}).get("syms", [])]      # already sent as LEADER BREAKOUT
     for gap, s, px, why in picks[:MAX_PICKS]:
         msgs.append(call_card("CE", f"{s} (positional 2-3 din, next month expiry)", px, px * 0.97, px * 1.03, None,
                               f"Gap-up {gap:+.1f}% · 3 din baad bahar", f"{s} share"))
