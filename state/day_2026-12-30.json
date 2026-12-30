@@ -258,9 +258,6 @@
    }
   },
   "skip": [
-   "13:10 MIDCPNIFTY PE 14100.0: late (53 door)",
-   "13:15 NIFTY PE 25150.0: jagah kam (room 10, risk 70)",
-   "13:15 SENSEX PE 82000.0: jagah kam (room 91, risk 209)",
    "13:15 FINNIFTY PE 28500.0: writers +30% (baaki +0%)",
    "13:15 MIDCPNIFTY PE 14100.0: late (56 door)",
    "13:20 NIFTY PE 25150.0: jagah kam (room 3, risk 77)",
@@ -317,13 +314,16 @@
    "14:20 MIDCPNIFTY PE 14100.0: writers +36% (baaki +28%)",
    "14:25 NIFTY PE 25200.0: late (99 door)",
    "14:25 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
-   "14:25 MIDCPNIFTY PE 14100.0: writers +37% (baaki +28%)"
+   "14:25 MIDCPNIFTY PE 14100.0: writers +37% (baaki +28%)",
+   "14:30 NIFTY PE 25200.0: late (89 door)",
+   "14:30 FINNIFTY PE 28500.0: writers +31% (baaki +0%)",
+   "14:30 MIDCPNIFTY PE 14100.0: writers +38% (baaki +28%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 28,
-  "stk_slot": "13:00:00"
+  "idx_slot": 29,
+  "stk_slot": "14:30:00"
  },
  "btst": {},
  "swing": {},
@@ -681,7 +681,22 @@
    "UNOMINDA|CE|1400",
    "CIPLA|CE|1400",
    "KARURVYSYA|CE|1400",
-   "HCLTECH|CE|1400"
+   "HCLTECH|CE|1400",
+   "SUNPHARMA|CE|1415",
+   "DIVISLAB|CE|1415",
+   "PNB|CE|1415",
+   "AUROPHARMA|CE|1415",
+   "AUBANK|CE|1415",
+   "TECHM|PE|1415",
+   "APLAPOLLO|CE|1415",
+   "SAIL|CE|1415",
+   "AMBER|CE|1415",
+   "RBLBANK|CE|1415",
+   "VMM|CE|1415",
+   "BANKBARODA|CE|1415",
+   "PGEL|CE|1415",
+   "NAUKRI|PE|1415",
+   "HAVELLS|CE|1415"
   ],
   "n": 0,
   "called": [
