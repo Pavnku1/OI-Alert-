@@ -45,6 +45,30 @@
    "oi_base": {
     "5300.0": 4750
    }
+  },
+  {
+   "sym": "TVSMOTOR",
+   "side": "CE",
+   "entry": 4323.3,
+   "stop": 4280.07,
+   "t1": 4350.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-30 09:55:00",
+   "level": 4323.3,
+   "confirmed": true
+  },
+  {
+   "sym": "EICHERMOT",
+   "side": "CE",
+   "entry": 8488.5,
+   "stop": 8403.61,
+   "t1": 8600.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2026-12-30 09:55:00",
+   "level": 8488.5,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -132,19 +156,22 @@
     "PE82700.0": 2129540,
     "PE82800.0": 1689660,
     "PE82200.0": 1487220,
-    "PE81800.0": 1583820
+    "PE81800.0": 1583820,
+    "PE82900.0": 1554440
    }
   },
   "skip": [
    "09:40 SENSEX CE 82700.0: jagah kam (room 52, risk 148)",
    "09:45 SENSEX CE 82500.0: late (206 door)",
    "09:50 SENSEX CE 82800.0: jagah kam (room 42, risk 158)",
-   "09:55 SENSEX CE 82800.0: jagah kam (room 14, risk 186)"
+   "09:55 SENSEX CE 82800.0: jagah kam (room 14, risk 186)",
+   "10:00 SENSEX CE 82800.0: jagah kam (room 3, risk 197)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 19
+  "idx_slot": 20,
+  "stk_slot": "10:00:00"
  },
  "btst": {},
  "swing": {},
@@ -257,14 +284,29 @@
    "TATAELXSI|CE|0930",
    "TORNTPHARM|CE|0930",
    "UJJIVANSFB|PE|0930",
-   "VEDL|CE|0930"
+   "VEDL|CE|0930",
+   "AMBER|PE|0945",
+   "APLAPOLLO|CE|0945",
+   "BIOCON|CE|0945",
+   "BOSCHLTD|PE|0945",
+   "EICHERMOT|CE|0945",
+   "HINDALCO|PE|0945",
+   "HINDZINC|PE|0945",
+   "KARURVYSYA|PE|0945",
+   "OIL|PE|0945",
+   "POLYCAB|PE|0945",
+   "RBLBANK|PE|0945",
+   "TVSMOTOR|CE|0945",
+   "VEDL|PE|0945"
   ],
   "n": 0,
   "called": [
    "APOLLOHOSP|CE",
    "ADANIPORTS|CE",
-   "ALKEM|CE"
+   "ALKEM|CE",
+   "TVSMOTOR|CE",
+   "EICHERMOT|CE"
   ],
-  "n5": 3
+  "n5": 5
  }
 }
