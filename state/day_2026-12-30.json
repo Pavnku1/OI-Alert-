@@ -211,7 +211,11 @@
    "11:40 NIFTY PE 25300.0: jagah kam (room 11, risk 91)",
    "11:40 SENSEX PE 82300.0: jagah kam (room 1, risk 199)",
    "11:40 FINNIFTY PE 28500.0: writers +13% (baaki +0%)",
-   "11:40 MIDCPNIFTY PE 14200.0: writers +18% (baaki +7%)"
+   "11:40 MIDCPNIFTY PE 14200.0: writers +18% (baaki +7%)",
+   "11:45 NIFTY PE 25300.0: jagah kam (room 3, risk 77)",
+   "11:45 SENSEX PE 82300.0: jagah kam (room 71, risk 229)",
+   "11:45 FINNIFTY PE 28500.0: writers +14% (baaki +0%)",
+   "11:45 MIDCPNIFTY PE 14200.0: writers +18% (baaki +7%)"
   ],
   "pending": []
  },
@@ -448,7 +452,16 @@
    "BLUESTARCO|PE|1115",
    "INOXWIND|PE|1115",
    "HYUNDAI|PE|1115",
-   "ICICILIFE|PE|1115"
+   "ICICILIFE|PE|1115",
+   "CDSL|PE|1130",
+   "LT|PE|1130",
+   "HINDZINC|CE|1130",
+   "CONCOR|PE|1130",
+   "TATACONSUM|PE|1130",
+   "ICICIBANK|PE|1130",
+   "ASIANPAINT|PE|1130",
+   "ICICIGI|PE|1130",
+   "PIDILITIND|PE|1130"
   ],
   "n": 0,
   "called": [
