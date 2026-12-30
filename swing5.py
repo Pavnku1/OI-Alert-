@@ -2,8 +2,9 @@
 
 Share gapped up >= 2%, trades in the top 20% of today's range, is up less than 5% on the day, NIFTY above its 50-EMA.
 Several candidates: the one closest to its day high. Target +5%, SL -2.5%, exit after 3 trading days.
-Backtest, one a day, daily candles 2017-2026 (today's F&O list, so old years are flattered): 438 calls,
-38% hit +5% first, 45% SL, avg +1.85% on the share; but 2025 +0.7% (20) and 2026 -0.2% (25). Paper test only.
+Backtest CORRECTED 30 Dec: a third of the old signals were stocks locked at the upper circuit (not buyable). Without
+circuit days and with turnover > 100 cr, one a day: 151 calls, 21% hit +5% first, avg +0.53% on the share;
+2025 +0.08% (17), 2026 -0.16% (20), a loss in options after time decay and cost. Paper test only, NOT proven.
 """
 from datetime import time as dtime
 
