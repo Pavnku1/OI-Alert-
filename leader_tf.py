@@ -150,10 +150,10 @@ def run(now, st, msgs, dhan=None):
         res = daily_break(s_["up"], today)
         if res is not None:
             hits, risk = res
-            s_.setdefault("done", []).append("daily")
             book = load("swing.json", {"open": [], "closed": []})
             hits = [h for h in hits if not any(x["sym"] == h[1] and x.get("source") == "leader daily" for x in book["open"])]
-            if hits:
+            if hits:                                        # no hit: every scan till 15:29 looks again (ETERNAL, 31 Dec)
+                s_.setdefault("done", []).append("daily")
                 _, s, px, vx = hits[0]
                 card = call_card("CE", f"{s} (LEADER DAILY · TEST, {exp})", px, px * 0.95,
                                       px * 1.15, None, f"Leader share, 55 din ka high toda, volume {vx:.1f}x · bada target · "
@@ -180,7 +180,8 @@ def run(now, st, msgs, dhan=None):
             continue                                        # NIFTY candle not there yet: the next scan tries again
         risk = ce and nifty_side(nd, tf, end) < 0            # CALL with NIFTY down: sent with a warning
         if (not ce and nifty_side(nd, tf, end) > 0) or (risk and "CE risk" in s_.get("called", [])):
-            s_.setdefault("done", []).append(slot)
+            if slot != "4b":
+                s_.setdefault("done", []).append(slot)
             print(f"leader_tf {slot}: NIFTY not on the {side} side, or risky call already sent")
             continue
         names = s_["up"] if ce else s_["dn"]
@@ -188,7 +189,8 @@ def run(now, st, msgs, dhan=None):
         if len(data) < 0.8 * len(names):
             print(f"leader_tf {slot}: only {len(data)}/{len(names)} loaded, will retry")
             continue
-        s_.setdefault("done", []).append(slot)
+        if slot != "4b":                                    # 4b's candle is still running: look again till a call is made
+            s_.setdefault("done", []).append(slot)
         hits = []
         for s in names:                                     # strongest / weakest first
             try:
@@ -205,6 +207,8 @@ def run(now, st, msgs, dhan=None):
         if not hits:
             continue
         s, px = hits[0]
+        if slot not in s_.setdefault("done", []):
+            s_["done"].append(slot)
         s_.setdefault("called", []).append("CE risk" if risk else side)   # a risky call does not block a normal one later
         g = 1 if ce else -1
         sl, tg = px * (1 - g * SL / 100), px * (1 + g * TGT / 100)
