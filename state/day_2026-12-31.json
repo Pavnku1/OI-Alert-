@@ -108,9 +108,6 @@
    }
   },
   "skip": [
-   "12:35 SENSEX CE 81500.0: VWAP ulta (81543 vs 81627)",
-   "12:35 SENSEX PE 81700.0: jagah kam (room 41, risk 259)",
-   "12:35 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
    "12:40 NIFTY PE 25100.0: writers +26% (baaki +13%)",
    "12:40 SENSEX PE 81700.0: jagah kam (room 3, risk 297)",
    "12:40 MIDCPNIFTY CE 14000.0: writers +9% (baaki -1%)",
@@ -167,13 +164,16 @@
    "14:20 SENSEX PE 82000.0: VWAP ulta (81815 vs 81688)",
    "14:20 MIDCPNIFTY CE 14000.0: late (143 door)",
    "14:25 SENSEX PE 82000.0: VWAP ulta (81810 vs 81690)",
-   "14:25 MIDCPNIFTY CE 14000.0: late (145 door)"
+   "14:25 MIDCPNIFTY CE 14000.0: late (145 door)",
+   "14:30 NIFTY PE 25200.0: VWAP ulta (25185 vs 25154)",
+   "14:30 SENSEX PE 82000.0: VWAP ulta (81915 vs 81694)",
+   "14:30 MIDCPNIFTY CE 14000.0: late (137 door)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 28,
-  "stk_slot": "13:00:00"
+  "idx_slot": 29,
+  "stk_slot": "14:30:00"
  },
  "btst": {},
  "swing": {},
@@ -549,7 +549,13 @@
    "APARINDS|PE|1400",
    "MCX|PE|1400",
    "INDUSTOWER|PE|1400",
-   "TATAELXSI|CE|1400"
+   "TATAELXSI|CE|1400",
+   "JSWSTEEL|CE|1415",
+   "POWERGRID|CE|1415",
+   "TATASTEEL|PE|1415",
+   "NTPC|CE|1415",
+   "INDIGO|PE|1415",
+   "SAIL|PE|1415"
   ],
   "n": 0,
   "by": {
