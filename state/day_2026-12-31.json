@@ -52,7 +52,8 @@
    "FINNIFTY": {
     "CE28500.0": 10020,
     "PE28500.0": 12120,
-    "CE28000.0": 4500
+    "CE28000.0": 4500,
+    "PE28000.0": 4980
    },
    "MIDCPNIFTY": {
     "CE14000.0": 180960,
@@ -87,8 +88,6 @@
    }
   },
   "skip": [
-   "11:20 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
-   "11:25 MIDCPNIFTY CE 14000.0: writers +7% (baaki -0%)",
    "11:30 NIFTY PE 25100.0: writers +34% (baaki +14%)",
    "11:30 SENSEX PE 81700.0: jagah kam (room 148, risk 152)",
    "11:30 MIDCPNIFTY CE 14000.0: VWAP ulta (14031 vs 14045)",
@@ -146,7 +145,9 @@
    "12:45 MIDCPNIFTY PE 14100.0: VWAP ulta (14078 vs 14037)",
    "12:50 SENSEX PE 81700.0: jagah kam (room 5, risk 295)",
    "12:50 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
-   "12:50 MIDCPNIFTY PE 14100.0: VWAP ulta (14083 vs 14025)"
+   "12:50 MIDCPNIFTY PE 14100.0: VWAP ulta (14083 vs 14025)",
+   "12:55 SENSEX PE 81700.0: jagah kam (room 31, risk 269)",
+   "12:55 MIDCPNIFTY CE 14000.0: writers +6% (baaki -1%)"
   ],
   "pending": []
  },
