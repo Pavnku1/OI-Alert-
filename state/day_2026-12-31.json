@@ -115,7 +115,10 @@
    "10:35 NIFTY PE 25100.0: writers +18% (baaki +11%)",
    "10:35 MIDCPNIFTY PE 14100.0: late (54 door)",
    "10:40 NIFTY PE 25100.0: writers +22% (baaki +11%)",
-   "10:40 MIDCPNIFTY CE 14000.0: late (48 door)"
+   "10:40 MIDCPNIFTY CE 14000.0: late (48 door)",
+   "10:45 NIFTY PE 25100.0: VWAP ulta (25083 vs 25075)",
+   "10:45 SENSEX PE 81700.0: jagah kam (room 140, risk 160)",
+   "10:45 MIDCPNIFTY CE 14000.0: late (45 door)"
   ],
   "pending": []
  },
@@ -259,7 +262,17 @@
    "BANDHANBNK|CE|1015",
    "TORNTPHARM|PE|1015",
    "APOLLOHOSP|PE|1015",
-   "LICHSGFIN|CE|1015"
+   "LICHSGFIN|CE|1015",
+   "BANKBARODA|PE|1030",
+   "TDPOWERSYS|PE|1030",
+   "KFINTECH|PE|1030",
+   "ICICIBANK|PE|1030",
+   "NHPC|PE|1030",
+   "PNB|PE|1030",
+   "CANBK|PE|1030",
+   "SBIN|PE|1030",
+   "PIIND|CE|1030",
+   "UNITDSPR|PE|1030"
   ],
   "n": 0,
   "by": {},
