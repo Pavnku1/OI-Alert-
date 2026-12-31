@@ -108,12 +108,15 @@
    "10:20 MIDCPNIFTY PE 14100.0: VWAP ulta (14076 vs 14031)",
    "10:25 NIFTY PE 25150.0: VWAP ulta (25114 vs 25099)",
    "10:25 MIDCPNIFTY CE 14000.0: late (81 door)",
-   "10:25 MIDCPNIFTY PE 14100.0: VWAP ulta (14081 vs 14052)"
+   "10:25 MIDCPNIFTY PE 14100.0: VWAP ulta (14081 vs 14052)",
+   "10:30 NIFTY PE 25150.0: VWAP ulta (25102 vs 25088)",
+   "10:30 MIDCPNIFTY CE 14000.0: late (67 door)",
+   "10:30 MIDCPNIFTY PE 14100.0: VWAP ulta (14067 vs 14034)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 20,
+  "idx_slot": 21,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -242,7 +245,17 @@
    "DIVISLAB|PE|1000",
    "ITC|CE|1000",
    "CUPID|PE|1000",
-   "GMRAIRPORT|CE|1000"
+   "GMRAIRPORT|CE|1000",
+   "PREMIERENE|PE|1015",
+   "BIOCON|PE|1015",
+   "TATACONSUM|CE|1015",
+   "JUBLFOOD|CE|1015",
+   "MARICO|CE|1015",
+   "HCLTECH|CE|1015",
+   "BANDHANBNK|CE|1015",
+   "TORNTPHARM|PE|1015",
+   "APOLLOHOSP|PE|1015",
+   "LICHSGFIN|CE|1015"
   ],
   "n": 0,
   "by": {},
