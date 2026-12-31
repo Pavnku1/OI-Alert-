@@ -129,7 +129,8 @@
    "11:00 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
    "11:05 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
    "11:10 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
-   "11:10 MIDCPNIFTY PE 14100.0: VWAP ulta (14067 vs 14039)"
+   "11:10 MIDCPNIFTY PE 14100.0: VWAP ulta (14067 vs 14039)",
+   "11:15 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)"
   ],
   "pending": []
  },
@@ -294,7 +295,16 @@
    "SIEMENS|PE|1045",
    "SBILIFE|CE|1045",
    "HINDUNILVR|CE|1045",
-   "PAYTM|PE|1045"
+   "PAYTM|PE|1045",
+   "HEROMOTOCO|CE|1100",
+   "BAJFINANCE|PE|1100",
+   "TCS|CE|1100",
+   "FEDERALBNK|CE|1100",
+   "NHPC|CE|1100",
+   "TRENT|CE|1100",
+   "NESTLEIND|CE|1100",
+   "NAUKRI|CE|1100",
+   "FORTIS|CE|1100"
   ],
   "n": 0,
   "by": {},
