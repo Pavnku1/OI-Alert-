@@ -30,6 +30,7 @@ def fut(d, now):
     c = [x[:7] for x in (j.get("candles") or []) if len(x) >= 7]
     x = pd.DataFrame(c, columns=["t", "o", "h", "l", "c", "v", "oi"])
     x["t"] = pd.to_datetime(x.t, unit="s", utc=True).dt.tz_convert(IST).dt.tz_localize(None)
+    x = x.drop_duplicates("t", keep="last").sort_values("t")
     end = now.replace(tzinfo=None) - timedelta(minutes=5)
     return x[(x.t.dt.date == now.date()) & (x.t.dt.time < dtime(15, 30)) & (x.t <= end)].reset_index(drop=True)
 

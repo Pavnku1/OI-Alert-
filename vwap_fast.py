@@ -168,6 +168,7 @@ def text(name, e, basis, opt=""):
 def _candles(j):
     x = pd.DataFrame([r[:7] for r in (j.get("candles") or []) if len(r) >= 7], columns=["t", "o", "h", "l", "c", "v", "oi"])
     x["t"] = pd.to_datetime(x.t, unit="s", utc=True).dt.tz_convert(IST).dt.tz_localize(None)
+    x = x.drop_duplicates("t", keep="last").sort_values("t")                     # FYERS sometimes returns the day twice
     return x[(x.t.dt.time >= dtime(9, 15)) & (x.t.dt.time < dtime(15, 30))].reset_index(drop=True)
 
 

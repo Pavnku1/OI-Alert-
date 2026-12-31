@@ -1,6 +1,6 @@
 """FYERS data adapter that looks like the old Dhan object (same .ok / ._post / .eq_id / .chain / ._clean),
 so the rest of the bot works unchanged. Free FYERS Standard plan limits: 5/s, 50/min, 5,000/day -> we wait
-1.3 s between calls (<= 46/min).
+1.42 s between calls (<= 42/min).
 
 Dhan-style calls it understands:
   _post("/optionchain/expirylist", {"UnderlyingScrip": id, "UnderlyingSeg": seg}) -> ["YYYY-MM-DD", ...]
