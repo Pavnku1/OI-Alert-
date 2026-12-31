@@ -6,7 +6,7 @@
    "entry": 4240.1,
    "stop": 4028.1,
    "target": 4664.11,
-   "days": 8,
+   "days": 9,
    "level": 4211.0,
    "retest_alert": "2026-12-29",
    "confirm_sent": "2026-12-29"
@@ -20,7 +20,7 @@
    "level": 1264.5,
    "window": 24,
    "source": "chart breakout list",
-   "days": 3
+   "days": 4
   },
   {
    "sym": "BANKINDIA",
@@ -32,7 +32,7 @@
    "level": 158.86,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "CAMS",
@@ -44,7 +44,7 @@
    "level": 709.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "DMART",
@@ -56,7 +56,7 @@
    "level": 3427.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "HINDALCO",
@@ -68,7 +68,7 @@
    "level": 915.05,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "ITC",
@@ -80,7 +80,7 @@
    "level": 296.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "LICI",
@@ -92,7 +92,7 @@
    "level": 401.2,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "APARINDS",
@@ -104,7 +104,7 @@
    "level": 14734.0,
    "source": "pe top picks",
    "points": 4,
-   "days": 1,
+   "days": 2,
    "be": true
   },
   {
@@ -117,7 +117,7 @@
    "level": 1821.8,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "GRASIM",
@@ -129,7 +129,7 @@
    "level": 3096.3,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "M&M",
@@ -141,7 +141,7 @@
    "level": 3440.2,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "SONACOMS",
@@ -151,7 +151,8 @@
    "target": 1129.09,
    "level": 1026.45,
    "source": "top picks (nifty neeche)",
-   "points": 2
+   "points": 2,
+   "days": 1
   },
   {
    "sym": "COFORGE",
@@ -161,7 +162,8 @@
    "target": 2529.01,
    "level": 2299.1,
    "source": "top picks (nifty neeche)",
-   "points": 1
+   "points": 1,
+   "days": 1
   },
   {
    "sym": "GLENMARK",
@@ -172,7 +174,8 @@
    "level": 3348.1,
    "source": "top picks (nifty neeche)",
    "points": 1,
-   "retest_alert": "2026-12-31"
+   "retest_alert": "2026-12-31",
+   "days": 1
   },
   {
    "sym": "MOTHERSON",
@@ -183,7 +186,8 @@
    "target": 148.37,
    "level": 164.86,
    "source": "pe top picks",
-   "points": 4
+   "points": 4,
+   "days": 1
   },
   {
    "sym": "AXISBANK",
@@ -194,7 +198,8 @@
    "target": 1250.64,
    "level": 1389.6,
    "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "BEL",
@@ -205,7 +210,8 @@
    "target": 356.72,
    "level": 396.35,
    "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "DLF",
@@ -216,33 +222,8 @@
    "target": 699.12,
    "level": 776.8,
    "source": "pe top picks",
-   "points": 3
-  },
-  {
-   "sym": "KAYNES",
-   "side": "PE",
-   "date": "2026-12-30",
-   "entry": 2330.6,
-   "stop": 2400.52,
-   "target": 2260.68,
-   "level": 2330.6,
-   "source": "positional red",
-   "max_days": 3,
-   "volx": 6.7,
-   "chg": -9.98
-  },
-  {
-   "sym": "PATANJALI",
-   "side": "PE",
-   "date": "2026-12-30",
-   "entry": 229.5,
-   "stop": 236.39,
-   "target": 222.61,
-   "level": 229.5,
-   "source": "positional red",
-   "max_days": 3,
-   "volx": 6.33,
-   "chg": -21.95
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "GVT&D",
@@ -255,20 +236,8 @@
    "source": "positional red",
    "max_days": 3,
    "volx": 4.23,
-   "chg": -4.15
-  },
-  {
-   "sym": "SAIL",
-   "side": "PE",
-   "date": "2026-12-30",
-   "entry": 141.14,
-   "stop": 145.37,
-   "target": 136.91,
-   "level": 141.14,
-   "source": "positional red",
-   "max_days": 3,
-   "volx": 3.22,
-   "chg": -5.34
+   "chg": -4.15,
+   "days": 1
   },
   {
    "sym": "KEI",
@@ -283,6 +252,50 @@
    "volx": 13.38,
    "m5": 4.3,
    "nifty4h": 0.31
+  },
+  {
+   "sym": "HDFCBANK",
+   "side": "PE",
+   "date": "2026-12-31",
+   "entry": 845.55,
+   "stop": 887.83,
+   "target": 760.99,
+   "level": 845.55,
+   "source": "pe top picks",
+   "points": 4
+  },
+  {
+   "sym": "BDL",
+   "side": "PE",
+   "date": "2026-12-31",
+   "entry": 1067.0,
+   "stop": 1120.35,
+   "target": 960.3,
+   "level": 1067.0,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "NESTLEIND",
+   "side": "PE",
+   "date": "2026-12-31",
+   "entry": 1290.2,
+   "stop": 1354.71,
+   "target": 1161.18,
+   "level": 1290.2,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "NHPC",
+   "side": "PE",
+   "date": "2026-12-31",
+   "entry": 77.21,
+   "stop": 81.07,
+   "target": 69.49,
+   "level": 77.21,
+   "source": "pe top picks",
+   "points": 3
   }
  ],
  "closed": [
@@ -361,6 +374,51 @@
    "level": 1195.3,
    "source": "pe top picks",
    "points": 3,
+   "days": 1,
+   "result": "stop"
+  },
+  {
+   "sym": "KAYNES",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 2330.6,
+   "stop": 2400.52,
+   "target": 2260.68,
+   "level": 2330.6,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 6.7,
+   "chg": -9.98,
+   "days": 1,
+   "result": "stop"
+  },
+  {
+   "sym": "PATANJALI",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 229.5,
+   "stop": 236.39,
+   "target": 222.61,
+   "level": 229.5,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 6.33,
+   "chg": -21.95,
+   "days": 1,
+   "result": "stop"
+  },
+  {
+   "sym": "SAIL",
+   "side": "PE",
+   "date": "2026-12-30",
+   "entry": 141.14,
+   "stop": 145.37,
+   "target": 136.91,
+   "level": 141.14,
+   "source": "positional red",
+   "max_days": 3,
+   "volx": 3.22,
+   "chg": -5.34,
    "days": 1,
    "result": "stop"
   }
