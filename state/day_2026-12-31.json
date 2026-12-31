@@ -75,7 +75,8 @@
     "PE81500.0": 98175,
     "PE82000.0": 145350,
     "PE82500.0": 86625,
-    "PE83000.0": 88325
+    "PE83000.0": 88325,
+    "PE81700.0": 82200
    }
   },
   "skip": [
@@ -84,7 +85,9 @@
    "09:40 MIDCPNIFTY CE 14000.0: jagah kam (room 51, risk 67)",
    "09:45 MIDCPNIFTY CE 14000.0: writers +5% (baaki -0%)",
    "09:50 NIFTY PE 25100.0: VWAP ulta (25078 vs 25071)",
-   "09:50 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)"
+   "09:50 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
+   "09:55 SENSEX PE 81700.0: jagah kam (room 88, risk 212)",
+   "09:55 MIDCPNIFTY CE 14000.0: late (63 door)"
   ],
   "pending": []
  },
