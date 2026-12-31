@@ -106,9 +106,6 @@
    }
   },
   "skip": [
-   "11:45 NIFTY PE 25100.0: writers +30% (baaki +13%)",
-   "11:45 SENSEX PE 81700.0: jagah kam (room 26, risk 274)",
-   "11:45 MIDCPNIFTY CE 14000.0: writers +7% (baaki -0%)",
    "11:50 NIFTY PE 25100.0: writers +29% (baaki +13%)",
    "11:50 SENSEX PE 81700.0: jagah kam (room 23, risk 277)",
    "11:50 MIDCPNIFTY CE 14000.0: VWAP ulta (14035 vs 14036)",
@@ -165,22 +162,12 @@
    "13:25 SENSEX CE 82000.0: writers +25% (baaki +16%)",
    "13:25 MIDCPNIFTY CE 14000.0: late (136 door)",
    "13:30 NIFTY PE 25200.0: VWAP ulta (25182 vs 25126)",
-   "13:30 MIDCPNIFTY CE 14000.0: late (129 door)"
+   "13:30 MIDCPNIFTY CE 14000.0: late (129 door)",
+   "13:35 NIFTY PE 25200.0: VWAP ulta (25144 vs 25113)",
+   "13:35 SENSEX CE 82000.0: writers +32% (baaki +20%)",
+   "13:35 MIDCPNIFTY CE 14000.0: late (110 door)"
   ],
-  "pending": [
-   {
-    "name": "NIFTY",
-    "side": "CE",
-    "strike": 25200,
-    "time": "2026-12-31 13:15:00",
-    "entry": 25234.75,
-    "stop": 25170.0,
-    "t1": 25267.38,
-    "next": 25300.0,
-    "expiry": "2027-01-05",
-    "oi_txt": "25,200 CE (89.2L, live)"
-   }
-  ]
+  "pending": []
  },
  "score": {
   "idx_slot": 27,
