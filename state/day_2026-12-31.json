@@ -106,8 +106,6 @@
    }
   },
   "skip": [
-   "11:40 MIDCPNIFTY CE 14000.0: VWAP ulta (14031 vs 14040)",
-   "11:40 MIDCPNIFTY PE 14100.0: late (69 door)",
    "11:45 NIFTY PE 25100.0: writers +30% (baaki +13%)",
    "11:45 SENSEX PE 81700.0: jagah kam (room 26, risk 274)",
    "11:45 MIDCPNIFTY CE 14000.0: writers +7% (baaki -0%)",
@@ -165,7 +163,9 @@
    "13:15 MIDCPNIFTY CE 14000.0: late (127 door)",
    "13:20 MIDCPNIFTY CE 14000.0: late (134 door)",
    "13:25 SENSEX CE 82000.0: writers +25% (baaki +16%)",
-   "13:25 MIDCPNIFTY CE 14000.0: late (136 door)"
+   "13:25 MIDCPNIFTY CE 14000.0: late (136 door)",
+   "13:30 NIFTY PE 25200.0: VWAP ulta (25182 vs 25126)",
+   "13:30 MIDCPNIFTY CE 14000.0: late (129 door)"
   ],
   "pending": [
    {
@@ -183,7 +183,7 @@
   ]
  },
  "score": {
-  "idx_slot": 26,
+  "idx_slot": 27,
   "stk_slot": "13:00:00"
  },
  "btst": {},
@@ -522,7 +522,20 @@
    "TATAELXSI|CE|1300",
    "UNOMINDA|CE|1300",
    "AUROPHARMA|CE|1300",
-   "ALKEM|CE|1300"
+   "ALKEM|CE|1300",
+   "COFORGE|CE|1315",
+   "BIOCON|CE|1315",
+   "CUPID|CE|1315",
+   "NATIONALUM|PE|1315",
+   "GODREJPROP|CE|1315",
+   "JUBLFOOD|PE|1315",
+   "DIVISLAB|CE|1315",
+   "PERSISTENT|CE|1315",
+   "GODREJCP|PE|1315",
+   "HBLENGINE|CE|1315",
+   "POLICYBZR|CE|1315",
+   "PRESTIGE|CE|1315",
+   "SUPREMEIND|CE|1315"
   ],
   "n": 0,
   "by": {
@@ -533,5 +546,9 @@
    "ICICIBANK|CE"
   ],
   "n5": 1
+ },
+ "bnoi": {
+  "sent": [],
+  "trades": []
  }
 }
