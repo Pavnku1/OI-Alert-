@@ -155,8 +155,8 @@ def run(now, st, msgs, dhan=None):
             if not t.get("be") and l <= t["entry"] * 0.95:
                 t["be"], t["stop"] = True, t["entry"]
                 upd.append(f"✅ {t['sym']} PE — −5% aa gaya, SL ab entry {fmt(t['entry'])} pe")
-            if t["days"] >= t.get("max_days", 20):
-                upd.append(f"⏳ {t['sym']} PE — {t.get('max_days', 20)} din pure, bahar niklo ({fmt(c)})")
+            if t["days"] >= t.get("max_days", 20) or str(today) >= (t.get("last") or "9999"):
+                upd.append(f"⏳ {t['sym']} PE — {t['days']} din pure, bahar niklo ({fmt(c)})")
                 book["closed"].append(dict(t, result="time")); continue
             keep.append(t); continue
         if h >= t["target"]:
@@ -169,8 +169,8 @@ def run(now, st, msgs, dhan=None):
         if not t.get("be") and not t.get("nobe") and h >= t["entry"] * 1.05:
             t["be"], t["stop"] = True, t["entry"]
             upd.append(f"🔒 {t['sym']} — +5% chhua: ab SL = entry {fmt(t['entry'])} (no-loss trade)")
-        if t["days"] >= t.get("max_days", 60):
-            upd.append(f"⏰ {t['sym']} — {t.get('max_days', 60)} din poore, {fmt(c)} pe bahar ({(c/t['entry']-1)*100:+.1f}%)")
+        if t["days"] >= t.get("max_days", 60) or str(today) >= (t.get("last") or "9999"):
+            upd.append(f"⏰ {t['sym']} — {t['days']} din poore, {fmt(c)} pe bahar ({(c/t['entry']-1)*100:+.1f}%)")
             book["closed"].append(dict(t, result="time")); continue
         keep.append(t)
     book["open"] = keep

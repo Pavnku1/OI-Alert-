@@ -8,6 +8,9 @@ PUT: 1-hour chart, at most 1 a day, candles closing 11:15 to 3:15. Share in the 
 DAILY CALL: at most 1 a day after 3:15. Leader share above its 55-day high (first day), NIFTY above its daily 20-EMA.
   Target 15%, SL 5%, out after 20 trading days. 2018-2026: 1,217 signals, 44% up, 21% hit 15%, avg +1.74% on the share
   (any leader on any day: +1.08%). The most traded share first when there are several (easier option fills; +1.90%).
+EXPIRY (31 Dec, Pavan): everything is reckoned on the CURRENT series, never next month's. A trade ends the day before
+  that expiry at the latest. DAILY rule, NIFTY up, by trading days left: 11+ days +1.63% (663), 1-10 days about +0.4%
+  (554; 6-10 days: option estimate negative), so a short-time note is added to the card when 10 or fewer are left.
 NIFTY BELOW ITS AVERAGE (31 Dec, Pavan ok): both CALL rules still send, marked RISK, and are saved with "risk": True so
   they can be reviewed apart. Backtest there is weak: DAILY 316 signals 35% up, avg 0.0%; 4H 102 signals 39% up, -0.03%.
 Best of about 200 combinations looked at, so live results may well be lower.
@@ -29,6 +32,20 @@ def risk_card(card):
     """The warning goes right under the first line of the call."""
     a, b = card.split("\n", 1)
     return f"{a}\n{RISK}\n{b}"
+
+
+MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+
+
+def series(exps, today):
+    """(label, trading days left, last day to hold) of the running series. With 1 day or less left: the one after it."""
+    ds = [date.fromisoformat(x) for x in exps]
+    left = lambda e: int(np.busday_count(today, e))
+    e = next((x for x in ds if left(x) > 1), None)
+    if e is None:
+        return "is mahine ki expiry", 99, None
+    last = np.busday_offset(e, -1, roll="backward").astype(object)
+    return f"{MON[e.month - 1]} expiry, {e.day} {MON[e.month - 1].title()}", left(e), str(last)
 
 
 def groups(daily, today):
@@ -124,7 +141,10 @@ def run(now, st, msgs):
         if len(daily) < 0.8 * len(univ):
             return                                          # data incomplete: the next scan tries again
         s_["up"], s_["dn"] = groups(daily, today)
+        s_["exp"] = sorted({str(x)[:10] for x in bh[bh.FinInstrmTp == "STO"].XpryDt.dropna()})
         print(f"leader_tf: {len(daily)} daily, leaders {s_['up']}, weak {s_['dn']}")
+    exp, dleft, last = series(s_.get("exp", []), today)
+    late = f"\n⏳ Expiry mein sirf {dleft} din, option mein time kam" if dleft <= 10 else ""
     if day_due:
         res = daily_break(s_["up"], today)
         if res is not None:
@@ -134,13 +154,13 @@ def run(now, st, msgs):
             hits = [h for h in hits if not any(x["sym"] == h[1] and x.get("source") == "leader daily" for x in book["open"])]
             if hits:
                 _, s, px, vx = hits[0]
-                card = call_card("CE", f"{s} (LEADER DAILY · TEST, 20 din tak, next month expiry)", px, px * 0.95,
+                card = call_card("CE", f"{s} (LEADER DAILY · TEST, {exp})", px, px * 0.95,
                                       px * 1.15, None, f"Leader share, 55 din ka high toda, volume {vx:.1f}x · bada target · "
-                                      "20 din baad bahar", f"{s} share")
+                                      f"{'expiry se 1 din pehle' if dleft <= 20 else '20 din baad'} bahar{late}", f"{s} share")
                 msgs.append(risk_card(card) if risk else card)
                 book["open"].append({"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(px * 0.95, 2),
                                      "target": round(px * 1.15, 2), "level": round(px, 2), "source": "leader daily",
-                                     "max_days": 20, "nobe": True, **({"risk": True} if risk else {})})
+                                     "max_days": 20, "last": last, "dte": dleft, "nobe": True, **({"risk": True} if risk else {})})
                 save("swing.json", book)
     if not due:
         return
@@ -186,11 +206,11 @@ def run(now, st, msgs):
         g = 1 if ce else -1
         sl, tg = px * (1 - g * SL / 100), px * (1 + g * TGT / 100)
         why = "Leader share, 4H Supertrend green hua" if ce else "Kamzor share, 1H MACD neeche cross hua"
-        card = call_card(side, f"{s} ({'LEADER 4H' if ce else 'KAMZOR 1H'} · TEST, 2-3 din, next month expiry)", px, sl,
-                              tg, None, f"{why} · 3 din baad bahar", f"{s} share")
+        card = call_card(side, f"{s} ({'LEADER 4H' if ce else 'KAMZOR 1H'} · TEST, 2-3 din, {exp})", px, sl,
+                              tg, None, f"{why} · {'expiry se 1 din pehle' if dleft <= 3 else '3 din baad'} bahar{late}", f"{s} share")
         msgs.append(risk_card(card) if risk else card)
         e = {"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(sl, 2), "target": round(tg, 2),
-             "level": round(px, 2), "source": "leader 4h" if ce else "weak 1h", "max_days": 3}
+             "level": round(px, 2), "source": "leader 4h" if ce else "weak 1h", "max_days": 3, "last": last, "dte": dleft}
         if not ce:
             e["side"] = "PE"
         if risk:
