@@ -106,9 +106,6 @@
    }
   },
   "skip": [
-   "11:50 MIDCPNIFTY CE 14000.0: VWAP ulta (14035 vs 14036)",
-   "11:50 MIDCPNIFTY PE 14100.0: late (65 door)",
-   "11:55 NIFTY PE 25100.0: writers +31% (baaki +13%)",
    "11:55 SENSEX PE 81700.0: jagah kam (room 30, risk 270)",
    "11:55 MIDCPNIFTY CE 14000.0: VWAP ulta (14032 vs 14034)",
    "11:55 MIDCPNIFTY PE 14100.0: late (68 door)",
@@ -165,7 +162,10 @@
    "13:35 SENSEX CE 82000.0: writers +32% (baaki +20%)",
    "13:35 MIDCPNIFTY CE 14000.0: late (110 door)",
    "13:40 NIFTY PE 25200.0: VWAP ulta (25147 vs 25122)",
-   "13:40 MIDCPNIFTY CE 14000.0: late (111 door)"
+   "13:40 MIDCPNIFTY CE 14000.0: late (111 door)",
+   "13:45 NIFTY PE 25200.0: VWAP ulta (25146 vs 25125)",
+   "13:45 SENSEX PE 82000.0: VWAP ulta (81924 vs 81673)",
+   "13:45 MIDCPNIFTY CE 14000.0: late (107 door)"
   ],
   "pending": []
  },
@@ -522,7 +522,12 @@
    "HBLENGINE|CE|1315",
    "POLICYBZR|CE|1315",
    "PRESTIGE|CE|1315",
-   "SUPREMEIND|CE|1315"
+   "SUPREMEIND|CE|1315",
+   "LODHA|CE|1330",
+   "TCS|PE|1330",
+   "TORNTPHARM|PE|1330",
+   "NTPC|PE|1330",
+   "PNB|CE|1330"
   ],
   "n": 0,
   "by": {
