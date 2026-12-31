@@ -123,12 +123,14 @@
    "10:50 MIDCPNIFTY CE 14000.0: writers +5% (baaki -1%)",
    "10:55 SENSEX PE 81700.0: jagah kam (room 61, risk 239)",
    "10:55 MIDCPNIFTY CE 14000.0: writers +5% (baaki -0%)",
-   "10:55 MIDCPNIFTY PE 14100.0: VWAP ulta (14066 vs 14034)"
+   "10:55 MIDCPNIFTY PE 14100.0: VWAP ulta (14066 vs 14034)",
+   "11:00 SENSEX PE 81700.0: jagah kam (room 129, risk 171)",
+   "11:00 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 21,
+  "idx_slot": 22,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -277,7 +279,18 @@
    "CANBK|PE|1030",
    "SBIN|PE|1030",
    "PIIND|CE|1030",
-   "UNITDSPR|PE|1030"
+   "UNITDSPR|PE|1030",
+   "AMBER|CE|1045",
+   "HCLTECH|PE|1045",
+   "FEDERALBNK|PE|1045",
+   "BAJAJFINSV|CE|1045",
+   "WAAREEENER|PE|1045",
+   "GVT&D|PE|1045",
+   "SYRMA|PE|1045",
+   "SIEMENS|PE|1045",
+   "SBILIFE|CE|1045",
+   "HINDUNILVR|CE|1045",
+   "PAYTM|PE|1045"
   ],
   "n": 0,
   "by": {},
