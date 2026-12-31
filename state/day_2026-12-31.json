@@ -108,10 +108,6 @@
    }
   },
   "skip": [
-   "12:25 NIFTY PE 25100.0: writers +25% (baaki +12%)",
-   "12:25 SENSEX PE 81700.0: jagah kam (room 27, risk 273)",
-   "12:25 MIDCPNIFTY PE 14100.0: late (60 door)",
-   "12:30 NIFTY PE 25100.0: writers +24% (baaki +12%)",
    "12:30 SENSEX CE 81500.0: VWAP ulta (81534 vs 81628)",
    "12:30 SENSEX PE 81700.0: jagah kam (room 32, risk 268)",
    "12:30 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
@@ -167,7 +163,11 @@
    "14:10 NIFTY PE 25200.0: VWAP ulta (25148 vs 25138)",
    "14:10 SENSEX PE 82000.0: VWAP ulta (81830 vs 81683)",
    "14:10 FINNIFTY CE 28000.0: VWAP ulta (28030 vs 28064)",
-   "14:10 MIDCPNIFTY CE 14000.0: late (112 door)"
+   "14:10 MIDCPNIFTY CE 14000.0: late (112 door)",
+   "14:15 NIFTY PE 25200.0: VWAP ulta (25175 vs 25133)",
+   "14:15 SENSEX PE 82000.0: VWAP ulta (81840 vs 81686)",
+   "14:15 FINNIFTY CE 28000.0: VWAP ulta (28052 vs 28086)",
+   "14:15 MIDCPNIFTY CE 14000.0: late (126 door)"
   ],
   "pending": []
  },
@@ -538,7 +538,17 @@
    "TATAELXSI|PE|1345",
    "HBLENGINE|PE|1345",
    "COLPAL|PE|1345",
-   "RADICO|PE|1345"
+   "RADICO|PE|1345",
+   "SBILIFE|PE|1400",
+   "GROWW|PE|1400",
+   "WIPRO|PE|1400",
+   "POWERGRID|PE|1400",
+   "TATAPOWER|PE|1400",
+   "JSWENERGY|PE|1400",
+   "APARINDS|PE|1400",
+   "MCX|PE|1400",
+   "INDUSTOWER|PE|1400",
+   "TATAELXSI|CE|1400"
   ],
   "n": 0,
   "by": {
