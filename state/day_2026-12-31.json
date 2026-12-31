@@ -231,14 +231,16 @@
    "1h13",
    "1h14",
    "daily",
-   "4b"
+   "4b",
+   "1h15"
   ]
  },
  "positional": {
   "sent": true
  },
  "pos4h": {
-  "0": true
+  "0": true,
+  "1": true
  },
  "v2": {
   "sent": [
