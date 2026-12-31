@@ -86,9 +86,6 @@
    }
   },
   "skip": [
-   "10:05 SENSEX PE 81700.0: jagah kam (room 129, risk 171)",
-   "10:05 MIDCPNIFTY CE 14000.0: late (52 door)",
-   "10:10 SENSEX PE 81700.0: jagah kam (room 123, risk 177)",
    "10:10 MIDCPNIFTY CE 14000.0: writers +5% (baaki -0%)",
    "10:10 MIDCPNIFTY PE 14100.0: VWAP ulta (14071 vs 14038)",
    "10:15 SENSEX PE 81700.0: jagah kam (room 77, risk 223)",
@@ -145,12 +142,15 @@
    "11:55 NIFTY PE 25100.0: writers +31% (baaki +13%)",
    "11:55 SENSEX PE 81700.0: jagah kam (room 30, risk 270)",
    "11:55 MIDCPNIFTY CE 14000.0: VWAP ulta (14032 vs 14034)",
-   "11:55 MIDCPNIFTY PE 14100.0: late (68 door)"
+   "11:55 MIDCPNIFTY PE 14100.0: late (68 door)",
+   "12:00 NIFTY PE 25100.0: writers +28% (baaki +13%)",
+   "12:00 SENSEX PE 81700.0: jagah kam (room 57, risk 243)",
+   "12:00 MIDCPNIFTY CE 14000.0: writers +8% (baaki +0%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 23,
+  "idx_slot": 24,
   "stk_slot": "11:30:00"
  },
  "btst": {},
@@ -387,7 +387,16 @@
    "IOC|PE|1130",
    "TIINDIA|CE|1130",
    "SUPREMEIND|PE|1130",
-   "LLOYDSME|CE|1130"
+   "LLOYDSME|CE|1130",
+   "ALKEM|PE|1145",
+   "SWIGGY|CE|1145",
+   "ADANIENSOL|CE|1145",
+   "INDUSINDBK|PE|1145",
+   "RBLBANK|PE|1145",
+   "BLUESTARCO|CE|1145",
+   "BHARTIARTL|CE|1145",
+   "SIEMENS|CE|1145",
+   "CROMPTON|CE|1145"
   ],
   "n": 0,
   "by": {},
