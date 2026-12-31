@@ -175,7 +175,8 @@
    "source": "top picks (nifty neeche)",
    "points": 1,
    "retest_alert": "2026-12-31",
-   "days": 1
+   "days": 1,
+   "confirm_sent": "2026-12-31"
   },
   {
    "sym": "MOTHERSON",
@@ -296,6 +297,27 @@
    "level": 77.21,
    "source": "pe top picks",
    "points": 3
+  },
+  {
+   "sym": "FORCEMOT",
+   "date": "2026-12-31",
+   "entry": 27135.0,
+   "stop": 25778.25,
+   "target": 31205.25,
+   "level": 27135.0,
+   "source": "leader daily",
+   "max_days": 20,
+   "last": "2027-01-22",
+   "dte": 17,
+   "nobe": true,
+   "opt": {
+    "k": 27000.0,
+    "exp": "2027-01-25",
+    "p0": 1340.05,
+    "src0": "live",
+    "lot": 30
+   },
+   "risk": true
   }
  ],
  "closed": [
