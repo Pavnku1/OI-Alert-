@@ -106,10 +106,6 @@
    }
   },
   "skip": [
-   "12:05 NIFTY PE 25100.0: writers +28% (baaki +13%)",
-   "12:05 SENSEX PE 81700.0: jagah kam (room 69, risk 231)",
-   "12:05 MIDCPNIFTY CE 14000.0: writers +8% (baaki -0%)",
-   "12:10 NIFTY PE 25100.0: writers +29% (baaki +13%)",
    "12:10 SENSEX PE 81700.0: jagah kam (room 88, risk 212)",
    "12:10 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
    "12:15 NIFTY PE 25100.0: writers +29% (baaki +13%)",
@@ -165,12 +161,16 @@
    "13:55 NIFTY PE 25200.0: VWAP ulta (25158 vs 25140)",
    "13:55 SENSEX PE 82000.0: VWAP ulta (81814 vs 81676)",
    "13:55 FINNIFTY CE 28000.0: VWAP ulta (28047 vs 28081)",
-   "13:55 MIDCPNIFTY CE 14000.0: late (114 door)"
+   "13:55 MIDCPNIFTY CE 14000.0: late (114 door)",
+   "14:00 NIFTY PE 25200.0: VWAP ulta (25158 vs 25141)",
+   "14:00 SENSEX PE 82000.0: VWAP ulta (81803 vs 81678)",
+   "14:00 FINNIFTY CE 28000.0: VWAP ulta (28047 vs 28081)",
+   "14:00 MIDCPNIFTY CE 14000.0: late (122 door)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 27,
+  "idx_slot": 28,
   "stk_slot": "13:00:00"
  },
  "btst": {},
@@ -527,7 +527,16 @@
    "TCS|PE|1330",
    "TORNTPHARM|PE|1330",
    "NTPC|PE|1330",
-   "PNB|CE|1330"
+   "PNB|CE|1330",
+   "ZYDUSLIFE|CE|1345",
+   "TORNTPHARM|CE|1345",
+   "CONCOR|PE|1345",
+   "TITAN|CE|1345",
+   "TVSMOTOR|CE|1345",
+   "TATAELXSI|PE|1345",
+   "HBLENGINE|PE|1345",
+   "COLPAL|PE|1345",
+   "RADICO|PE|1345"
   ],
   "n": 0,
   "by": {
