@@ -22,6 +22,7 @@ import pandas as pd
 
 from common import bhavcopy, call_card, candles, load, save
 from stock_v2 import _supertrend
+import opt_pick
 
 TGT, SL, MIN_CR = 4.0, 2.0, 100
 Q = 0.15
@@ -43,9 +44,9 @@ def series(exps, today):
     left = lambda e: int(np.busday_count(today, e))
     e = next((x for x in ds if left(x) > 1), None)
     if e is None:
-        return "is mahine ki expiry", 99, None
+        return "is mahine ki expiry", 99, None, None
     last = np.busday_offset(e, -1, roll="backward").astype(object)
-    return f"{MON[e.month - 1]} expiry, {e.day} {MON[e.month - 1].title()}", left(e), str(last)
+    return f"{MON[e.month - 1]} expiry, {e.day} {MON[e.month - 1].title()}", left(e), str(last), str(e)
 
 
 def groups(daily, today):
@@ -127,7 +128,7 @@ def slots(t):
     return out
 
 
-def run(now, st, msgs):
+def run(now, st, msgs, dhan=None):
     s_ = st.setdefault("ltf", {})
     day_due = dtime(15, 15) <= now.time() <= dtime(15, 29) and "daily" not in s_.get("done", [])
     due = [x for x in slots(now.time()) if x[1] not in s_.get("done", []) and x[0] not in s_.get("called", [])]
@@ -143,7 +144,7 @@ def run(now, st, msgs):
         s_["up"], s_["dn"] = groups(daily, today)
         s_["exp"] = sorted({str(x)[:10] for x in bh[bh.FinInstrmTp == "STO"].XpryDt.dropna()})
         print(f"leader_tf: {len(daily)} daily, leaders {s_['up']}, weak {s_['dn']}")
-    exp, dleft, last = series(s_.get("exp", []), today)
+    exp, dleft, last, eiso = series(s_.get("exp", []), today)
     late = f"\n⏳ Expiry mein sirf {dleft} din, option mein time kam" if dleft <= 10 else ""
     if day_due:
         res = daily_break(s_["up"], today)
@@ -157,10 +158,12 @@ def run(now, st, msgs):
                 card = call_card("CE", f"{s} (LEADER DAILY · TEST, {exp})", px, px * 0.95,
                                       px * 1.15, None, f"Leader share, 55 din ka high toda, volume {vx:.1f}x · bada target · "
                                       f"{'expiry se 1 din pehle' if dleft <= 20 else '20 din baad'} bahar{late}", f"{s} share")
+                otxt, orec = opt_pick.pick(dhan, s, "CE", px, eiso, dleft, today) if eiso else ("", None)
+                card += otxt
                 msgs.append(risk_card(card) if risk else card)
                 book["open"].append({"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(px * 0.95, 2),
                                      "target": round(px * 1.15, 2), "level": round(px, 2), "source": "leader daily",
-                                     "max_days": 20, "last": last, "dte": dleft, "nobe": True, **({"risk": True} if risk else {})})
+                                     "max_days": 20, "last": last, "dte": dleft, "nobe": True, "opt": orec, **({"risk": True} if risk else {})})
                 save("swing.json", book)
     if not due:
         return
@@ -208,9 +211,11 @@ def run(now, st, msgs):
         why = "Leader share, 4H Supertrend green hua" if ce else "Kamzor share, 1H MACD neeche cross hua"
         card = call_card(side, f"{s} ({'LEADER 4H' if ce else 'KAMZOR 1H'} · TEST, 2-3 din, {exp})", px, sl,
                               tg, None, f"{why} · {'expiry se 1 din pehle' if dleft <= 3 else '3 din baad'} bahar{late}", f"{s} share")
+        otxt, orec = opt_pick.pick(dhan, s, side, px, eiso, dleft, today) if eiso else ("", None)
+        card += otxt
         msgs.append(risk_card(card) if risk else card)
         e = {"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(sl, 2), "target": round(tg, 2),
-             "level": round(px, 2), "source": "leader 4h" if ce else "weak 1h", "max_days": 3, "last": last, "dte": dleft}
+             "level": round(px, 2), "source": "leader 4h" if ce else "weak 1h", "max_days": 3, "last": last, "dte": dleft, "opt": orec}
         if not ce:
             e["side"] = "PE"
         if risk:

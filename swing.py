@@ -137,6 +137,7 @@ def run(now, st, msgs, dhan=None):
     loud = {(t["sym"], t.get("side", "CE")) for t in book["open"]
             if not MUTE_STOCK or t.get("source") in ("leader 4h", "weak 1h", "leader daily") or t["date"] <= "2026-12-30"}
     upd, keep = [], []
+    n_closed = len(book["closed"])
     for t in book["open"]:
         if t["sym"] not in px:
             keep.append(t); continue
@@ -173,6 +174,14 @@ def run(now, st, msgs, dhan=None):
             upd.append(f"⏰ {t['sym']} — {t['days']} din poore, {fmt(c)} pe bahar ({(c/t['entry']-1)*100:+.1f}%)")
             book["closed"].append(dict(t, result="time")); continue
         keep.append(t)
+    import opt_pick
+    for t in book["closed"][n_closed:]:                 # option premium at the exit, next to the share result
+        x_ = opt_pick.close(dhan, t)
+        nm = f" {t['sym']}{' PE' if t.get('side') == 'PE' else ''} — "
+        for i, u in enumerate(upd):
+            if x_ and nm in u and u[0] in "🎯🛑⏳⏰" and "\n" not in u:
+                upd[i] = u + x_
+                break
     book["open"] = keep
     lines = [f"📊 SWING SCAN (3:10 PM) — {len(univ)} F&O stocks · 1 se 60 din ke liye", ntxt]
     # 🏆 TOP PICKS — every signal scored together (points = how well it tested on 2026 F&O data):

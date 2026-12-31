@@ -361,7 +361,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         swing.run(now, st, msgs, dhan)
         try:
             import leader_tf                 # 31 Dec: LEADER 4H CALL + KAMZOR 1H PUT, replaces LEADER BREAKOUT (leader.py)
-            leader_tf.run(now, st, msgs)
+            leader_tf.run(now, st, msgs, dhan)
         except Exception as e:
             print("leader_tf error:", repr(e)[:200])
         try:
