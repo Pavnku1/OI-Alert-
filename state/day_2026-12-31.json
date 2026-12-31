@@ -87,12 +87,16 @@
    "09:50 NIFTY PE 25100.0: VWAP ulta (25078 vs 25071)",
    "09:50 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
    "09:55 SENSEX PE 81700.0: jagah kam (room 88, risk 212)",
-   "09:55 MIDCPNIFTY CE 14000.0: late (63 door)"
+   "09:55 MIDCPNIFTY CE 14000.0: late (63 door)",
+   "10:00 NIFTY PE 25100.0: VWAP ulta (25088 vs 25084)",
+   "10:00 MIDCPNIFTY CE 14000.0: late (65 door)",
+   "10:00 MIDCPNIFTY PE 14100.0: VWAP ulta (14065 vs 14037)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 19
+  "idx_slot": 20,
+  "stk_slot": "10:00:00"
  },
  "btst": {},
  "swing": {},
@@ -192,7 +196,23 @@
    "PFC|CE|0930",
    "COROMANDEL|PE|0930",
    "COALINDIA|CE|0930",
-   "INDIGO|PE|0930"
+   "INDIGO|PE|0930",
+   "CAMS|CE|0945",
+   "BAJAJ-AUTO|CE|0945",
+   "KARURVYSYA|CE|0945",
+   "LICI|CE|0945",
+   "SUZLON|CE|0945",
+   "GODREJPROP|PE|0945",
+   "ANGELONE|CE|0945",
+   "360ONE|CE|0945",
+   "SUNPHARMA|PE|0945",
+   "DMART|PE|0945",
+   "ADANIPORTS|CE|0945",
+   "ITC|PE|0945",
+   "CHOLAFIN|CE|0945",
+   "MAXHEALTH|PE|0945",
+   "HDFCAMC|CE|0945",
+   "GODREJCP|CE|0945"
   ],
   "n": 0,
   "by": {},
