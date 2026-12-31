@@ -88,8 +88,6 @@
    }
   },
   "skip": [
-   "11:30 NIFTY PE 25100.0: writers +34% (baaki +14%)",
-   "11:30 SENSEX PE 81700.0: jagah kam (room 148, risk 152)",
    "11:30 MIDCPNIFTY CE 14000.0: VWAP ulta (14031 vs 14045)",
    "11:30 MIDCPNIFTY PE 14100.0: writers +7% (baaki +1%)",
    "11:35 NIFTY PE 25100.0: writers +35% (baaki +13%)",
@@ -147,13 +145,15 @@
    "12:50 MIDCPNIFTY CE 14000.0: writers +6% (baaki -0%)",
    "12:50 MIDCPNIFTY PE 14100.0: VWAP ulta (14083 vs 14025)",
    "12:55 SENSEX PE 81700.0: jagah kam (room 31, risk 269)",
-   "12:55 MIDCPNIFTY CE 14000.0: writers +6% (baaki -1%)"
+   "12:55 MIDCPNIFTY CE 14000.0: writers +6% (baaki -1%)",
+   "13:00 SENSEX PE 81700.0: VWAP ulta (81660 vs 81619)",
+   "13:00 MIDCPNIFTY CE 14000.0: writers +5% (baaki -1%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 25,
-  "stk_slot": "11:30:00"
+  "idx_slot": 26,
+  "stk_slot": "13:00:00"
  },
  "btst": {},
  "swing": {},
@@ -448,7 +448,27 @@
    "GAIL|CE|1230",
    "SBICARD|CE|1230",
    "SHREECEM|CE|1230",
-   "VMM|CE|1230"
+   "VMM|CE|1230",
+   "MPHASIS|CE|1245",
+   "LTM|CE|1245",
+   "BRITANNIA|CE|1245",
+   "MFSL|CE|1245",
+   "CUB|CE|1245",
+   "UNIONBANK|CE|1245",
+   "ONGC|CE|1245",
+   "SONACOMS|CE|1245",
+   "GROWW|CE|1245",
+   "HINDALCO|PE|1245",
+   "APOLLOHOSP|CE|1245",
+   "KPITTECH|CE|1245",
+   "PETRONET|CE|1245",
+   "INDUSINDBK|CE|1245",
+   "LT|CE|1245",
+   "TECHM|CE|1245",
+   "IOC|CE|1245",
+   "RADICO|CE|1245",
+   "JINDALSTEL|PE|1245",
+   "NYKAA|CE|1245"
   ],
   "n": 0,
   "by": {},
