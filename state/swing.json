@@ -171,7 +171,8 @@
    "target": 3682.91,
    "level": 3348.1,
    "source": "top picks (nifty neeche)",
-   "points": 1
+   "points": 1,
+   "retest_alert": "2026-12-31"
   },
   {
    "sym": "MOTHERSON",
