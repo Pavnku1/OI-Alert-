@@ -56,7 +56,8 @@
     "PE25300.0": 3069950,
     "PE25400.0": 3361670,
     "PE25500.0": 3177785,
-    "PE25150.0": 3435250
+    "PE25150.0": 3435250,
+    "CE25900.0": 5088525
    },
    "BANKNIFTY": {
     "CE63000.0": 903810,
@@ -107,10 +108,6 @@
    }
   },
   "skip": [
-   "12:15 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
-   "12:20 NIFTY PE 25100.0: writers +29% (baaki +14%)",
-   "12:20 SENSEX PE 81700.0: jagah kam (room 66, risk 234)",
-   "12:20 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
    "12:25 NIFTY PE 25100.0: writers +25% (baaki +12%)",
    "12:25 SENSEX PE 81700.0: jagah kam (room 27, risk 273)",
    "12:25 MIDCPNIFTY PE 14100.0: late (60 door)",
@@ -166,7 +163,11 @@
    "14:05 NIFTY PE 25200.0: VWAP ulta (25149 vs 25132)",
    "14:05 SENSEX PE 82000.0: VWAP ulta (81806 vs 81680)",
    "14:05 FINNIFTY CE 28000.0: VWAP ulta (28026 vs 28061)",
-   "14:05 MIDCPNIFTY CE 14000.0: late (117 door)"
+   "14:05 MIDCPNIFTY CE 14000.0: late (117 door)",
+   "14:10 NIFTY PE 25200.0: VWAP ulta (25148 vs 25138)",
+   "14:10 SENSEX PE 82000.0: VWAP ulta (81830 vs 81683)",
+   "14:10 FINNIFTY CE 28000.0: VWAP ulta (28030 vs 28064)",
+   "14:10 MIDCPNIFTY CE 14000.0: late (112 door)"
   ],
   "pending": []
  },
