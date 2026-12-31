@@ -106,10 +106,6 @@
    }
   },
   "skip": [
-   "11:55 MIDCPNIFTY PE 14100.0: late (68 door)",
-   "12:00 NIFTY PE 25100.0: writers +28% (baaki +13%)",
-   "12:00 SENSEX PE 81700.0: jagah kam (room 57, risk 243)",
-   "12:00 MIDCPNIFTY CE 14000.0: writers +8% (baaki +0%)",
    "12:05 NIFTY PE 25100.0: writers +28% (baaki +13%)",
    "12:05 SENSEX PE 81700.0: jagah kam (room 69, risk 231)",
    "12:05 MIDCPNIFTY CE 14000.0: writers +8% (baaki -0%)",
@@ -165,7 +161,11 @@
    "13:45 SENSEX PE 82000.0: VWAP ulta (81924 vs 81673)",
    "13:45 MIDCPNIFTY CE 14000.0: late (107 door)",
    "13:50 NIFTY PE 25200.0: VWAP ulta (25146 vs 25134)",
-   "13:50 MIDCPNIFTY CE 14000.0: late (105 door)"
+   "13:50 MIDCPNIFTY CE 14000.0: late (105 door)",
+   "13:55 NIFTY PE 25200.0: VWAP ulta (25158 vs 25140)",
+   "13:55 SENSEX PE 82000.0: VWAP ulta (81814 vs 81676)",
+   "13:55 FINNIFTY CE 28000.0: VWAP ulta (28047 vs 28081)",
+   "13:55 MIDCPNIFTY CE 14000.0: late (114 door)"
   ],
   "pending": []
  },
