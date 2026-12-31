@@ -106,6 +106,7 @@ def manage(tr, x, now, msgs, df=None):
         if len(h) and g * h.iloc[-1] < 0:
             tr["closed"] = "macd"
             c = float(x.c.iloc[-1])
+            tr["exit"] = c
             msgs.append(f"⏰ EXIT {nm} — 15-min MACD palat gaya, bahar niklo @ {fmt(c)} ({g * (c / tr['entry'] - 1) * 100:+.2f}%)")
             return
     if now.time() >= dtime(15, 10):
