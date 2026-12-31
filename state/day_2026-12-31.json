@@ -13,7 +13,8 @@
    "level": 1628.8,
    "confirmed": true,
    "oi_base": {
-    "1630.0": 686000
+    "1630.0": 686000,
+    "1620.0": 392000
    }
   }
  ],
@@ -106,10 +107,6 @@
    }
   },
   "skip": [
-   "12:10 SENSEX PE 81700.0: jagah kam (room 88, risk 212)",
-   "12:10 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
-   "12:15 NIFTY PE 25100.0: writers +29% (baaki +13%)",
-   "12:15 SENSEX PE 81700.0: jagah kam (room 47, risk 253)",
    "12:15 MIDCPNIFTY CE 14000.0: writers +9% (baaki -0%)",
    "12:20 NIFTY PE 25100.0: writers +29% (baaki +14%)",
    "12:20 SENSEX PE 81700.0: jagah kam (room 66, risk 234)",
@@ -165,7 +162,11 @@
    "14:00 NIFTY PE 25200.0: VWAP ulta (25158 vs 25141)",
    "14:00 SENSEX PE 82000.0: VWAP ulta (81803 vs 81678)",
    "14:00 FINNIFTY CE 28000.0: VWAP ulta (28047 vs 28081)",
-   "14:00 MIDCPNIFTY CE 14000.0: late (122 door)"
+   "14:00 MIDCPNIFTY CE 14000.0: late (122 door)",
+   "14:05 NIFTY PE 25200.0: VWAP ulta (25149 vs 25132)",
+   "14:05 SENSEX PE 82000.0: VWAP ulta (81806 vs 81680)",
+   "14:05 FINNIFTY CE 28000.0: VWAP ulta (28026 vs 28061)",
+   "14:05 MIDCPNIFTY CE 14000.0: late (117 door)"
   ],
   "pending": []
  },
