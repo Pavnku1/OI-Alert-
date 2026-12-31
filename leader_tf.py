@@ -8,6 +8,8 @@ PUT: 1-hour chart, at most 1 a day, candles closing 11:15 to 3:15. Share in the 
 DAILY CALL: at most 1 a day after 3:15. Leader share above its 55-day high (first day), NIFTY above its daily 20-EMA.
   Target 15%, SL 5%, out after 20 trading days. 2018-2026: 1,217 signals, 44% up, 21% hit 15%, avg +1.74% on the share
   (any leader on any day: +1.08%). The most traded share first when there are several (easier option fills; +1.90%).
+NIFTY BELOW ITS AVERAGE (31 Dec, Pavan ok): both CALL rules still send, marked RISK, and are saved with "risk": True so
+  they can be reviewed apart. Backtest there is weak: DAILY 316 signals 35% up, avg 0.0%; 4H 102 signals 39% up, -0.03%.
 Best of about 200 combinations looked at, so live results may well be lower.
 """
 from datetime import date, datetime, time as dtime, timedelta
@@ -20,6 +22,13 @@ from stock_v2 import _supertrend
 
 TGT, SL, MIN_CR = 4.0, 2.0, 100
 Q = 0.15
+RISK = "⚠️ NIFTY NEECHE, RISKY · sirf paper pe dekho"
+
+
+def risk_card(card):
+    """The warning goes right under the first line of the call."""
+    a, b = card.split("\n", 1)
+    return f"{a}\n{RISK}\n{b}"
 
 
 def groups(daily, today):
@@ -69,14 +78,13 @@ def macd_down(b):
 
 
 def daily_break(names, today):
-    """[(turnover, share, price, volume surge)] of leaders above their 55-day high today (not yesterday); None = no data yet."""
+    """([(turnover, share, price, volume surge)] of leaders above their 55-day high today (not yesterday), NIFTY below its
+    daily 20-EMA?); None = no data yet."""
     data = candles(list(names) + ["^NSEI"], rng="1y", interval="1d")
     n = data.pop("^NSEI", None)
     if n is None or n.t.iloc[-1].date() != today or len(data) < 0.8 * len(names):
         return None
-    if n.c.iloc[-1] <= n.c.ewm(span=20).mean().iloc[-1]:
-        print("leader_tf daily: NIFTY below its 20-EMA")
-        return []
+    risk = bool(n.c.iloc[-1] <= n.c.ewm(span=20).mean().iloc[-1])
     out = []
     for s, d in data.items():
         if len(d) < 80 or d.t.iloc[-1].date() != today:
@@ -85,8 +93,8 @@ def daily_break(names, today):
         if d.c.iloc[-1] > hh.iloc[-1] and d.c.iloc[-2] <= hh.iloc[-2]:
             out.append((float((d.c * d.v).iloc[-20:].mean()), s, float(d.c.iloc[-1]),
                         float(d.v.iloc[-1] / max(d.v.iloc[-21:-1].mean(), 1))))
-    print(f"leader_tf daily: {len(data)}/{len(names)} loaded, hits {[x[1] for x in out]}")
-    return sorted(out, reverse=True)
+    print(f"leader_tf daily: {len(data)}/{len(names)} loaded, NIFTY {'neeche' if risk else 'upar'}, hits {[x[1] for x in out]}")
+    return sorted(out, reverse=True), risk
 
 
 def slots(t):
@@ -118,19 +126,21 @@ def run(now, st, msgs):
         s_["up"], s_["dn"] = groups(daily, today)
         print(f"leader_tf: {len(daily)} daily, leaders {s_['up']}, weak {s_['dn']}")
     if day_due:
-        hits = daily_break(s_["up"], today)
-        if hits is not None:
+        res = daily_break(s_["up"], today)
+        if res is not None:
+            hits, risk = res
             s_.setdefault("done", []).append("daily")
             book = load("swing.json", {"open": [], "closed": []})
             hits = [h for h in hits if not any(x["sym"] == h[1] and x.get("source") == "leader daily" for x in book["open"])]
             if hits:
                 _, s, px, vx = hits[0]
-                msgs.append(call_card("CE", f"{s} (LEADER DAILY · TEST, 20 din tak, next month expiry)", px, px * 0.95,
+                card = call_card("CE", f"{s} (LEADER DAILY · TEST, 20 din tak, next month expiry)", px, px * 0.95,
                                       px * 1.15, None, f"Leader share, 55 din ka high toda, volume {vx:.1f}x · bada target · "
-                                      "20 din baad bahar", f"{s} share"))
+                                      "20 din baad bahar", f"{s} share")
+                msgs.append(risk_card(card) if risk else card)
                 book["open"].append({"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(px * 0.95, 2),
                                      "target": round(px * 1.15, 2), "level": round(px, 2), "source": "leader daily",
-                                     "max_days": 20, "nobe": True})
+                                     "max_days": 20, "nobe": True, **({"risk": True} if risk else {})})
                 save("swing.json", book)
     if not due:
         return
@@ -145,9 +155,10 @@ def run(now, st, msgs):
         nb = bars(nd, tf, end)
         if nb.t.iloc[-1].date() != today or nb.t.iloc[-1].time() != want:
             continue                                        # NIFTY candle not there yet: the next scan tries again
-        if nifty_side(nd, tf, end) != (1 if ce else -1):
+        risk = ce and nifty_side(nd, tf, end) < 0            # CALL with NIFTY down: sent with a warning
+        if (not ce and nifty_side(nd, tf, end) > 0) or (risk and "CE risk" in s_.get("called", [])):
             s_.setdefault("done", []).append(slot)
-            print(f"leader_tf {slot}: NIFTY not on the {side} side")
+            print(f"leader_tf {slot}: NIFTY not on the {side} side, or risky call already sent")
             continue
         names = s_["up"] if ce else s_["dn"]
         data = candles(names, rng="6mo", interval="60m")
@@ -171,15 +182,18 @@ def run(now, st, msgs):
         if not hits:
             continue
         s, px = hits[0]
-        s_.setdefault("called", []).append(side)
+        s_.setdefault("called", []).append("CE risk" if risk else side)   # a risky call does not block a normal one later
         g = 1 if ce else -1
         sl, tg = px * (1 - g * SL / 100), px * (1 + g * TGT / 100)
         why = "Leader share, 4H Supertrend green hua" if ce else "Kamzor share, 1H MACD neeche cross hua"
-        msgs.append(call_card(side, f"{s} ({'LEADER 4H' if ce else 'KAMZOR 1H'} · TEST, 2-3 din, next month expiry)", px, sl,
-                              tg, None, f"{why} · 3 din baad bahar", f"{s} share"))
+        card = call_card(side, f"{s} ({'LEADER 4H' if ce else 'KAMZOR 1H'} · TEST, 2-3 din, next month expiry)", px, sl,
+                              tg, None, f"{why} · 3 din baad bahar", f"{s} share")
+        msgs.append(risk_card(card) if risk else card)
         e = {"sym": s, "date": str(today), "entry": round(px, 2), "stop": round(sl, 2), "target": round(tg, 2),
              "level": round(px, 2), "source": "leader 4h" if ce else "weak 1h", "max_days": 3}
         if not ce:
             e["side"] = "PE"
+        if risk:
+            e["risk"] = True
         book["open"].append(e)
         save("swing.json", book)
