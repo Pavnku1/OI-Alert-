@@ -12,7 +12,8 @@
    "entry": 151215.57,
    "stop": 150000.0,
    "t1": 153107.78,
-   "t1_hit": true
+   "t1_hit": true,
+   "closed": "stop"
   },
   {
    "sym": "CRUDEOILM",
@@ -26,5 +27,5 @@
   }
  ],
  "exit_all": false,
- "score_hr": 21
+ "score_hr": 22
 }
