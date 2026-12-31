@@ -14,6 +14,6 @@ jobs:
       - env:
           FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
           FYERS_SECRET: ${{ secrets.FYERS_SECRET }}
-        run: python research/fetch_opt.py
+        run: python research/fetch_oi.py
       - uses: actions/upload-artifact@v4
         with: { name: opt5, path: opt5.pkl, retention-days: 3 }
