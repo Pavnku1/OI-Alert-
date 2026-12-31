@@ -330,6 +330,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     except Exception as e:
         print("herozero error:", repr(e)[:200])
 
+    # ------------------------------------------------ NIFTY / SENSEX trend day: 15-min MACD + 1-hour break + OI-wall targets (TEST)
+    try:
+        import trend_day
+        trend_day.run(now, data, st, msgs, dhan)
+    except Exception as e:
+        print("trend_day error:", type(e).__name__, str(e)[:80])
+
     # ------------------------------------------------ BANKNIFTY move between walls, with fresh futures OI (31 Dec, TEST)
     try:
         import bank_oi
