@@ -269,6 +269,20 @@
    "max_days": 3,
    "volx": 3.22,
    "chg": -5.34
+  },
+  {
+   "sym": "KEI",
+   "date": "2026-12-31",
+   "entry": 3703.0,
+   "stop": 3591.91,
+   "target": 3814.09,
+   "level": 3703.0,
+   "source": "positional 4h",
+   "max_days": 3,
+   "rsi": 56.5,
+   "volx": 13.38,
+   "m5": 4.3,
+   "nifty4h": 0.31
   }
  ],
  "closed": [

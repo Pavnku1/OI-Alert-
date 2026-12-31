@@ -11,7 +11,10 @@
    "kind": "V2",
    "time": "2026-12-31 13:10:00",
    "level": 1628.8,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "1630.0": 686000
+   }
   }
  ],
  "reminder": false,
@@ -24,7 +27,8 @@
  "index": {
   "sent": [
    "FINNIFTY|CE|28000.0",
-   "NIFTY|CE|25100.0"
+   "NIFTY|CE|25100.0",
+   "NIFTY|CE|25200.0"
   ],
   "trades": [],
   "oi0": {
@@ -101,7 +105,6 @@
    }
   },
   "skip": [
-   "11:35 MIDCPNIFTY PE 14100.0: late (66 door)",
    "11:40 NIFTY PE 25100.0: writers +31% (baaki +13%)",
    "11:40 SENSEX PE 81700.0: jagah kam (room 78, risk 222)",
    "11:40 MIDCPNIFTY CE 14000.0: VWAP ulta (14031 vs 14040)",
@@ -160,9 +163,23 @@
    "13:10 NIFTY CE 25200.0: jagah kam (room 57, risk 73)",
    "13:10 MIDCPNIFTY CE 14000.0: late (137 door)",
    "13:15 NIFTY CE 25200.0: jagah kam (room 52, risk 78)",
-   "13:15 MIDCPNIFTY CE 14000.0: late (127 door)"
+   "13:15 MIDCPNIFTY CE 14000.0: late (127 door)",
+   "13:20 MIDCPNIFTY CE 14000.0: late (134 door)"
   ],
-  "pending": []
+  "pending": [
+   {
+    "name": "NIFTY",
+    "side": "CE",
+    "strike": 25200,
+    "time": "2026-12-31 13:15:00",
+    "entry": 25234.75,
+    "stop": 25170.0,
+    "t1": 25267.38,
+    "next": 25300.0,
+    "expiry": "2027-01-05",
+    "oi_txt": "25,200 CE (89.2L, live)"
+   }
+  ]
  },
  "score": {
   "idx_slot": 26,
@@ -214,11 +231,15 @@
   ],
   "done": [
    "1h11",
-   "1h12"
+   "1h12",
+   "4a",
+   "1h13"
   ]
  },
  "positional": {},
- "pos4h": {},
+ "pos4h": {
+  "0": true
+ },
  "v2": {
   "sent": [
    "PATANJALI|CE|0915",
