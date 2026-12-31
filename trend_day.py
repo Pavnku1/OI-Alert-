@@ -47,7 +47,8 @@ def signals(df, today):
             if len(hh) < 4 or g * (x.c[i] - av[i]) <= 0:
                 continue
             share = float((hh.iloc[1:] > 0).mean())
-            if share < NEED:
+            fresh = share < 0.5 and hh.iloc[-1] > 0         # MACD turned only now (Pavan, 31 Dec): fine too; 50-75% = whipsaw, no
+            if share < NEED and not fresh:
                 continue
             bad = [k for k, v in enumerate(hh) if v <= 0]
             k = bad[-1] + 1 if bad else 0
@@ -81,7 +82,7 @@ def targets(oc, side, px):
     return step(w[0]), step(w[1]) if len(w) > 1 else step(w[0]) + g * px * 0.003, w[:2]
 
 
-def manage(tr, x, now, msgs):
+def manage(tr, x, now, msgs, df=None):
     g = 1 if tr["side"] == "CE" else -1
     nm = f"{tr['name']} (TREND DIN) {tr['side']}"
     for b in x[x.t > datetime.fromisoformat(tr["seen"])].itertuples():
@@ -99,6 +100,14 @@ def manage(tr, x, now, msgs):
         if not tr.get("t1_hit") and g * (hi - tr["t1"]) >= 0:
             tr["t1_hit"], tr["stop"] = True, tr["entry"]
             msgs.append(f"✅ EXIT {nm} — Target 1 (OI wall) hit @ {fmt(tr['t1'])}\nAadha book karo, SL ab entry {fmt(tr['entry'])}")
+    if df is not None and now.time() < dtime(15, 10):       # 15-min MACD turned against the trade: buyers / sellers left
+        h = hist15(df)
+        h = h[h.index + pd.Timedelta(minutes=15) > datetime.fromisoformat(tr["born"])] if tr.get("born") else h.iloc[:0]
+        if len(h) and g * h.iloc[-1] < 0:
+            tr["closed"] = "macd"
+            c = float(x.c.iloc[-1])
+            msgs.append(f"⏰ EXIT {nm} — 15-min MACD palat gaya, bahar niklo @ {fmt(c)} ({g * (c / tr['entry'] - 1) * 100:+.2f}%)")
+            return
     if now.time() >= dtime(15, 10):
         tr["closed"] = "time"
         c = float(x.c.iloc[-1])
@@ -116,7 +125,7 @@ def run(now, data, st, msgs, dhan):
         tr = next((t for t in s["trades"] if t["name"] == name), None)
         if tr:                                               # one call per index per day
             if not tr.get("closed"):
-                manage(tr, x, now, msgs)
+                manage(tr, x, now, msgs, df)
             continue
         if now.time() > dtime(14, 58):
             continue
@@ -131,7 +140,7 @@ def run(now, data, st, msgs, dhan):
             t1, t2, w = targets(oc, side, px)
             stop = px * (1 - g * SL / 100)
             exday = exp == str(today)
-            why = (f"15-min MACD {since} se {'green' if g > 0 else 'red'} (din ka {share * 100:.0f}%) · ab 1 ghante ka "
+            why = (f"15-min MACD {since} se {'green' if g > 0 else 'red'} {'(abhi palta)' if share < 0.5 else f'(din ka {share * 100:.0f}%)'} · ab 1 ghante ka "
                    f"{'high' if g > 0 else 'low'} toda" + (f" · rukawat: {' phir '.join(fmt(k) for k in w)} ka OI" if w else "")
                    + " · 3:10 tak bahar")
             c = call_card(side, f"{name} (TREND DIN · TEST{', AAJ EXPIRY' if exday else ''})", px, stop, t1, t2, why, name)
@@ -143,6 +152,6 @@ def run(now, data, st, msgs, dhan):
                     c += "\n⚠️ Aaj expiry: premium poora zero ho sakta hai"
             msgs.append(c)
             s["trades"].append({"name": name, "side": side, "entry": px, "stop": stop, "t1": t1, "t2": t2, "walls": w,
-                                "seen": str(x.t.iloc[-1]), "time": f"{now:%H:%M}", "macd": round(share, 2), "expiry_day": exday,
+                                "seen": str(x.t.iloc[-1]), "born": str(x.t.iloc[-1] + pd.Timedelta(minutes=5)), "time": f"{now:%H:%M}", "macd": round(share, 2), "expiry_day": exday,
                                 "opt": {"k": k, "exp": exp, "p0": p}})
             break

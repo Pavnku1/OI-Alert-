@@ -70,7 +70,7 @@ class Fyers:
         return re.sub(r"eyJ[\w\-\.=]+", "***", str(text))
 
     def _get(self, path, params):
-        wait = _LAST[0] + 1.3 - time.time()
+        wait = _LAST[0] + 1.42 - time.time()
         if wait > 0:
             time.sleep(wait)
         _LAST[0] = time.time()
