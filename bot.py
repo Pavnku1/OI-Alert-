@@ -330,6 +330,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     except Exception as e:
         print("herozero error:", repr(e)[:200])
 
+    # ------------------------------------------------ BANKNIFTY move between walls, with fresh futures OI (31 Dec, TEST)
+    try:
+        import bank_oi
+        bank_oi.run(now, data, bh, st, msgs, dhan)
+    except Exception as e:
+        print("bank_oi error:", type(e).__name__, str(e)[:80])
+
     # ------------------------------------------------ index (NIFTY / BANKNIFTY / SENSEX)
     try:
         import index_oi
