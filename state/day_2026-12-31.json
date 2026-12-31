@@ -37,7 +37,8 @@
     "PE25200.0": 6446115,
     "PE25300.0": 3069950,
     "PE25400.0": 3361670,
-    "PE25500.0": 3177785
+    "PE25500.0": 3177785,
+    "PE25150.0": 3435250
    },
    "BANKNIFTY": {
     "CE63000.0": 903810,
@@ -101,7 +102,10 @@
    "10:10 MIDCPNIFTY PE 14100.0: VWAP ulta (14071 vs 14038)",
    "10:15 SENSEX PE 81700.0: jagah kam (room 77, risk 223)",
    "10:15 MIDCPNIFTY CE 14000.0: late (84 door)",
-   "10:15 MIDCPNIFTY PE 14100.0: VWAP ulta (14084 vs 14028)"
+   "10:15 MIDCPNIFTY PE 14100.0: VWAP ulta (14084 vs 14028)",
+   "10:20 NIFTY PE 25150.0: VWAP ulta (25124 vs 25088)",
+   "10:20 MIDCPNIFTY CE 14000.0: late (76 door)",
+   "10:20 MIDCPNIFTY PE 14100.0: VWAP ulta (14076 vs 14031)"
   ],
   "pending": [
    {
