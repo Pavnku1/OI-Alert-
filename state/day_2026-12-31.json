@@ -10,6 +10,7 @@
  "herozero": [],
  "index": {
   "sent": [
+   "FINNIFTY|CE|28000.0",
    "NIFTY|CE|25100.0"
   ],
   "trades": [],
@@ -61,7 +62,9 @@
     "PE14000.0": 251880,
     "PE14100.0": 147840,
     "PE14200.0": 218880,
-    "PE14300.0": 139440
+    "PE14300.0": 139440,
+    "CE14500.0": 322440,
+    "PE14500.0": 217800
    },
    "SENSEX": {
     "CE82000.0": 143750,
@@ -95,9 +98,25 @@
    "10:05 MIDCPNIFTY CE 14000.0: late (52 door)",
    "10:10 SENSEX PE 81700.0: jagah kam (room 123, risk 177)",
    "10:10 MIDCPNIFTY CE 14000.0: writers +5% (baaki -0%)",
-   "10:10 MIDCPNIFTY PE 14100.0: VWAP ulta (14071 vs 14038)"
+   "10:10 MIDCPNIFTY PE 14100.0: VWAP ulta (14071 vs 14038)",
+   "10:15 SENSEX PE 81700.0: jagah kam (room 77, risk 223)",
+   "10:15 MIDCPNIFTY CE 14000.0: late (84 door)",
+   "10:15 MIDCPNIFTY PE 14100.0: VWAP ulta (14084 vs 14028)"
   ],
-  "pending": []
+  "pending": [
+   {
+    "name": "FINNIFTY",
+    "side": "CE",
+    "strike": 28000,
+    "time": "2026-12-31 10:10:00",
+    "entry": 28030.35,
+    "stop": 27965.0,
+    "t1": 28265.17,
+    "next": 28500.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "28,000 CE (0.0L, live)"
+   }
+  ]
  },
  "score": {
   "idx_slot": 20,
@@ -217,7 +236,19 @@
    "CHOLAFIN|CE|0945",
    "MAXHEALTH|PE|0945",
    "HDFCAMC|CE|0945",
-   "GODREJCP|CE|0945"
+   "GODREJCP|CE|0945",
+   "YESBANK|CE|1000",
+   "ICICIGI|CE|1000",
+   "EICHERMOT|CE|1000",
+   "ABCAPITAL|CE|1000",
+   "NHPC|CE|1000",
+   "DELHIVERY|CE|1000",
+   "KFINTECH|CE|1000",
+   "OFSS|CE|1000",
+   "DIVISLAB|PE|1000",
+   "ITC|CE|1000",
+   "CUPID|PE|1000",
+   "GMRAIRPORT|CE|1000"
   ],
   "n": 0,
   "by": {},
