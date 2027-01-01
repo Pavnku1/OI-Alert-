@@ -231,11 +231,6 @@
    }
   },
   "skip": [
-   "13:00 BANKNIFTY PE 63000.0: VWAP ulta (62862 vs 62830)",
-   "13:00 SENSEX CE 82200.0: jagah kam (room 70, risk 270)",
-   "13:00 MIDCPNIFTY PE 14200.0: VWAP ulta (14188 vs 14167)",
-   "13:05 NIFTY CE 25200.0: late (104 door)",
-   "13:05 SENSEX CE 82200.0: jagah kam (room 19, risk 181)",
    "13:05 MIDCPNIFTY PE 14200.0: VWAP ulta (14188 vs 14171)",
    "13:10 NIFTY CE 25300.0: writers +51% (baaki +15%)",
    "13:10 SENSEX CE 82200.0: writers +13% (baaki +7%)",
@@ -290,7 +285,12 @@
    "14:10 NIFTY PE 25300.0: writers +34% (baaki +27%)",
    "14:10 BANKNIFTY PE 63000.0: late (265 door)",
    "14:10 SENSEX CE 82000.0: VWAP ulta (82120 vs 82193)",
-   "14:10 MIDCPNIFTY PE 14200.0: VWAP ulta (14193 vs 14175)"
+   "14:10 MIDCPNIFTY PE 14200.0: VWAP ulta (14193 vs 14175)",
+   "14:15 NIFTY CE 25250.0: jagah kam (room 31, risk 49)",
+   "14:15 NIFTY PE 25300.0: VWAP ulta (25264 vs 25262)",
+   "14:15 BANKNIFTY PE 63000.0: late (262 door)",
+   "14:15 SENSEX CE 82000.0: VWAP ulta (82092 vs 82191)",
+   "14:15 MIDCPNIFTY PE 14200.0: VWAP ulta (14191 vs 14173)"
   ],
   "pending": []
  },
@@ -694,7 +694,22 @@
    "DIVISLAB|CE|1345",
    "CAMS|PE|1345",
    "PIDILITIND|PE|1345",
-   "KFINTECH|PE|1345"
+   "KFINTECH|PE|1345",
+   "SWIGGY|CE|1400",
+   "DRREDDY|PE|1400",
+   "TATAPOWER|PE|1400",
+   "ABCAPITAL|PE|1400",
+   "HAVELLS|CE|1400",
+   "AMBUJACEM|PE|1400",
+   "TMPV|PE|1400",
+   "SUZLON|PE|1400",
+   "GODFRYPHLP|PE|1400",
+   "DIVISLAB|PE|1400",
+   "JSWSTEEL|CE|1400",
+   "TVSMOTOR|PE|1400",
+   "VMM|CE|1400",
+   "PRESTIGE|PE|1400",
+   "SHREECEM|PE|1400"
   ],
   "n": 0,
   "by": {
