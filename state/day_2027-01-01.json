@@ -30,5 +30,10 @@
  "pos4h": {},
  "railway": {
   "intro": true
+ },
+ "v2": {
+  "sent": [],
+  "n": 0,
+  "by": {}
  }
 }
