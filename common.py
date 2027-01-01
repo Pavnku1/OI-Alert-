@@ -220,6 +220,7 @@ DROP = ("👀 WATCH", "🎯 PAVAN SCORE", "💥 HERO-ZERO", "📌 POSITION", "�
 
 
 # 31 Dec (Pavan ok): of the STOCK calls only LEADER 4H and KAMZOR 1H go to Telegram (index calls unchanged).
+# 1 Jan 2027 (Pavan): 15-min stock calls are back too - named "(15M", so MUTED does not match them.
 # The others keep running and are recorded in state/ for later review. Set MUTE_STOCK = False to get them back.
 MUTE_STOCK = True
 MUTED = ("(intraday", "(positional", "(POSITIONAL", "(swing,", "(retest,")

@@ -142,6 +142,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         if after.empty:
             continue
         ce = tr["side"] == "CE"
+        nm = f"{tr['sym']}{' (15M)' if tr.get('tg') else ''} {tr['side']}"      # "(15M)" exits pass common.keep(); others stay muted
         # only manage the trade once price actually crossed the entry level
         trig = after[after.h >= tr["entry"]] if ce else after[after.l <= tr["entry"]]
         if trig.empty:
@@ -151,13 +152,13 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         best = hi if ce else lo
         if not tr.get("t1_hit") and ((ce and best >= tr["t1"]) or (not ce and best <= tr["t1"])):
             tr["t1_hit"] = True
-            msgs.append(f"✅ EXIT {tr['sym']} {tr['side']} — Target hit @ {fmt(tr['t1'])}\n"
+            msgs.append(f"✅ EXIT {nm} — Target hit @ {fmt(tr['t1'])}\n"
                         f"Aadha book karo. Baaki ka SL ab {fmt(tr['entry'])}")
         if tr.get("t2") and ((ce and best >= tr["t2"]) or (not ce and best <= tr["t2"])):
             walls = W[tr["sym"]]["ce_walls" if ce else "pe_walls"] if tr["sym"] in W else []
             nxt = [x for x in walls if (x > tr["t2"] * 1.004 if ce else x < tr["t2"] * 0.996)]
             n = (nxt[0] if ce else nxt[-1]) if nxt else None
-            msgs.append(f"✅ EXIT {tr['sym']} {tr['side']} — Next OI wall hit @ {fmt(tr['t2'])}\n"
+            msgs.append(f"✅ EXIT {nm} — Next OI wall hit @ {fmt(tr['t2'])}\n"
                         + (f"Zyada book karo. Baaki: Target {fmt(n)} · SL {fmt(tr['t1'])}" if n
                            else f"Zyada book karo. Aage wall nahi, baaki trail · SL {fmt(tr['t1'])}"))
             tr["stop"] = tr["entry"] = tr["t1"]
@@ -170,7 +171,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
             stop = max(stop, trail) if ce else min(stop, trail)
         if (ce and last < stop) or (not ce and last > stop):
             tr["closed"] = "stop"
-            msgs.append(f"🛑 EXIT {tr['sym']} {tr['side']} — SL hit @ {fmt(last)}"
+            msgs.append(f"🛑 EXIT {nm} — SL hit @ {fmt(last)}"
                         + (" (profit lock)" if tr.get("t1_hit") else ""))
             continue
         # live OI shift (needs Dhan)
@@ -186,7 +187,7 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
                         tr["oi_base"][str(k)] = oi
                     elif base > 0 and oi >= base * (1 + OI_JUMP):
                         tr["oi_warned"] = True
-                        msgs.append(f"⚠️ EXIT {tr['sym']} {tr['side']} — Nayi OI wall ban rahi @ {fmt(last)}\n"
+                        msgs.append(f"⚠️ EXIT {nm} — Nayi OI wall ban rahi @ {fmt(last)}\n"
                                     f"{fmt(k)} {'CE' if ce else 'PE'} OI {(oi / base - 1) * 100:+.0f}%. Profit book karo")
 
     # ------------------------------------------------ new signals
@@ -433,7 +434,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     if now.time() >= dtime(15, 10) and not st["reminder"]:
         st["reminder"] = True
         from common import MUTE_STOCK
-        open_tr = [] if MUTE_STOCK else [f"{t['sym']} {t['side']}" for t in st["trades"] if not t.get("closed")]
+        open_tr = [f"{t['sym']} {t['side']}" for t in st["trades"] if not t.get("closed") and (t.get("tg") or not MUTE_STOCK)]
+        for t in st["trades"]:
+            if t.get("tg") and not t.get("closed"):
+                t["closed"] = "3:10"                        # no more exit messages after EXIT ALL
         open_tr += [f"{t['name']} {fmt(t['strike'])} {t['side']}" for t in st.get("index", {}).get("trades", []) if not t.get("closed")]
         if open_tr or not MUTE_STOCK:                       # muted stock calls: remind only about open index trades
             msgs.append("⏰ EXIT ALL — 3:10, saare intraday trade band karo" +
