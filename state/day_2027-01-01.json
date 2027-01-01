@@ -160,10 +160,6 @@
    }
   },
   "skip": [
-   "11:00 NIFTY PE 25300.0: VWAP ulta (25288 vs 25230)",
-   "11:00 BANKNIFTY PE 63000.0: VWAP ulta (62950 vs 62753)",
-   "11:00 SENSEX CE 82200.0: writers +29% (baaki +4%)",
-   "11:05 NIFTY CE 25250.0: writers +27% (baaki +15%)",
    "11:05 NIFTY PE 25300.0: VWAP ulta (25278 vs 25235)",
    "11:05 BANKNIFTY PE 63000.0: VWAP ulta (62901 vs 62746)",
    "11:05 SENSEX CE 82200.0: writers +37% (baaki +6%)",
@@ -219,7 +215,11 @@
    "12:10 NIFTY CE 25250.0: jagah kam (room 17, risk 97)",
    "12:10 BANKNIFTY PE 63000.0: VWAP ulta (62924 vs 62772)",
    "12:10 SENSEX CE 82200.0: writers +27% (baaki +6%)",
-   "12:10 MIDCPNIFTY PE 14200.0: writers +7% (baaki +1%)"
+   "12:10 MIDCPNIFTY PE 14200.0: writers +7% (baaki +1%)",
+   "12:15 NIFTY CE 25250.0: jagah kam (room 42, risk 88)",
+   "12:15 BANKNIFTY PE 63000.0: VWAP ulta (62896 vs 62755)",
+   "12:15 SENSEX CE 82200.0: writers +36% (baaki +6%)",
+   "12:15 MIDCPNIFTY PE 14200.0: writers +7% (baaki +1%)"
   ],
   "pending": []
  },
@@ -472,7 +472,26 @@
    "SYRMA|PE|1145",
    "NATIONALUM|CE|1145",
    "ANANDRATHI|CE|1145",
-   "IDFCFIRSTB|PE|1145"
+   "IDFCFIRSTB|PE|1145",
+   "COCHINSHIP|PE|1200",
+   "BSE|PE|1200",
+   "KARURVYSYA|PE|1200",
+   "RADICO|CE|1200",
+   "MFSL|PE|1200",
+   "JINDALSTEL|CE|1200",
+   "AMBER|PE|1200",
+   "ETERNAL|PE|1200",
+   "MAHABANK|PE|1200",
+   "PERSISTENT|PE|1200",
+   "LODHA|PE|1200",
+   "BANKBARODA|PE|1200",
+   "ITC|PE|1200",
+   "HDFCBANK|CE|1200",
+   "IDFCFIRSTB|CE|1200",
+   "ONGC|PE|1200",
+   "NHPC|CE|1200",
+   "POWERINDIA|PE|1200",
+   "PREMIERENE|PE|1200"
   ],
   "n": 0,
   "by": {
