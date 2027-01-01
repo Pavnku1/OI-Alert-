@@ -72,7 +72,7 @@
      25400.0,
      25450.0
     ],
-    "seen": "2027-01-01 13:20:00",
+    "seen": "2027-01-01 13:25:00",
     "born": "2027-01-01 12:55:00",
     "time": "12:55",
     "macd": 1.0,
@@ -94,7 +94,7 @@
      82500.0,
      82600.0
     ],
-    "seen": "2027-01-01 13:20:00",
+    "seen": "2027-01-01 13:25:00",
     "born": "2027-01-01 12:55:00",
     "time": "12:55",
     "macd": 1.0,
@@ -103,7 +103,9 @@
      "k": 82400,
      "exp": "2027-01-07",
      "p0": 537.7
-    }
+    },
+    "closed": "macd",
+    "exit": 82324.15
    }
   ]
  },
@@ -209,9 +211,6 @@
    }
   },
   "skip": [
-   "12:05 NIFTY PE 25300.0: VWAP ulta (25282 vs 25237)",
-   "12:05 SENSEX CE 82100.0: jagah kam (room 72, risk 228)",
-   "12:05 MIDCPNIFTY PE 14200.0: writers +7% (baaki +1%)",
    "12:10 NIFTY CE 25250.0: jagah kam (room 17, risk 97)",
    "12:10 BANKNIFTY PE 63000.0: VWAP ulta (62924 vs 62772)",
    "12:10 SENSEX CE 82200.0: writers +27% (baaki +6%)",
@@ -268,12 +267,15 @@
    "13:20 SENSEX CE 82300.0: writers +73% (baaki +7%)",
    "13:25 NIFTY CE 25300.0: writers +43% (baaki +16%)",
    "13:25 BANKNIFTY PE 63000.0: VWAP ulta (62917 vs 62781)",
-   "13:25 SENSEX CE 82200.0: jagah kam (room 27, risk 273)"
+   "13:25 SENSEX CE 82200.0: jagah kam (room 27, risk 273)",
+   "13:30 NIFTY CE 25300.0: writers +42% (baaki +16%)",
+   "13:30 BANKNIFTY PE 63000.0: VWAP ulta (62925 vs 62813)",
+   "13:30 SENSEX CE 82200.0: jagah kam (room 51, risk 249)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 26,
+  "idx_slot": 27,
   "stk_slot": "13:00:00"
  },
  "btst": {},
@@ -608,7 +610,23 @@
    "SRF|PE|1300",
    "JIOFIN|CE|1300",
    "CIPLA|CE|1300",
-   "OBEROIRLTY|PE|1300"
+   "OBEROIRLTY|PE|1300",
+   "KPITTECH|CE|1315",
+   "SBILIFE|CE|1315",
+   "KFINTECH|CE|1315",
+   "PNBHOUSING|PE|1315",
+   "GROWW|PE|1315",
+   "TATAELXSI|CE|1315",
+   "WAAREEENER|PE|1315",
+   "MOTHERSON|CE|1315",
+   "MAZDOCK|CE|1315",
+   "CGPOWER|CE|1315",
+   "GMRAIRPORT|PE|1315",
+   "SAGILITY|PE|1315",
+   "SRF|CE|1315",
+   "MAXHEALTH|CE|1315",
+   "ALKEM|PE|1315",
+   "CUMMINSIND|CE|1315"
   ],
   "n": 0,
   "by": {
