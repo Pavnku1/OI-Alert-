@@ -1,18 +1,48 @@
 {
  "day": "2027-01-01",
  "NIFTY": {
-  "bar": "2027-01-01 13:40:00",
+  "bar": "2027-01-01 13:45:00",
   "ready_n": 1,
   "ready_t": "2027-01-01 10:14:00",
-  "side": 1
+  "side": -1,
+  "dn": {
+   "t": "2027-01-01 13:45:00",
+   "fall": -0.01,
+   "clue": {
+    "slope": true,
+    "peers": false,
+    "macd15": true,
+    "open": false
+   }
+  }
  },
  "BANKNIFTY": {
-  "bar": "2027-01-01 13:40:00",
-  "side": 1
+  "bar": "2027-01-01 13:45:00",
+  "side": -1,
+  "dn": {
+   "t": "2027-01-01 13:44:00",
+   "fall": -0.01,
+   "clue": {
+    "slope": true,
+    "peers": false,
+    "macd15": true,
+    "open": false
+   }
+  }
  },
  "SENSEX": {
-  "bar": "2027-01-01 13:40:00",
-  "side": 1
+  "bar": "2027-01-01 13:45:00",
+  "side": -1,
+  "dn": {
+   "t": "2027-01-01 13:45:00",
+   "fall": 0.27,
+   "clue": {
+    "slope": true,
+    "peers": true,
+    "macd15": true,
+    "open": true
+   }
+  }
  },
  "log": [
   [
@@ -20,6 +50,54 @@
    "NIFTY",
    "ready",
    -1
+  ],
+  [
+   "13:45:04",
+   "BANKNIFTY",
+   "touch",
+   -1,
+   {
+    "t": "2027-01-01 13:44:00",
+    "fall": -0.01,
+    "clue": {
+     "slope": true,
+     "peers": false,
+     "macd15": true,
+     "open": false
+    }
+   }
+  ],
+  [
+   "13:46:04",
+   "NIFTY",
+   "touch",
+   -1,
+   {
+    "t": "2027-01-01 13:45:00",
+    "fall": -0.01,
+    "clue": {
+     "slope": true,
+     "peers": false,
+     "macd15": true,
+     "open": false
+    }
+   }
+  ],
+  [
+   "13:46:04",
+   "SENSEX",
+   "touch",
+   -1,
+   {
+    "t": "2027-01-01 13:45:00",
+    "fall": 0.27,
+    "clue": {
+     "slope": true,
+     "peers": true,
+     "macd15": true,
+     "open": true
+    }
+   }
   ]
  ]
 }
