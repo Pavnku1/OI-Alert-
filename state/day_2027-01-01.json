@@ -72,7 +72,7 @@
      25400.0,
      25450.0
     ],
-    "seen": "2027-01-01 12:50:00",
+    "seen": "2027-01-01 12:55:00",
     "born": "2027-01-01 12:55:00",
     "time": "12:55",
     "macd": 1.0,
@@ -94,7 +94,7 @@
      82500.0,
      82600.0
     ],
-    "seen": "2027-01-01 12:50:00",
+    "seen": "2027-01-01 12:55:00",
     "born": "2027-01-01 12:55:00",
     "time": "12:55",
     "macd": 1.0,
@@ -204,14 +204,11 @@
     "CE84300.0": 207725,
     "CE82800.0": 206350,
     "CE82600.0": 201325,
-    "PE82200.0": 395550
+    "PE82200.0": 395550,
+    "PE82100.0": 417825
    }
   },
   "skip": [
-   "11:40 MIDCPNIFTY PE 14200.0: writers +11% (baaki +2%)",
-   "11:45 NIFTY CE 25250.0: jagah kam (room 6, risk 74)",
-   "11:45 NIFTY PE 25300.0: VWAP ulta (25276 vs 25243)",
-   "11:45 SENSEX CE 82100.0: jagah kam (room 28, risk 228)",
    "11:45 MIDCPNIFTY PE 14200.0: writers +11% (baaki +2%)",
    "11:50 NIFTY CE 25250.0: jagah kam (room 2, risk 78)",
    "11:50 NIFTY PE 25300.0: VWAP ulta (25288 vs 25244)",
@@ -267,13 +264,17 @@
    "12:50 SENSEX CE 82300.0: writers +64% (baaki +5%)",
    "12:55 NIFTY CE 25300.0: writers +50% (baaki +16%)",
    "12:55 BANKNIFTY PE 63000.0: VWAP ulta (62956 vs 62813)",
-   "12:55 SENSEX CE 82300.0: writers +69% (baaki +5%)"
+   "12:55 SENSEX CE 82300.0: writers +69% (baaki +5%)",
+   "13:00 NIFTY CE 25200.0: late (105 door)",
+   "13:00 BANKNIFTY PE 63000.0: VWAP ulta (62862 vs 62830)",
+   "13:00 SENSEX CE 82200.0: jagah kam (room 70, risk 270)",
+   "13:00 MIDCPNIFTY PE 14200.0: VWAP ulta (14188 vs 14167)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 25,
-  "stk_slot": "11:30:00"
+  "idx_slot": 26,
+  "stk_slot": "13:00:00"
  },
  "btst": {},
  "swing": {},
@@ -564,7 +565,27 @@
    "CDSL|PE|1230",
    "BHARATFORG|PE|1230",
    "ACUTAAS|PE|1230",
-   "COROMANDEL|CE|1230"
+   "COROMANDEL|CE|1230",
+   "HYUNDAI|PE|1245",
+   "HEROMOTOCO|PE|1245",
+   "SOLARINDS|CE|1245",
+   "FORCEMOT|PE|1245",
+   "BHEL|CE|1245",
+   "ICICILIFE|CE|1245",
+   "BHARTIARTL|PE|1245",
+   "HINDPETRO|CE|1245",
+   "PERSISTENT|PE|1245",
+   "ASHOKLEY|CE|1245",
+   "APOLLOHOSP|CE|1245",
+   "M&M|PE|1245",
+   "MCX|PE|1245",
+   "MPHASIS|PE|1245",
+   "SONACOMS|PE|1245",
+   "DIVISLAB|PE|1245",
+   "BEL|PE|1245",
+   "NMDC|CE|1245",
+   "360ONE|PE|1245",
+   "LLOYDSME|PE|1245"
   ],
   "n": 0,
   "by": {
