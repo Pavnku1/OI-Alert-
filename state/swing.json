@@ -6,7 +6,7 @@
    "entry": 4240.1,
    "stop": 4028.1,
    "target": 4664.11,
-   "days": 9,
+   "days": 10,
    "level": 4211.0,
    "retest_alert": "2026-12-29",
    "confirm_sent": "2026-12-29"
@@ -20,7 +20,7 @@
    "level": 1264.5,
    "window": 24,
    "source": "chart breakout list",
-   "days": 4
+   "days": 5
   },
   {
    "sym": "BANKINDIA",
@@ -32,7 +32,7 @@
    "level": 158.86,
    "source": "pe top picks",
    "points": 3,
-   "days": 3
+   "days": 4
   },
   {
    "sym": "CAMS",
@@ -44,7 +44,7 @@
    "level": 709.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 3
+   "days": 4
   },
   {
    "sym": "DMART",
@@ -56,7 +56,7 @@
    "level": 3427.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 3
+   "days": 4
   },
   {
    "sym": "HINDALCO",
@@ -68,7 +68,7 @@
    "level": 915.05,
    "source": "pe top picks",
    "points": 3,
-   "days": 3
+   "days": 4
   },
   {
    "sym": "ITC",
@@ -80,7 +80,7 @@
    "level": 296.0,
    "source": "pe top picks",
    "points": 3,
-   "days": 3
+   "days": 4
   },
   {
    "sym": "LICI",
@@ -92,7 +92,7 @@
    "level": 401.2,
    "source": "pe top picks",
    "points": 3,
-   "days": 3
+   "days": 4
   },
   {
    "sym": "APARINDS",
@@ -104,7 +104,7 @@
    "level": 14734.0,
    "source": "pe top picks",
    "points": 4,
-   "days": 2,
+   "days": 3,
    "be": true
   },
   {
@@ -117,7 +117,7 @@
    "level": 1821.8,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "GRASIM",
@@ -129,7 +129,7 @@
    "level": 3096.3,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "M&M",
@@ -141,7 +141,7 @@
    "level": 3440.2,
    "source": "pe top picks",
    "points": 3,
-   "days": 2
+   "days": 3
   },
   {
    "sym": "SONACOMS",
@@ -152,7 +152,7 @@
    "level": 1026.45,
    "source": "top picks (nifty neeche)",
    "points": 2,
-   "days": 1,
+   "days": 2,
    "retest_alert": "2027-01-01"
   },
   {
@@ -164,7 +164,7 @@
    "level": 2299.1,
    "source": "top picks (nifty neeche)",
    "points": 1,
-   "days": 1,
+   "days": 2,
    "retest_alert": "2027-01-01"
   },
   {
@@ -177,7 +177,7 @@
    "source": "top picks (nifty neeche)",
    "points": 1,
    "retest_alert": "2027-01-01",
-   "days": 1,
+   "days": 2,
    "confirm_sent": "2026-12-31"
   },
   {
@@ -190,7 +190,7 @@
    "level": 164.86,
    "source": "pe top picks",
    "points": 4,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "AXISBANK",
@@ -202,7 +202,7 @@
    "level": 1389.6,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "BEL",
@@ -214,7 +214,7 @@
    "level": 396.35,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "DLF",
@@ -226,7 +226,7 @@
    "level": 776.8,
    "source": "pe top picks",
    "points": 3,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "GVT&D",
@@ -240,7 +240,7 @@
    "max_days": 3,
    "volx": 4.23,
    "chg": -4.15,
-   "days": 1
+   "days": 2
   },
   {
    "sym": "KEI",
@@ -254,7 +254,8 @@
    "rsi": 56.5,
    "volx": 13.38,
    "m5": 4.3,
-   "nifty4h": 0.31
+   "nifty4h": 0.31,
+   "days": 1
   },
   {
    "sym": "HDFCBANK",
@@ -265,7 +266,8 @@
    "target": 760.99,
    "level": 845.55,
    "source": "pe top picks",
-   "points": 4
+   "points": 4,
+   "days": 1
   },
   {
    "sym": "BDL",
@@ -276,7 +278,8 @@
    "target": 960.3,
    "level": 1067.0,
    "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "NESTLEIND",
@@ -287,7 +290,8 @@
    "target": 1161.18,
    "level": 1290.2,
    "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "NHPC",
@@ -298,7 +302,8 @@
    "target": 69.49,
    "level": 77.21,
    "source": "pe top picks",
-   "points": 3
+   "points": 3,
+   "days": 1
   },
   {
    "sym": "FORCEMOT",
@@ -319,7 +324,8 @@
     "src0": "live",
     "lot": 30
    },
-   "risk": true
+   "risk": true,
+   "days": 1
   },
   {
    "sym": "MCX",
@@ -340,6 +346,60 @@
     "lot": 225
    },
    "risk": true
+  },
+  {
+   "sym": "EICHERMOT",
+   "date": "2027-01-01",
+   "entry": 8860.0,
+   "stop": 8417.0,
+   "target": 9746.0,
+   "level": 8860.0,
+   "source": "top picks (nifty neeche)",
+   "points": 2
+  },
+  {
+   "sym": "POWERGRID",
+   "side": "PE",
+   "date": "2027-01-01",
+   "entry": 272.55,
+   "stop": 286.18,
+   "target": 245.29,
+   "level": 272.55,
+   "source": "pe top picks",
+   "points": 4
+  },
+  {
+   "sym": "JUBLFOOD",
+   "side": "PE",
+   "date": "2027-01-01",
+   "entry": 397.15,
+   "stop": 417.01,
+   "target": 357.43,
+   "level": 397.15,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "KPITTECH",
+   "side": "PE",
+   "date": "2027-01-01",
+   "entry": 530.4,
+   "stop": 556.92,
+   "target": 477.36,
+   "level": 530.4,
+   "source": "pe top picks",
+   "points": 3
+  },
+  {
+   "sym": "PIDILITIND",
+   "side": "PE",
+   "date": "2027-01-01",
+   "entry": 1579.5,
+   "stop": 1658.48,
+   "target": 1421.55,
+   "level": 1579.5,
+   "source": "pe top picks",
+   "points": 3
   }
  ],
  "closed": [

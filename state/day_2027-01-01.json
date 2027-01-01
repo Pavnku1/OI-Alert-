@@ -67,7 +67,7 @@
    "closed": "stop"
   }
  ],
- "reminder": false,
+ "reminder": true,
  "pending": [],
  "mypos": {
   "seen": {},
@@ -301,7 +301,9 @@
   "stk_slot": "14:30:00"
  },
  "btst": {},
- "swing": {},
+ "swing": {
+  "sent": true
+ },
  "ltf": {
   "up": [
    "ATHERENERG",
