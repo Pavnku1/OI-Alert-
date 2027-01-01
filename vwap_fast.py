@@ -1,7 +1,7 @@
 """VWAP PAAR (TEST, 1 Jan 2027) - Pavan's pattern, looked at EVERY MINUTE for NIFTY, BANKNIFTY and SENSEX.
 
 Runs beside bot.py (loop.sh starts it): 1-min candles + OI of the near index future from FYERS, once a minute.
-  TAIYAAR : price stayed on one side of the future's VWAP for ~40 min, is now within 0.10% of it, OI fell in the last 5 min
+  WATCH   : (silent, only in the log) price stayed on one side of the future's VWAP for ~40 min, is now within 0.10% of it, OI fell in the last 5 min
   CALL    : VWAP touched while OI was falling (0.1%+ in 5 min), then 3 straight 1-min closes beyond it
   SL 0.2% behind VWAP | T1 = 15-min Supertrend if it stands ahead (0.1-0.6%), else 0.2% | T2 = 0.4% | half at T1, SL to entry
   out when the 15-min MACD turns against the trade (if it was with it), or at 3:10
@@ -58,7 +58,7 @@ def bars15(old, x):
 
 
 # ------------------------------------------------------------------ the rule
-def step(s, x, old, now, vw=None):
+def step(s, x, old, now, vw=None, peers=()):
     """One look at today's closed 1-min candles x (t,h,l,c,v,oi). s: this index's day state. -> [events]"""
     i, ev = len(x) - 1, []
     if i < SIDE_N + 5:
@@ -83,7 +83,8 @@ def step(s, x, old, now, vw=None):
             lastt = pd.Timestamp(s[k]["t"]) if s.get(k) else None
             if dtime(10, 0) <= tt.time() <= dtime(14, 30) and away:
                 if touch and (lastt is None or (tt - lastt).total_seconds() >= SIDE_N * 60):
-                    s[k] = {"t": str(tt), "fall": round(float(fall), 2)}
+                    s[k] = {"t": str(tt), "fall": round(float(fall), 2), "clue": clues(g, x, vw, b, old, peers)}
+                    ev.append(("touch", g, s[k]))
                 elif not touch and 0 < g * (vw[b] / c[b] - 1) * 100 <= NEAR and (oi[b] / oi[b - 5] - 1) * 100 < OI5 \
                         and b == i and s.get("ready_n", 0) < MAX_READY and not _live(s) \
                         and (not s.get("ready_t") or (tt - pd.Timestamp(s["ready_t"])).total_seconds() >= 1800):
@@ -106,9 +107,18 @@ def step(s, x, old, now, vw=None):
             p2 = px * (1 + g * max(T2, ahead + 0.2 if st else 0) / 100)
             s["calls"] = s.get("calls", 0) + 1
             s["trade"] = {"g": g, "entry": px, "stop": float(vw[b] * (1 - g * SL / 100)), "t1": float(p1), "t2": float(p2),
-                          "st": st, "macd": bool(g * hist > 0), "time": f"{tt + timedelta(minutes=1):%H:%M}", "fall": e["fall"]}
+                          "st": st, "macd": bool(g * hist > 0), "time": f"{tt + timedelta(minutes=1):%H:%M}", "fall": e["fall"], "clue": e.get("clue")}
             ev.append(("call", g, s["trade"]))
     return ev
+
+
+def clues(g, x, vw, b, old, peers):
+    """Will VWAP give way? Four signs at the moment of the touch (1 Jan 2027: 258 touches, 61 days). Share that went 0.2%
+    through before 0.2% back: 0 signs 24%, 1: 41%, 2: 51%, 3: 72% (4: only 12 cases, 42%). All touches: 47%."""
+    return {"slope": bool(g * (vw[b] / vw[b - 15] - 1) * 100 > -0.01),              # VWAP itself no longer leaning against
+            "peers": bool(peers) and all(p == g for p in peers),                  # the other two indices are already through
+            "macd15": bool(g * ind15(bars15(old, x.iloc[:b + 1]))[0] > 0),
+            "open": bool(g * (x.c.iloc[b] / x.o.iloc[0] - 1) > 0)}                # on the right side of today's open
 
 
 def _live(s):
@@ -152,6 +162,8 @@ def text(name, e, basis, opt=""):
         g, t = e[1], e[2]
         why = (f"VWAP {'upar' if g > 0 else 'neeche'} paar, 3 min tika · OI 5 min mein {abs(t['fall']):.1f}% gira · "
                f"Target 1 = {'15-min Supertrend' if t['st'] else '0.2%'} · 15-min MACD {'saath' if t['macd'] else 'abhi ulta'} · 3:10 tak bahar")
+        if t.get("clue"):
+            why = f"VWAP tutne ke ishaare {sum(t['clue'].values())}/4 · " + why
         return call_card("CE" if g > 0 else "PE", f"{name} (VWAP PAAR · TEST, aaj ke liye)", n(t["entry"]), n(t["stop"]), n(t["t1"]),
                          n(t["t2"]), why, name) + opt
     t, why = e[1], e[2]
@@ -239,7 +251,11 @@ def main():
                     x = _candles(_hist(d, sym[name], "1", today, today, 0))
                     x = x[(x.t.dt.date == today) & (x.t <= now.replace(tzinfo=None) - timedelta(minutes=1))].reset_index(drop=True)
                     s = S.setdefault(name, {})
-                    for e in step(s, x, old[name], now):
+                    s["side"] = 1 if len(x) and x.c.iloc[-1] > ((x.h + x.l + x.c) / 3 * x.v).sum() / max(x.v.sum(), 1) else -1
+                    for e in step(s, x, old[name], now, None, [S[m]["side"] for m in NAMES if m != name and "side" in S.get(m, {})]):
+                        if e[0] in ("ready", "touch"):           # watched silently (Pavan, 1 Jan: no TAIYAAR messages, only calls)
+                            S.setdefault("log", []).append([f"{now:%H:%M:%S}", name, e[0], e[1], e[2] if e[0] == "touch" else ""])
+                            continue
                         if e[0] == "exit":
                             basis, opt = e[1].get("basis", 0), ""
                         else:
