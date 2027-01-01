@@ -69,7 +69,8 @@
    }
   },
   "skip": [
-   "09:30 MIDCPNIFTY CE 14100.0: late (45 door)"
+   "09:30 MIDCPNIFTY CE 14100.0: late (45 door)",
+   "09:35 MIDCPNIFTY CE 14100.0: late (55 door)"
   ],
   "pending": []
  },
