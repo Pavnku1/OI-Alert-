@@ -152,7 +152,8 @@
    "level": 1026.45,
    "source": "top picks (nifty neeche)",
    "points": 2,
-   "days": 1
+   "days": 1,
+   "retest_alert": "2027-01-01"
   },
   {
    "sym": "COFORGE",
@@ -163,7 +164,8 @@
    "level": 2299.1,
    "source": "top picks (nifty neeche)",
    "points": 1,
-   "days": 1
+   "days": 1,
+   "retest_alert": "2027-01-01"
   },
   {
    "sym": "GLENMARK",
@@ -174,7 +176,7 @@
    "level": 3348.1,
    "source": "top picks (nifty neeche)",
    "points": 1,
-   "retest_alert": "2026-12-31",
+   "retest_alert": "2027-01-01",
    "days": 1,
    "confirm_sent": "2026-12-31"
   },
