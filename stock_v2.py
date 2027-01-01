@@ -4,7 +4,7 @@ Rule (15-min candles - Pavan 29 Dec 10:50: "bas 15 min ke chart me MACD crossove
   1. ENTRY ON THE MACD (12,26,9) CROSS candle = the last CLOSED 15-min candle of today (9:15-2:15 candles) - "buyers wahin aate hain" (Pavan, 29 Dec). Supertrend is only logged.
      60-day test, CE with Nifty same way: 50% wins / +0.11%, and when Supertrend was still opposite 54% / +0.16%.
   2. Price on the right side of VWAP (CE above, PE below).
-  3. Nifty moving the same way today (CE: Nifty up from yesterday's close, PE: down).
+  3. Nifty direction: NOT a filter since 1 Jan 2027 (Pavan), only logged as "nulta".
   4. Target = LIVE resistance/support from the chain at the signal: nearest of the big OI wall and the strike where
      writers are adding OI today (Pavan 29 Dec: no fixed 1%/3%). Skip if it is under 0.5% away.
   4b. Future OI (FYERS depth): no CE on short buildup (price down + OI up), no PE on long buildup.
@@ -157,10 +157,9 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
         why = []
         if (e <= vwap) if bull else (e >= vwap):
             why.append("VWAP ulta")
-        # 30 Dec (Pavan ok): PE needs NIFTY below its own average of TODAY, not below yesterday's close
-        # (60 days: 55% / +0.16% vs 53% / +0.10%). CE keeps yesterday's close: the change did not help there.
-        if (nchg <= 0) if bull else ((navg if navg is not None else nchg) >= 0):
-            why.append("Nifty ulta")
+        # 1 Jan 2027 (Pavan: "filter hata do"): Nifty's direction no longer blocks a call, it is only logged ("nulta")
+        # CE against a red Nifty / PE against a Nifty above its own average of today -> compare both groups later.
+        nulta = bool((nchg <= 0) if bull else ((navg if navg is not None else nchg) >= 0))
         base20 = float(b.v.iloc[max(0, i - 20):i].mean())
         volx = float(b.v.iloc[i] / base20) if base20 > 0 else 0.0
         if volx < MIN_VOLX:
@@ -210,7 +209,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
                "nifty": round(nchg, 2), "navg": round(navg, 2) if navg is not None else None, "oi_ce": oi[0] if oi else None, "oi_pe": oi[1] if oi else None,
                "fut_oi": fut[0] if fut else None, "fut_px": fut[1] if fut else None, "tgt_why": tg[2] if tg else None,
                "tgt_oi": tg[1] if tg else None,
-               "st_same": bool(st_same), "volx": round(volx, 1), "sent": not why, "skip": ", ".join(why)}
+               "st_same": bool(st_same), "volx": round(volx, 1), "nulta": nulta, "sent": not why, "skip": ", ".join(why)}
         log.append(rec)
         if not why:
             new.append((volx, s, side, e, sl, wall, oi, b.t.iloc[i], fut, tg, rec))
@@ -237,6 +236,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
                               + (f", OI aaj {tg[1]:+d}%" if tg[1] is not None else "") + ")\n"
                               f"Volume {volx:.1f}x · Entry MACD cross pe · target tak ruko · 3:10 tak bahar\n"
                               f"OI: call {oi[0]:+.0f}% · put {oi[1]:+.0f}%"
-                              + (f" · future OI {fut[0]:+.1f}% (daam {fut[1]:+.1f}%)" if fut else "") + " · chhoti quantity",
+                              + (f" · future OI {fut[0]:+.1f}% (daam {fut[1]:+.1f}%)" if fut else "") + " · chhoti quantity"
+                              + ("\n⚠️ Nifty ulta chal raha hai" if rec["nulta"] else ""),
                               f"{s} share"))
     save("v2_log.json", log[-3000:])
