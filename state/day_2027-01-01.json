@@ -1,0 +1,34 @@
+{
+ "sent": [],
+ "trades": [],
+ "reminder": false,
+ "pending": [],
+ "mypos": {
+  "seen": {},
+  "warned": {}
+ },
+ "herozero": [],
+ "trend": {
+  "sent": [],
+  "trades": []
+ },
+ "bnoi": {
+  "sent": [],
+  "trades": []
+ },
+ "index": {
+  "sent": [],
+  "trades": [],
+  "oi0": {},
+  "skip": []
+ },
+ "score": {},
+ "btst": {},
+ "swing": {},
+ "ltf": {},
+ "positional": {},
+ "pos4h": {},
+ "railway": {
+  "intro": true
+ }
+}
