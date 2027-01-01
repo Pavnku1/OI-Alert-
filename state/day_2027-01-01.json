@@ -33,7 +33,9 @@
   "trades": []
  },
  "index": {
-  "sent": [],
+  "sent": [
+   "MIDCPNIFTY|CE|14200.0"
+  ],
   "trades": [],
   "oi0": {
    "NIFTY": {
@@ -100,7 +102,8 @@
     "PE81900.0": 439300,
     "PE82000.0": 724300,
     "CE82100.0": 284600,
-    "CE82200.0": 241225
+    "CE82200.0": 241225,
+    "CE84500.0": 410850
    }
   },
   "skip": [
@@ -121,9 +124,24 @@
    "09:55 MIDCPNIFTY CE 14100.0: late (100 door)",
    "10:00 NIFTY CE 25200.0: jagah kam (room 4, risk 84)",
    "10:00 SENSEX PE 82000.0: writers +12% (baaki +5%)",
-   "10:00 MIDCPNIFTY CE 14100.0: late (105 door)"
+   "10:00 MIDCPNIFTY CE 14100.0: late (105 door)",
+   "10:05 NIFTY CE 25200.0: jagah kam (room 4, risk 76)",
+   "10:05 SENSEX CE 82000.0: jagah kam (room 51, risk 149)"
   ],
-  "pending": []
+  "pending": [
+   {
+    "name": "MIDCPNIFTY",
+    "side": "CE",
+    "strike": 14200,
+    "time": "2027-01-01 10:00:00",
+    "entry": 14210.4,
+    "stop": 14182.0,
+    "t1": 14255.2,
+    "next": 14300.0,
+    "expiry": "2027-01-25",
+    "oi_txt": "14,200 CE (3.4L, live)"
+   }
+  ]
  },
  "score": {
   "idx_slot": 20,
