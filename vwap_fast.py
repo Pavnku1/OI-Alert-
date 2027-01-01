@@ -230,26 +230,32 @@ def _load(today):
 
 
 def main():
+    import cross15
     from fyers_api import Fyers
-    today, born = datetime.now(IST).date(), os.path.getmtime(MINE)
-    S, d, sym, old = _load(today), None, {}, {}
+    today, born = datetime.now(IST).date(), max(os.path.getmtime(MINE), os.path.getmtime(cross15.__file__))
+    S, d, sym, old, old5 = _load(today), None, {}, {}, {}
     print("vwap_fast started", flush=True)
     while True:
         now = datetime.now(IST)
-        if now.time() >= dtime(15, 12) or os.path.getmtime(MINE) != born:       # day over / new code pulled: loop.sh restarts it
+        if now.time() >= dtime(15, 12) or max(os.path.getmtime(MINE), os.path.getmtime(cross15.__file__)) != born:       # day over / new code pulled: loop.sh restarts it
             print("vwap_fast stop", flush=True)
             return
-        if now.time() >= dtime(9, 58):
+        if now.time() >= dtime(9, 29):
             if d is None or not d.ok:
                 d = Fyers()
             for name in NAMES if d.ok else ():
                 try:
                     if name not in sym:
                         sym[name] = _future(name, today)
-                        o = _candles(_hist(d, sym[name], "15", today - timedelta(days=20), today - timedelta(days=1), 1))
-                        old[name] = o[o.t.dt.date < today].reset_index(drop=True)
+                        o = _candles(_hist(d, sym[name], "5", today - timedelta(days=28), today - timedelta(days=1), 1))
+                        old5[name] = o[o.t.dt.date < today].reset_index(drop=True)
+                        old[name] = cross15.bars(old5[name], 15)
                     x = _candles(_hist(d, sym[name], "1", today, today, 0))
                     x = x[(x.t.dt.date == today) & (x.t <= now.replace(tzinfo=None) - timedelta(minutes=1))].reset_index(drop=True)
+                    try:
+                        cross15.run(d, name, sym[name], x, old5[name], now, lambda: _spot(d, name))
+                    except Exception as e:
+                        print("cross15", name, type(e).__name__, d._clean(str(e))[:90], flush=True)
                     s = S.setdefault(name, {})
                     s["side"] = 1 if len(x) and x.c.iloc[-1] > ((x.h + x.l + x.c) / 3 * x.v).sum() / max(x.v.sum(), 1) else -1
                     for e in step(s, x, old[name], now, None, [S[m]["side"] for m in NAMES if m != name and "side" in S.get(m, {})]):
