@@ -1,6 +1,19 @@
 {
  "sent": [],
- "trades": [],
+ "trades": [
+  {
+   "sym": "HINDPETRO",
+   "side": "PE",
+   "entry": 389.85,
+   "stop": 393.75,
+   "t1": 380.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2027-01-01 09:40:00",
+   "level": 389.85,
+   "confirmed": true
+  }
+ ],
  "reminder": false,
  "pending": [],
  "mypos": {
@@ -87,11 +100,16 @@
    "09:30 MIDCPNIFTY CE 14100.0: late (45 door)",
    "09:35 MIDCPNIFTY CE 14100.0: late (55 door)",
    "09:40 SENSEX PE 82000.0: jagah kam (room 17, risk 183)",
-   "09:40 MIDCPNIFTY CE 14100.0: late (58 door)"
+   "09:40 MIDCPNIFTY CE 14100.0: late (58 door)",
+   "09:45 NIFTY PE 25200.0: writers +17% (baaki +8%)",
+   "09:45 SENSEX CE 81900.0: jagah kam (room 22, risk 178)",
+   "09:45 MIDCPNIFTY CE 14100.0: late (50 door)"
   ],
   "pending": []
  },
- "score": {},
+ "score": {
+  "idx_slot": 19
+ },
  "btst": {},
  "swing": {},
  "ltf": {},
@@ -124,10 +142,45 @@
    "VBL|PE|0915",
    "SAIL|PE|0915",
    "INDIGO|PE|0915",
-   "RBLBANK|PE|0915"
+   "RBLBANK|PE|0915",
+   "CUPID|CE|0930",
+   "BPCL|PE|0930",
+   "ADANIENT|PE|0930",
+   "CGPOWER|PE|0930",
+   "BHEL|PE|0930",
+   "AUROPHARMA|PE|0930",
+   "HINDPETRO|PE|0930",
+   "OIL|PE|0930",
+   "IDEA|PE|0930",
+   "APOLLOHOSP|PE|0930",
+   "IRFC|PE|0930",
+   "LUPIN|PE|0930",
+   "SHRIRAMFIN|PE|0930",
+   "APARINDS|PE|0930",
+   "BIOCON|PE|0930",
+   "HCLTECH|PE|0930",
+   "ASHOKLEY|PE|0930",
+   "ANANDRATHI|PE|0930",
+   "MAZDOCK|PE|0930",
+   "LENSKART|PE|0930",
+   "PNB|PE|0930",
+   "HDFCBANK|PE|0930",
+   "TECHM|PE|0930",
+   "JSWENERGY|PE|0930",
+   "HAVELLS|PE|0930",
+   "MARICO|CE|0930",
+   "NAM-INDIA|PE|0930",
+   "PAGEIND|PE|0930",
+   "AXISBANK|PE|0930"
   ],
   "n": 0,
-  "by": {},
-  "called": []
+  "by": {
+   "c0930": 1,
+   "h09": 1
+  },
+  "called": [
+   "HINDPETRO|PE"
+  ],
+  "n5": 1
  }
 }
