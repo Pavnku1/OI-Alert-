@@ -1,36 +1,28 @@
-"""One-off (1 Jan 2027): one year of 5-min candles of the heavyweight shares and INDIA VIX, via FYERS. Slow: the live bot shares the limit."""
-import os
-import pickle
-import sys
-import time
+"""Smoke test (1 Jan 2027): cross15 on live FYERS data, nothing is sent or saved."""
+import os, pickle, sys
 from datetime import datetime, timedelta
-
-import pandas as pd
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pandas as pd
+import cross15 as C, vwap_fast as K
 from common import IST
 from fyers_api import Fyers
-import vwap_fast as K
-
-d = Fyers()
-assert d.ok
-now, res = datetime.now(IST), {}
-SY = ["HDFCBANK", "ICICIBANK", "RELIANCE", "INFY", "BHARTIARTL", "LT", "ITC", "TCS", "AXISBANK", "SBIN", "KOTAKBANK", "M&M"]
-for s in ["NSE:INDIAVIX-INDEX"] + [f"NSE:{x}-EQ" for x in SY]:
-    parts, b = [], now - timedelta(days=1)
-    for _ in range(4):
-        a = b - timedelta(days=89)
-        try:
-            j = d._get("history", {"symbol": s, "resolution": "5", "date_format": 1, "cont_flag": 1,
-                                   "range_from": f"{a:%Y-%m-%d}", "range_to": f"{b:%Y-%m-%d}"})
-            q = pd.DataFrame([r[:6] for r in (j.get("candles") or [])], columns=["t", "o", "h", "l", "c", "v"])
-            q["t"] = pd.to_datetime(q.t, unit="s", utc=True).dt.tz_convert(IST).dt.tz_localize(None)
-            parts.append(q)
-        except Exception as e:
-            print("OK", s, f"{a:%Y-%m-%d}", d._clean(str(e))[:90])
-        b = a - timedelta(days=1)
-        time.sleep(7)
-    if parts:
-        res[s] = pd.concat(parts).drop_duplicates("t").sort_values("t").reset_index(drop=True)
-        print("OK", s, len(res[s]), res[s].t.dt.date.nunique())
-pickle.dump(res, open("opt5.pkl", "wb"))
+d, now = Fyers(), datetime.now(IST)
+today = now.date()
+C.save = lambda s: None
+for n in K.NAMES:
+    s = K._future(n, today)
+    o = K._candles(K._hist(d, s, "5", today - timedelta(days=28), today - timedelta(days=1), 1))
+    o = o[o.t.dt.date < today].reset_index(drop=True)
+    x = K._candles(K._hist(d, s, "1", today, today, 0))
+    x = x[(x.t.dt.date == today) & (x.t <= now.replace(tzinfo=None) - timedelta(minutes=1))].reset_index(drop=True)
+    C.run(d, n, s, x, o, now, lambda: K._spot(d, n), send=lambda t: print("OK MSG", t.replace("\n", " | ")))
+    w = x.iloc[:(len(x) // 15) * 15]
+    q = pd.concat([C.bars(o, 15), C.bars(w, 15)], ignore_index=True)
+    m = q.c.ewm(span=12, adjust=False).mean() - q.c.ewm(span=26, adjust=False).mean()
+    h = (m - m.ewm(span=9, adjust=False).mean()).round(1).tolist()
+    sd, L, a = C.supertrend(q.h.values, q.l.values, q.c.values)
+    vw = ((w.h + w.l + w.c) / 3 * w.v).sum() / w.v.sum()
+    sp = K._spot(d, n)
+    b = float(x.c.iloc[-1]) - sp
+    print("OK", n, str(q.t.iloc[-1])[11:16], "spot", round(sp), "vwap", round(vw - b), "ST", "hara" if sd[-1] > 0 else "lal", round(L[-1] - b), "MACD hist", h[-8:], "atr", round(a[-1]), C.option(d, n, 1, sp, today))
+pickle.dump({}, open("opt5.pkl", "wb"))
