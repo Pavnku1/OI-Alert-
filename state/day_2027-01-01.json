@@ -15,6 +15,18 @@
    "oi_base": {
     "385.0": 243000
    }
+  },
+  {
+   "sym": "360ONE",
+   "side": "CE",
+   "entry": 1299.1,
+   "stop": 1286.11,
+   "t1": 1360.0,
+   "t2": null,
+   "kind": "V2",
+   "time": "2027-01-01 10:40:00",
+   "level": 1299.1,
+   "confirmed": true
   }
  ],
  "reminder": false,
@@ -158,7 +170,10 @@
    "10:35 SENSEX CE 82200.0: writers +30% (baaki +1%)",
    "10:40 NIFTY CE 25250.0: writers +32% (baaki +10%)",
    "10:40 NIFTY PE 25300.0: VWAP ulta (25279 vs 25234)",
-   "10:40 SENSEX CE 82200.0: writers +26% (baaki +2%)"
+   "10:40 SENSEX CE 82200.0: writers +26% (baaki +2%)",
+   "10:45 NIFTY CE 25250.0: writers +31% (baaki +11%)",
+   "10:45 NIFTY PE 25300.0: VWAP ulta (25282 vs 25230)",
+   "10:45 SENSEX CE 82200.0: writers +22% (baaki +2%)"
   ],
   "pending": []
  },
@@ -275,16 +290,34 @@
    "TIINDIA|CE|1015",
    "LENSKART|CE|1015",
    "NAM-INDIA|CE|1015",
-   "CUMMINSIND|PE|1015"
+   "CUMMINSIND|PE|1015",
+   "BLUESTARCO|PE|1030",
+   "UNITDSPR|CE|1030",
+   "AUROPHARMA|CE|1030",
+   "360ONE|CE|1030",
+   "JUBLFOOD|PE|1030",
+   "SIEMENS|CE|1030",
+   "APARINDS|CE|1030",
+   "BAJAJ-AUTO|PE|1030",
+   "TORNTPHARM|PE|1030",
+   "SHRIRAMFIN|CE|1030",
+   "MAXHEALTH|CE|1030",
+   "COLPAL|PE|1030",
+   "PAGEIND|CE|1030",
+   "HDFCAMC|CE|1030",
+   "INDHOTEL|PE|1030"
   ],
   "n": 0,
   "by": {
    "c0930": 1,
-   "h09": 1
+   "h09": 1,
+   "c1030": 1,
+   "h10": 1
   },
   "called": [
-   "HINDPETRO|PE"
+   "HINDPETRO|PE",
+   "360ONE|CE"
   ],
-  "n5": 1
+  "n5": 2
  }
 }
