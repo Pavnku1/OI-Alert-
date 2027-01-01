@@ -71,7 +71,8 @@
     "CE26000.0": 11859705,
     "CE25350.0": 6513975,
     "CE25450.0": 6454825,
-    "PE25250.0": 7761715
+    "PE25250.0": 7761715,
+    "PE25300.0": 7791615
    },
    "BANKNIFTY": {
     "CE63000.0": 840120,
@@ -150,7 +151,10 @@
    "10:25 NIFTY CE 25200.0: jagah kam (room 34, risk 96)",
    "10:25 SENSEX CE 82100.0: jagah kam (room 6, risk 194)",
    "10:30 NIFTY CE 25250.0: writers +40% (baaki +11%)",
-   "10:30 SENSEX CE 82200.0: writers +38% (baaki +2%)"
+   "10:30 SENSEX CE 82200.0: writers +38% (baaki +2%)",
+   "10:35 NIFTY CE 25250.0: writers +40% (baaki +12%)",
+   "10:35 NIFTY PE 25300.0: VWAP ulta (25285 vs 25225)",
+   "10:35 SENSEX CE 82200.0: writers +30% (baaki +1%)"
   ],
   "pending": []
  },
