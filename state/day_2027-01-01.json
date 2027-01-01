@@ -148,12 +148,14 @@
    "10:20 NIFTY CE 25200.0: jagah kam (room 41, risk 89)",
    "10:20 SENSEX CE 82100.0: jagah kam (room 21, risk 179)",
    "10:25 NIFTY CE 25200.0: jagah kam (room 34, risk 96)",
-   "10:25 SENSEX CE 82100.0: jagah kam (room 6, risk 194)"
+   "10:25 SENSEX CE 82100.0: jagah kam (room 6, risk 194)",
+   "10:30 NIFTY CE 25250.0: writers +40% (baaki +11%)",
+   "10:30 SENSEX CE 82200.0: writers +38% (baaki +2%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 20,
+  "idx_slot": 21,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -248,7 +250,24 @@
    "TATACONSUM|PE|1000",
    "GMRAIRPORT|PE|1000",
    "TIINDIA|PE|1000",
-   "ICICILIFE|PE|1000"
+   "ICICILIFE|PE|1000",
+   "GLENMARK|PE|1015",
+   "ZYDUSLIFE|PE|1015",
+   "ADANIPOWER|CE|1015",
+   "POWERGRID|PE|1015",
+   "ADANIENT|CE|1015",
+   "SWIGGY|PE|1015",
+   "FEDERALBNK|CE|1015",
+   "POWERINDIA|PE|1015",
+   "SUPREMEIND|PE|1015",
+   "NHPC|PE|1015",
+   "SIEMENS|PE|1015",
+   "JINDALSTEL|CE|1015",
+   "OFSS|CE|1015",
+   "TIINDIA|CE|1015",
+   "LENSKART|CE|1015",
+   "NAM-INDIA|CE|1015",
+   "CUMMINSIND|PE|1015"
   ],
   "n": 0,
   "by": {
