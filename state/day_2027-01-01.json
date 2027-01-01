@@ -144,7 +144,9 @@
    "10:10 NIFTY CE 25250.0: writers +31% (baaki +7%)",
    "10:10 SENSEX CE 82000.0: jagah kam (room 82, risk 218)",
    "10:15 NIFTY CE 25200.0: jagah kam (room 46, risk 126)",
-   "10:15 SENSEX CE 82000.0: jagah kam (room 78, risk 378)"
+   "10:15 SENSEX CE 82000.0: jagah kam (room 78, risk 378)",
+   "10:20 NIFTY CE 25200.0: jagah kam (room 41, risk 89)",
+   "10:20 SENSEX CE 82100.0: jagah kam (room 21, risk 179)"
   ],
   "pending": []
  },
@@ -242,7 +244,9 @@
    "FEDERALBNK|PE|1000",
    "PFC|PE|1000",
    "TATACONSUM|PE|1000",
-   "GMRAIRPORT|PE|1000"
+   "GMRAIRPORT|PE|1000",
+   "TIINDIA|PE|1000",
+   "ICICILIFE|PE|1000"
   ],
   "n": 0,
   "by": {
