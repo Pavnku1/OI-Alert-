@@ -76,6 +76,29 @@ def split_days(df, today):
     return td, pv
 
 
+def live_sensex(data, today):
+    """Yahoo's SENSEX runs 15 minutes late (found 1 Jan 2027): today's candles come from FYERS when logged in."""
+    try:
+        import pandas as pd
+        from fyers_api import Fyers
+        f = Fyers()
+        if not f.ok:
+            print("SENSEX: no FYERS login, Yahoo price is 15 min late")
+            return
+        x = f.history("BSE:SENSEX-INDEX", 5, 0).drop_duplicates("t", keep="last").sort_values("t")
+        x = x[(x.t.dt.date == today) & (x.t.dt.time >= dtime(9, 15)) & (x.t.dt.time < dtime(15, 30))]
+        if x.empty:
+            return
+        old = data.get("^BSESN")
+        if old is None:
+            return
+        old = old[old.t.dt.date < today]
+        data["^BSESN"] = pd.concat([old, x[[c for c in old.columns if c in x.columns]]], ignore_index=True)
+        print(f"SENSEX live {x.t.iloc[-1]:%H:%M} {x.c.iloc[-1]:.0f}")
+    except Exception as e:
+        print("live_sensex:", type(e).__name__, str(e)[:80])
+
+
 def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     now = now or now_ist().replace(tzinfo=None)
     today = now.date()
@@ -85,7 +108,10 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     bday, bh = bhav if bhav is not None else bhavcopy(today)
     W = walls_from_bhav(bh, today)
     syms = sorted(W)
+    live = data is None
     data = data or candles(syms + INDEX_YAHOO)
+    if live:
+        live_sensex(data, today)
     if NIFTY not in data or not (data[NIFTY].t.dt.date == today).any():
         print("no data for today (holiday?)")
         return []
