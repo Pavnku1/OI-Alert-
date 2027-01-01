@@ -11,7 +11,10 @@
    "kind": "V2",
    "time": "2027-01-01 09:40:00",
    "level": 389.85,
-   "confirmed": true
+   "confirmed": true,
+   "oi_base": {
+    "385.0": 243000
+   }
   }
  ],
  "reminder": false,
@@ -103,7 +106,11 @@
    "09:40 MIDCPNIFTY CE 14100.0: late (58 door)",
    "09:45 NIFTY PE 25200.0: writers +17% (baaki +8%)",
    "09:45 SENSEX CE 81900.0: jagah kam (room 22, risk 178)",
-   "09:45 MIDCPNIFTY CE 14100.0: late (50 door)"
+   "09:45 MIDCPNIFTY CE 14100.0: late (50 door)",
+   "09:50 NIFTY CE 25200.0: writers +16% (baaki +9%)",
+   "09:50 SENSEX PE 82000.0: jagah kam (room 27, risk 173)",
+   "09:50 MIDCPNIFTY CE 14100.0: late (76 door)",
+   "09:50 MIDCPNIFTY PE 14200.0: VWAP ulta (14176 vs 14147)"
   ],
   "pending": []
  },
