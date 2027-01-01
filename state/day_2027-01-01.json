@@ -72,7 +72,7 @@
      25400.0,
      25450.0
     ],
-    "seen": "2027-01-01 13:30:00",
+    "seen": "2027-01-01 13:35:00",
     "born": "2027-01-01 12:55:00",
     "time": "12:55",
     "macd": 1.0,
@@ -212,10 +212,6 @@
    }
   },
   "skip": [
-   "12:15 BANKNIFTY PE 63000.0: VWAP ulta (62896 vs 62755)",
-   "12:15 SENSEX CE 82200.0: writers +36% (baaki +6%)",
-   "12:15 MIDCPNIFTY PE 14200.0: writers +7% (baaki +1%)",
-   "12:20 NIFTY CE 25300.0: writers +58% (baaki +13%)",
    "12:20 BANKNIFTY PE 63000.0: VWAP ulta (62951 vs 62787)",
    "12:20 SENSEX CE 82200.0: writers +31% (baaki +7%)",
    "12:20 MIDCPNIFTY PE 14200.0: VWAP ulta (14187 vs 14165)",
@@ -271,7 +267,11 @@
    "13:35 NIFTY PE 25300.0: VWAP ulta (25286 vs 25254)",
    "13:35 SENSEX CE 82100.0: VWAP ulta (82162 vs 82206)",
    "13:35 SENSEX PE 82200.0: jagah kam (room 160, risk 140)",
-   "13:35 MIDCPNIFTY PE 14200.0: VWAP ulta (14188 vs 14178)"
+   "13:35 MIDCPNIFTY PE 14200.0: VWAP ulta (14188 vs 14178)",
+   "13:40 NIFTY CE 25200.0: late (80 door)",
+   "13:40 NIFTY PE 25300.0: VWAP ulta (25280 vs 25255)",
+   "13:40 SENSEX CE 82100.0: VWAP ulta (82190 vs 82206)",
+   "13:40 MIDCPNIFTY PE 14200.0: VWAP ulta (14184 vs 14174)"
   ],
   "pending": []
  },
