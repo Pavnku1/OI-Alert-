@@ -28,7 +28,8 @@
    "level": 1299.1,
    "confirmed": true,
    "oi_base": {
-    "1300.0": 240000
+    "1300.0": 240000,
+    "1320.0": 72500
    }
   }
  ],
@@ -96,7 +97,8 @@
     "PE61000.0": 457920,
     "PE62000.0": 467070,
     "PE63000.0": 772500,
-    "PE63500.0": 426900
+    "PE63500.0": 426900,
+    "PE62500.0": 324840
    },
    "FINNIFTY": {
     "CE28500.0": 27720,
@@ -134,7 +136,8 @@
     "CE82200.0": 241225,
     "CE84500.0": 410850,
     "CE82300.0": 223600,
-    "CE82400.0": 225300
+    "CE82400.0": 225300,
+    "CE84300.0": 207725
    }
   },
   "skip": [
@@ -183,12 +186,16 @@
    "10:55 NIFTY CE 25250.0: writers +25% (baaki +12%)",
    "10:55 NIFTY PE 25300.0: VWAP ulta (25261 vs 25233)",
    "10:55 BANKNIFTY PE 63000.0: VWAP ulta (62884 vs 62764)",
-   "10:55 SENSEX CE 82100.0: jagah kam (room 69, risk 269)"
+   "10:55 SENSEX CE 82100.0: jagah kam (room 69, risk 269)",
+   "11:00 NIFTY CE 25250.0: writers +25% (baaki +13%)",
+   "11:00 NIFTY PE 25300.0: VWAP ulta (25288 vs 25230)",
+   "11:00 BANKNIFTY PE 63000.0: VWAP ulta (62950 vs 62753)",
+   "11:00 SENSEX CE 82200.0: writers +29% (baaki +4%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 21,
+  "idx_slot": 22,
   "stk_slot": "10:00:00"
  },
  "btst": {},
@@ -315,7 +322,17 @@
    "COLPAL|PE|1030",
    "PAGEIND|CE|1030",
    "HDFCAMC|CE|1030",
-   "INDHOTEL|PE|1030"
+   "INDHOTEL|PE|1030",
+   "ANGELONE|CE|1045",
+   "GODREJCP|CE|1045",
+   "PAGEIND|PE|1045",
+   "LUPIN|CE|1045",
+   "MOTHERSON|PE|1045",
+   "BANDHANBNK|CE|1045",
+   "GAIL|PE|1045",
+   "GMRAIRPORT|CE|1045",
+   "TCS|PE|1045",
+   "PFC|CE|1045"
   ],
   "n": 0,
   "by": {
