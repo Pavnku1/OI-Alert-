@@ -61,7 +61,8 @@
     "entry": 14225.3,
     "stop": 14182.0,
     "t1": 14255.2,
-    "next": 14300.0
+    "next": 14300.0,
+    "closed": "stop"
    }
   ],
   "oi0": {
@@ -138,15 +139,11 @@
     "CE82300.0": 223600,
     "CE82400.0": 225300,
     "CE84300.0": 207725,
-    "CE82800.0": 206350
+    "CE82800.0": 206350,
+    "CE82600.0": 201325
    }
   },
   "skip": [
-   "09:50 NIFTY CE 25200.0: writers +16% (baaki +9%)",
-   "09:50 SENSEX PE 82000.0: jagah kam (room 27, risk 173)",
-   "09:50 MIDCPNIFTY CE 14100.0: late (76 door)",
-   "09:50 MIDCPNIFTY PE 14200.0: VWAP ulta (14176 vs 14147)",
-   "09:55 NIFTY CE 25200.0: jagah kam (room 15, risk 95)",
    "09:55 SENSEX CE 81900.0: jagah kam (room 28, risk 172)",
    "09:55 SENSEX PE 82000.0: VWAP ulta (81970 vs 81940)",
    "09:55 MIDCPNIFTY CE 14100.0: late (100 door)",
@@ -201,13 +198,18 @@
    "11:20 SENSEX CE 82200.0: writers +17% (baaki +5%)",
    "11:25 NIFTY CE 25250.0: jagah kam (room 12, risk 92)",
    "11:25 BANKNIFTY PE 63000.0: VWAP ulta (62936 vs 62810)",
-   "11:25 SENSEX CE 82200.0: writers +17% (baaki +6%)"
+   "11:25 SENSEX CE 82200.0: writers +17% (baaki +6%)",
+   "11:30 NIFTY CE 25250.0: jagah kam (room 2, risk 82)",
+   "11:30 NIFTY PE 25300.0: VWAP ulta (25284 vs 25245)",
+   "11:30 BANKNIFTY PE 63000.0: VWAP ulta (62871 vs 62801)",
+   "11:30 SENSEX CE 82200.0: writers +19% (baaki +4%)",
+   "11:30 MIDCPNIFTY PE 14200.0: writers +12% (baaki +2%)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 22,
-  "stk_slot": "10:00:00"
+  "idx_slot": 23,
+  "stk_slot": "11:30:00"
  },
  "btst": {},
  "swing": {},
@@ -408,7 +410,22 @@
    "OFSS|PE|1100",
    "FORTIS|PE|1100",
    "SBICARD|CE|1100",
-   "INDUSTOWER|CE|1100"
+   "INDUSTOWER|CE|1100",
+   "ASTRAL|PE|1115",
+   "VMM|PE|1115",
+   "BLUESTARCO|CE|1115",
+   "INFY|PE|1115",
+   "UNIONBANK|PE|1115",
+   "HAVELLS|CE|1115",
+   "BEL|CE|1115",
+   "BANKINDIA|PE|1115",
+   "HAL|PE|1115",
+   "AUBANK|PE|1115",
+   "BIOCON|CE|1115",
+   "INDUSINDBK|PE|1115",
+   "INDUSTOWER|PE|1115",
+   "NAUKRI|PE|1115",
+   "BANDHANBNK|PE|1115"
   ],
   "n": 0,
   "by": {
