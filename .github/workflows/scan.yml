@@ -44,6 +44,7 @@ jobs:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
           INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: ./loop.sh
       - name: Re-start itself if the market is still open (GitHub schedules arrive hours late)
         if: always()

@@ -1,10 +1,6 @@
 name: Gamma blast (expiry days)
 on:
-  schedule:
-    - cron: "28 8 * * 1-5"     # 13:58 IST; exits at once unless an index expires today; records 2:00-3:30
-    - cron: "17 6 * * 1-5"     # 11:47 IST backup (waits until 1:55 PM); GitHub drops/shifts schedules
-    - cron: "47 7 * * 1-5"     # 13:17 IST backup
-  workflow_dispatch: {}
+  workflow_dispatch: {}      # started by watchdog.sh ~14:05 IST; GitHub's own schedule came hours late (8 PM)
 permissions:
   contents: write
 concurrency:
@@ -13,7 +9,7 @@ concurrency:
 jobs:
   gamma:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }   # queued runs otherwise get an old commit (detached) and cannot push state
@@ -32,5 +28,5 @@ jobs:
         if: always()
         run: |
           git config user.name "oi-bot"; git config user.email "oi-bot@users.noreply.github.com"
-          git add research/data || true
+          git add research/data state/gamma_log.json 2>/dev/null || git add research/data || true
           git diff --cached --quiet || (git commit -m "expiry data $(date -u +%F)" && git pull --rebase && git push)

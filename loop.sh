@@ -14,6 +14,7 @@ while :; do
   git pull -q --rebase origin main || true   # latest code + state
   # every-minute VWAP watcher (1 Jan): runs beside bot.py, restarts itself here when its code changes
   pgrep -f "python vwap_fast.py" >/dev/null || { python vwap_fast.py & }
+  ./watchdog.sh || true      # second starter for GAMMA (the first one is the crypto loop)
   python bot.py || echo "bot.py error (continuing)"
   python commodity_live.py || echo "mcx error (continuing)"
   cp cache/vwap_fast.json state/vwap_fast.json 2>/dev/null || true
