@@ -55,7 +55,8 @@
     "PE25100.0": 10734425,
     "PE25150.0": 8500505,
     "PE25200.0": 14615640,
-    "CE26000.0": 11859705
+    "CE26000.0": 11859705,
+    "CE25350.0": 6513975
    },
    "BANKNIFTY": {
     "CE63000.0": 840120,
@@ -98,7 +99,8 @@
     "PE81800.0": 301975,
     "PE81900.0": 439300,
     "PE82000.0": 724300,
-    "CE82100.0": 284600
+    "CE82100.0": 284600,
+    "CE82200.0": 241225
    }
   },
   "skip": [
@@ -116,12 +118,16 @@
    "09:55 NIFTY CE 25200.0: jagah kam (room 15, risk 95)",
    "09:55 SENSEX CE 81900.0: jagah kam (room 28, risk 172)",
    "09:55 SENSEX PE 82000.0: VWAP ulta (81970 vs 81940)",
-   "09:55 MIDCPNIFTY CE 14100.0: late (100 door)"
+   "09:55 MIDCPNIFTY CE 14100.0: late (100 door)",
+   "10:00 NIFTY CE 25200.0: jagah kam (room 4, risk 84)",
+   "10:00 SENSEX PE 82000.0: writers +12% (baaki +5%)",
+   "10:00 MIDCPNIFTY CE 14100.0: late (105 door)"
   ],
   "pending": []
  },
  "score": {
-  "idx_slot": 19
+  "idx_slot": 20,
+  "stk_slot": "10:00:00"
  },
  "btst": {},
  "swing": {},
@@ -184,7 +190,19 @@
    "MARICO|CE|0930",
    "NAM-INDIA|PE|0930",
    "PAGEIND|PE|0930",
-   "AXISBANK|PE|0930"
+   "AXISBANK|PE|0930",
+   "MOTILALOFS|CE|0945",
+   "SBIN|PE|0945",
+   "IRFC|CE|0945",
+   "DABUR|PE|0945",
+   "APLAPOLLO|PE|0945",
+   "JUBLFOOD|CE|0945",
+   "MAZDOCK|CE|0945",
+   "AXISBANK|CE|0945",
+   "BAJFINANCE|PE|0945",
+   "BEL|PE|0945",
+   "MAXHEALTH|PE|0945",
+   "HINDUNILVR|CE|0945"
   ],
   "n": 0,
   "by": {
