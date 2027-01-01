@@ -28852,5 +28852,28 @@
   "volx": 0.1,
   "sent": false,
   "skip": "VWAP ulta, Nifty ulta, volume kam"
+ },
+ {
+  "date": "2027-01-01",
+  "time": "11:15",
+  "sym": "FORTIS",
+  "side": "CE",
+  "entry": 907.0,
+  "sl": 897.93,
+  "wall": null,
+  "room": null,
+  "vwap": 905.53,
+  "nifty": 0.1,
+  "navg": 0.12,
+  "oi_ce": null,
+  "oi_pe": null,
+  "fut_oi": null,
+  "fut_px": null,
+  "tgt_why": null,
+  "tgt_oi": null,
+  "st_same": false,
+  "volx": 0.6,
+  "sent": false,
+  "skip": "volume kam"
  }
 ]
