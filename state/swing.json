@@ -320,6 +320,26 @@
     "lot": 30
    },
    "risk": true
+  },
+  {
+   "sym": "MCX",
+   "date": "2027-01-01",
+   "entry": 4050.5,
+   "stop": 3969.49,
+   "target": 4212.52,
+   "level": 4050.5,
+   "source": "leader 4h",
+   "max_days": 3,
+   "last": "2027-01-01 09:15:00",
+   "dte": 16,
+   "opt": {
+    "k": 4050.0,
+    "exp": "2027-01-25",
+    "p0": 165.0,
+    "src0": "live",
+    "lot": 225
+   },
+   "risk": true
   }
  ],
  "closed": [
