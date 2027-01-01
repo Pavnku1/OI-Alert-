@@ -142,9 +142,6 @@
    }
   },
   "skip": [
-   "09:35 MIDCPNIFTY CE 14100.0: late (55 door)",
-   "09:40 SENSEX PE 82000.0: jagah kam (room 17, risk 183)",
-   "09:40 MIDCPNIFTY CE 14100.0: late (58 door)",
    "09:45 NIFTY PE 25200.0: writers +17% (baaki +8%)",
    "09:45 SENSEX CE 81900.0: jagah kam (room 22, risk 178)",
    "09:45 MIDCPNIFTY CE 14100.0: late (50 door)",
@@ -201,7 +198,10 @@
    "11:10 SENSEX CE 82200.0: writers +36% (baaki +6%)",
    "11:15 NIFTY CE 25250.0: jagah kam (room 8, risk 88)",
    "11:15 BANKNIFTY PE 63000.0: VWAP ulta (62947 vs 62768)",
-   "11:15 SENSEX CE 82200.0: writers +25% (baaki +6%)"
+   "11:15 SENSEX CE 82200.0: writers +25% (baaki +6%)",
+   "11:20 NIFTY CE 25250.0: jagah kam (room 18, risk 98)",
+   "11:20 BANKNIFTY PE 63000.0: VWAP ulta (62967 vs 62772)",
+   "11:20 SENSEX CE 82200.0: writers +17% (baaki +5%)"
   ],
   "pending": []
  },
@@ -211,7 +211,52 @@
  },
  "btst": {},
  "swing": {},
- "ltf": {},
+ "ltf": {
+  "up": [
+   "ATHERENERG",
+   "LAURUSLABS",
+   "DIVISLAB",
+   "SONACOMS",
+   "NAVINFLUOR",
+   "MCX",
+   "GLENMARK",
+   "ACUTAAS",
+   "BOSCHLTD",
+   "MOTILALOFS",
+   "KALYANKJIL",
+   "FORCEMOT",
+   "SYRMA",
+   "LENSKART",
+   "GROWW",
+   "ETERNAL",
+   "AUROPHARMA",
+   "WOCKPHARMA",
+   "NYKAA"
+  ],
+  "dn": [
+   "PIIND",
+   "PATANJALI",
+   "SUZLON",
+   "WAAREEENER",
+   "KAYNES",
+   "VMM",
+   "AMBUJACEM",
+   "SWIGGY",
+   "UPL",
+   "TMPV",
+   "MAZDOCK",
+   "MUTHOOTFIN",
+   "GODREJCP"
+  ],
+  "exp": [
+   "2027-01-25",
+   "2027-02-23",
+   "2027-03-30"
+  ],
+  "done": [
+   "1h11"
+  ]
+ },
  "positional": {},
  "pos4h": {},
  "railway": {
