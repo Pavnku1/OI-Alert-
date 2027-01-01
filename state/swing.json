@@ -153,7 +153,8 @@
    "source": "top picks (nifty neeche)",
    "points": 2,
    "days": 2,
-   "retest_alert": "2027-01-01"
+   "retest_alert": "2027-01-01",
+   "confirm_sent": "2027-01-01"
   },
   {
    "sym": "COFORGE",
@@ -165,7 +166,8 @@
    "source": "top picks (nifty neeche)",
    "points": 1,
    "days": 2,
-   "retest_alert": "2027-01-01"
+   "retest_alert": "2027-01-01",
+   "confirm_sent": "2027-01-01"
   },
   {
    "sym": "GLENMARK",
@@ -178,7 +180,8 @@
    "points": 1,
    "retest_alert": "2027-01-01",
    "days": 2,
-   "confirm_sent": "2026-12-31"
+   "confirm_sent": "2027-01-01",
+   "retest_done": true
   },
   {
    "sym": "MOTHERSON",
@@ -400,6 +403,36 @@
    "level": 1579.5,
    "source": "pe top picks",
    "points": 3
+  },
+  {
+   "sym": "NYKAA",
+   "date": "2027-01-01",
+   "entry": 387.5,
+   "stop": 368.12,
+   "target": 445.62,
+   "level": 387.5,
+   "source": "leader daily",
+   "max_days": 20,
+   "last": "2027-01-22",
+   "dte": 16,
+   "nobe": true,
+   "opt": {
+    "k": 385.0,
+    "exp": "2027-01-25",
+    "p0": 14.5,
+    "src0": "live",
+    "lot": 1575
+   },
+   "risk": true
+  },
+  {
+   "sym": "BEML",
+   "date": "2027-01-01",
+   "entry": 2531.1,
+   "stop": 2404.55,
+   "target": 2784.21,
+   "level": 2467.5,
+   "source": "railway"
   }
  ],
  "closed": [

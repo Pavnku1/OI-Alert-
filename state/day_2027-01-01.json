@@ -300,7 +300,9 @@
   "idx_slot": 30,
   "stk_slot": "14:30:00"
  },
- "btst": {},
+ "btst": {
+  "sent": true
+ },
  "swing": {
   "sent": true
  },
@@ -351,18 +353,22 @@
    "1h12",
    "4a",
    "1h13",
-   "1h14"
+   "1h14",
+   "daily"
   ],
   "called": [
    "CE risk"
   ]
  },
- "positional": {},
+ "positional": {
+  "sent": true
+ },
  "pos4h": {
   "0": true
  },
  "railway": {
-  "intro": true
+  "intro": true,
+  "scan": "2027-01-01"
  },
  "v2": {
   "sent": [
