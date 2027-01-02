@@ -1,4 +1,5 @@
-"""VWAP PAAR (TEST, 1 Jan 2027) - Pavan's pattern, looked at EVERY MINUTE for NIFTY, BANKNIFTY and SENSEX.
+"""OFF since 2 Jan 2027 (premium.py runs instead and uses the helpers here).
+VWAP PAAR (TEST, 1 Jan 2027) - Pavan's pattern, looked at EVERY MINUTE for NIFTY, BANKNIFTY and SENSEX.
 
 Runs beside bot.py (loop.sh starts it): 1-min candles + OI of the near index future from FYERS, once a minute.
   WATCH   : (silent, only in the log) price stayed on one side of the future's VWAP for ~40 min, is now within 0.10% of it, OI fell in the last 5 min

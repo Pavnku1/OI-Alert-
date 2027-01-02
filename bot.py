@@ -18,6 +18,8 @@ NIFTY = "^NSEI"
 INDEX_YAHOO = ["^NSEI", "^NSEBANK", "^BSESN", "NIFTY_FIN_SERVICE", "NIFTY_MID_SELECT"]
 
 
+INDEX_TESTS = False      # TREND DIN + NAYA PAISA off since 2 Jan 2027 (Pavan): about 0% on unseen Jan-Sep 2026
+
 def classify(room):
     if room is None or room >= RUNNER_ROOM:
         return "RUNNER"
@@ -360,14 +362,16 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
     # ------------------------------------------------ NIFTY / SENSEX trend day: 15-min MACD + 1-hour break + OI-wall targets (TEST)
     try:
         import trend_day
-        trend_day.run(now, data, st, msgs, dhan)
+        if INDEX_TESTS:
+            trend_day.run(now, data, st, msgs, dhan)
     except Exception as e:
         print("trend_day error:", type(e).__name__, str(e)[:80])
 
     # ------------------------------------------------ BANKNIFTY move between walls, with fresh futures OI (31 Dec, TEST)
     try:
         import bank_oi
-        bank_oi.run(now, data, bh, st, msgs, dhan)
+        if INDEX_TESTS:
+            bank_oi.run(now, data, bh, st, msgs, dhan)
     except Exception as e:
         print("bank_oi error:", type(e).__name__, str(e)[:80])
 

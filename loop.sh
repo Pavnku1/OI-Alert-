@@ -12,12 +12,12 @@ while :; do
   [ "$now" -ge "$close" ] && break
   [ $((now - start)) -ge 19800 ] && break
   git pull -q --rebase origin main || true   # latest code + state
-  # every-minute VWAP watcher (1 Jan): runs beside bot.py, restarts itself here when its code changes
-  pgrep -f "python vwap_fast.py" >/dev/null || { python vwap_fast.py & }
+  # every-minute option-premium watcher (2 Jan, replaced vwap_fast.py): runs beside bot.py, restarted here when its code changes
+  pgrep -f "python premium.py" >/dev/null || { python premium.py & }
   ./watchdog.sh || true      # second starter for GAMMA (the first one is the crypto loop)
   python bot.py || echo "bot.py error (continuing)"
   python commodity_live.py || echo "mcx error (continuing)"
-  cp cache/vwap_fast.json state/vwap_fast.json 2>/dev/null || true
+  cp cache/premium.json state/premium.json 2>/dev/null || true
   git add state/*.json 2>/dev/null || true
   git diff --cached --quiet || (git commit -qm "state $(date -u +%H:%M)" && git pull -q --rebase origin main && git push -q origin HEAD:main) || echo "state push failed"
   # sleep to next 5-minute boundary (+20s so 5m candles are closed)
