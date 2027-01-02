@@ -9,7 +9,7 @@ VWAP    : touched -> lot 1 sold, SL of lot 2 to entry. First 5-min close above V
 Tested on real premiums 17 Dec 2026 - 1 Jan 2027: VWAP reached 11 of 15 (avg +6.7%, +2% without the best one); Supertrend reached
 9 of 17 with 2-3 signs, 0 of 14 with 0-1. Only 8-9 separate occasions, no costs. OI wall distance did not help: shown, not used.
 
-This is the every-minute process loop.sh starts (vwap_fast.py is now only a library). It also feeds cross15.py.
+This is the every-minute process loop.sh starts (vwap_fast.py is now only a library). It also feeds cross15.py (recorded only since 2 Jan 2027).
 FYERS calls: 6 contracts every 5 min + the open ones every minute + futures when needed = ~600 a day (VWAP PAAR used ~1,000).
 """
 import json
@@ -304,7 +304,8 @@ def main():
                     if (five and name in live) or (now.minute % 15 == 0 and now.time() < dtime(12, 50)):
                         try:
                             x = future(name)
-                            cross15.run(d, name, sym[name], x, old5[name], now, lambda: K._spot(d, name))
+                            cross15.run(d, name, sym[name], x, old5[name], now, lambda: K._spot(d, name),
+                                        send=lambda m: print(m, flush=True))     # recorded only, no Telegram (Pavan, 2 Jan 2027)
                         except Exception as e:
                             print("cross15", name, type(e).__name__, d._clean(str(e))[:90], flush=True)
             json.dump(S, open(os.path.join(CACHE, FILE), "w"), indent=1, default=str)
