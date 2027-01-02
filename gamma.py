@@ -4,7 +4,7 @@ Started by watchdog.sh at ~14:05 IST (GitHub's own schedule came at 8 PM, so the
 Once a minute, only if an index expires TODAY:
   record : spot, premium and OI of +-8 strikes until 15:30 -> research/data/live_<index>_<day>.csv.gz (real prices for later tests)
   CALL   : 14:57 (till 15:02), ONE per index. Side = future above / below its VWAP AND 15-min MACD the same way.
-           Strike = first one at least 0.1% out of the money, no price limit (changed 2 Jan 2027).
+           Strike = first one at least 0.1% away from the index value AT 2:45, no price limit (changed 2 Jan 2027).
   EXIT   : half at 3x (sell order placed in advance), the rest at 15:20. No SL: the whole premium can go.
 Basis: 31 Dec 2026 SENSEX real prices (82100 CE Rs 4.35 at 14:57 -> 36.1 at 15:17) and 26 expiries Oct-Dec 2026 on 1-min index
 data with CALCULATED premiums: this rule, 18 calls: 3x 67% / 5x 39% / 10x 17% if options are cheap, 28 / 11 / 6% if they are dear.
@@ -20,7 +20,7 @@ import pandas as pd
 from common import IST, STATE, Dhan, fmt, telegram
 
 IDX = {"NIFTY": {"dhan": 13, "step": 50}, "BANKNIFTY": {"dhan": 25, "step": 100}, "SENSEX": {"dhan": 51, "step": 100}}
-START, LAST, OUT, END = dtime(14, 57), dtime(15, 2), dtime(15, 20), dtime(15, 30)
+PICK, START, LAST, OUT, END = dtime(14, 45), dtime(14, 57), dtime(15, 2), dtime(15, 20), dtime(15, 30)
 FAR, FLOOR, X = 0.001, 0.3, 3
 REC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "research", "data")
 BOOK = os.path.join(STATE, "gamma_log.json")
@@ -67,18 +67,25 @@ def side_of(x, now):
     return 1 if up and h > 0 else -1 if not up and h < 0 else 0
 
 
-def pick(ch, spot, g):
-    """First strike at least 0.1% out of the money, whatever it costs (Pavan, 2 Jan 2027: "price se fark nahi padta"); the one
-    before it if that is already dead. -> (strike, premium, nearer strike or None, its premium) or None."""
+def strikes(ch, ref):
+    """{1: CE strike, -1: PE strike}: first ones at least 0.1% away from the index value ref."""
+    return {g: next(iter(sorted((k for k in ch.index if g * (k - ref) >= ref * FAR), key=lambda k: g * k)), None) for g in (1, -1)}
+
+
+def pick(ch, spot, g, fixed=None):
+    """Strike fixed from the 2:45 index value (Pavan, 2 Jan 2027), whatever it costs; chosen again from the index now if the index
+    has already crossed it. One strike nearer if it is already dead. -> (strike, premium, nearer strike or None, its premium) or None."""
     col = "ce_ltp" if g > 0 else "pe_ltp"
-    ks = sorted((k for k in ch.index if g * (k - spot) > 0), key=lambda k: g * k)
-    n = next((i for i, k in enumerate(ks) if g * (k - spot) >= spot * FAR), None)
-    if n is None:
+    k = (fixed or {}).get(g)
+    if k is None or k not in ch.index or g * (k - spot) <= 0:
+        k = strikes(ch, spot)[g]
+    if k is None:
         return None
-    p, near = float(ch.loc[ks[n], col]), (ks[n - 1], float(ch.loc[ks[n - 1], col])) if n else (None, None)
+    p, near = float(ch.loc[k, col]), sorted((q for q in ch.index if 0 < g * (q - spot) < g * (k - spot)), key=lambda q: g * q)
+    near = (near[-1], float(ch.loc[near[-1], col])) if near else (None, None)
     if p >= FLOOR:
-        return ks[n], p, *near
-    return (*near, None, None) if n and near[1] >= FLOOR else None
+        return k, p, *near
+    return (*near, None, None) if near[0] and near[1] >= FLOOR else None
 
 
 def call_text(name, t):
@@ -145,7 +152,7 @@ def main():
     if not exp:
         return print("aaj kisi index ki expiry nahi")
     print("expiry today:", exp, flush=True)
-    rows, trades, done, today = {}, {}, set(), datetime.now(IST).date()
+    rows, trades, done, fixed, today = {}, {}, set(), {}, datetime.now(IST).date()
     while True:
         now = datetime.now(IST).replace(tzinfo=None)
         if now.time() >= END:
@@ -154,6 +161,9 @@ def main():
             try:
                 spot, ch = chain(d, IDX[name], exp[name])
                 record(rows, name, spot, ch, now)
+                if name not in fixed and now.time() >= PICK:
+                    fixed[name] = strikes(ch, spot)
+                    print(name, "2:45", spot, fixed[name], flush=True)
                 t = trades.get(name)
                 if t:
                     p = float(ch.loc[t["k"], t["side"].lower() + "_ltp"])
@@ -165,7 +175,7 @@ def main():
                         telegram(f"💥 GAMMA — {name}: aaj SKIP\n3:02 tak VWAP aur MACD ek side nahi hue")
                         continue
                     g = side_of(future(d, name, today), now)
-                    q = pick(ch, spot, g) if g else None
+                    q = pick(ch, spot, g, fixed.get(name)) if g else None
                     if q:
                         trades[name] = t = {"side": "CE" if g > 0 else "PE", "k": q[0], "p0": q[1], "max": q[1], "last": q[1], "k1": q[2], "p1": q[3],
                                             "spot": spot, "time": f"{now:%H:%M}"}
