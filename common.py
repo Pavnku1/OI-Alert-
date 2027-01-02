@@ -220,10 +220,10 @@ DROP = ("👀 WATCH", "🎯 PAVAN SCORE", "💥 HERO-ZERO", "📌 POSITION", "�
 
 
 # 31 Dec (Pavan ok): of the STOCK calls only LEADER 4H and KAMZOR 1H go to Telegram (index calls unchanged).
-# 1 Jan 2027 (Pavan): 15-min stock calls are back too - named "(15M", so MUTED does not match them.
+# 1 Jan: 15-min stock calls "(15M ·" came back; 2 Jan 2027 (Pavan): they and KAMZOR 1H PUT are recorded only again.
 # The others keep running and are recorded in state/ for later review. Set MUTE_STOCK = False to get them back.
 MUTE_STOCK = True
-MUTED = ("(intraday", "(positional", "(POSITIONAL", "(swing,", "(retest,")
+MUTED = ("(intraday", "(positional", "(POSITIONAL", "(swing,", "(retest,", "(KAMZOR 1H", "(15M ·")   # last two: 2 Jan 2027 (Pavan)
 _STOCK_EXIT = re.compile(r"EXIT [A-Z0-9&\-]+ (CE|PE) ")     # index exits carry a strike between name and CE/PE
 
 

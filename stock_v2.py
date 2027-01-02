@@ -230,7 +230,7 @@ def run(now, data, W, st, msgs, dhan, today, nchg, navg=None):
         ce = side == "CE"
         st.setdefault("trades", []).append({"sym": s, "side": side, "entry": round(e, 2), "stop": round(sl, 2),
                                             "t1": wall, "t2": None, "kind": "V2", "time": str(t + pd.Timedelta(minutes=10)),
-                                            "level": round(e, 2), "confirmed": True, "tg": True})   # on Telegram again since 1 Jan 2027 (Pavan)
+                                            "level": round(e, 2), "confirmed": True, "tg": False})  # True = exits on Telegram too; off since 2 Jan 2027 (Pavan)
         msgs.append(call_card(side, f"{s} ATM {side} (15M · TEST)", e, sl, wall, None,
                               f"Target = {'resistance' if ce else 'support'} {fmt(wall)} ({tg[2]}"
                               + (f", OI aaj {tg[1]:+d}%" if tg[1] is not None else "") + ")\n"
