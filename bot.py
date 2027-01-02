@@ -410,6 +410,11 @@ def main(now=None, data=None, bhav=None, send=telegram, state_suffix=""):
         except Exception as e:
             print("leader_tf error:", repr(e)[:200])
         try:
+            import akela                     # 2 Jan 2027: PUT on a share that falls alone (TEST)
+            akela.run(now, st, msgs, dhan)
+        except Exception as e:
+            print("akela error:", repr(e)[:200])
+        try:
             import positional
             positional.run(now, st, msgs)
         except Exception as e:
