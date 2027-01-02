@@ -3,13 +3,12 @@
 Started by watchdog.sh at ~14:05 IST (GitHub's own schedule came at 8 PM, so the old version never spoke in market hours).
 Once a minute, only if an index expires TODAY:
   record : spot, premium and OI of +-8 strikes until 15:30 -> research/data/live_<index>_<day>.csv.gz (real prices for later tests)
-  CALL   : 14:45 - 15:02, ONE per index. Side = future above / below its VWAP AND 15-min MACD the same way.
-           Strike = out of the money, at most 0.25% away, premium 0.002 - 0.006% of the index (SENSEX ~Rs 1.6-4.9, NIFTY ~0.5-1.5):
-           wait for the dip, do not chase. Nothing cheap enough by 15:02 -> SKIP.
+  CALL   : 14:57 (till 15:02), ONE per index. Side = future above / below its VWAP AND 15-min MACD the same way.
+           Strike = first one at least 0.1% out of the money, no price limit (changed 2 Jan 2027).
   EXIT   : half at 3x (sell order placed in advance), the rest at 15:20. No SL: the whole premium can go.
-Basis: 31 Dec 2026 SENSEX real 1-min prices (82100 CE Rs 4.35 at 14:57 -> 36.1 at 15:17; 82200 and beyond failed), i.e. ONE day.
-93 expiries of 2026 with CALCULATED premiums: 3x in ~50% if options are that cheap, ~25% if not; after 15:05 clearly worse;
-most such options still end at zero and the average hangs on a few big days. Side filter helps little. Paper / tiny fixed size.
+Basis: 31 Dec 2026 SENSEX real prices (82100 CE Rs 4.35 at 14:57 -> 36.1 at 15:17) and 26 expiries Oct-Dec 2026 on 1-min index
+data with CALCULATED premiums: this rule, 18 calls: 3x 67% / 5x 39% / 10x 17% if options are cheap, 28 / 11 / 6% if they are dear.
+Waiting for a 10/20/60-min break or a fast 3-min move before entry was worse every time. Most end near zero. Tiny fixed size.
 """
 import json
 import os
@@ -21,8 +20,8 @@ import pandas as pd
 from common import IST, STATE, Dhan, fmt, telegram
 
 IDX = {"NIFTY": {"dhan": 13, "step": 50}, "BANKNIFTY": {"dhan": 25, "step": 100}, "SENSEX": {"dhan": 51, "step": 100}}
-START, LAST, OUT, END = dtime(14, 45), dtime(15, 2), dtime(15, 20), dtime(15, 30)
-FAR, P_LO, P_HI, X = 0.0025, 0.00002, 0.00006, 3
+START, LAST, OUT, END = dtime(14, 57), dtime(15, 2), dtime(15, 20), dtime(15, 30)
+FAR, FLOOR, X = 0.001, 0.3, 3
 REC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "research", "data")
 BOOK = os.path.join(STATE, "gamma_log.json")
 
@@ -69,19 +68,24 @@ def side_of(x, now):
 
 
 def pick(ch, spot, g):
-    """Nearest OTM strike that is cheap enough -> (strike, premium) or None."""
+    """First strike at least 0.1% out of the money, whatever it costs (Pavan, 2 Jan 2027: "price se fark nahi padta"); the one
+    before it if that is already dead. -> (strike, premium, nearer strike or None, its premium) or None."""
     col = "ce_ltp" if g > 0 else "pe_ltp"
-    for k in sorted((k for k in ch.index if 0 < g * (k - spot) <= spot * FAR), key=lambda k: g * k):
-        p = float(ch.loc[k, col])
-        if spot * P_LO <= p <= spot * P_HI:
-            return k, p
-    return None
+    ks = sorted((k for k in ch.index if g * (k - spot) > 0), key=lambda k: g * k)
+    n = next((i for i, k in enumerate(ks) if g * (k - spot) >= spot * FAR), None)
+    if n is None:
+        return None
+    p, near = float(ch.loc[ks[n], col]), (ks[n - 1], float(ch.loc[ks[n - 1], col])) if n else (None, None)
+    if p >= FLOOR:
+        return ks[n], p, *near
+    return (*near, None, None) if n and near[1] >= FLOOR else None
 
 
 def call_text(name, t):
     return (f"💥 {'🟢 CALL LO' if t['side'] == 'CE' else '🔴 PUT LO'} — {name} {fmt(t['k'])} {t['side']} (GAMMA · TEST, aaj expiry)\n"
             f"Premium: ₹{t['p0']:.2f} · ₹{t['p0'] * 1.25:.2f} se upar mat kharido\n"
-            f"Turant aadhe ka SELL order lagao: ₹{t['p0'] * X:.1f} ({X}x)\n"
+            + (f"Paas wala strike: {fmt(t['k1'])} {t['side']} ₹{t['p1']:.1f} (mehnga, par zero hone ka khatra kam)\n" if t.get("k1") else "")
+            + f"Turant aadhe ka SELL order lagao: ₹{t['p0'] * X:.1f} ({X}x)\n"
             "Baaki 3:20 tak, phir sab bahar\n"
             "⚠️ SL nahi hai: poora paisa zero ho sakta hai. Chhoti, fixed rakam\n(Not financial advice)")
 
@@ -158,12 +162,12 @@ def main():
                 elif name not in done and now.time() >= START:
                     if now.time() > LAST:
                         done.add(name)
-                        telegram(f"💥 GAMMA — {name}: aaj SKIP\n3:02 tak sasta option aur saaf side saath mein nahi mile")
+                        telegram(f"💥 GAMMA — {name}: aaj SKIP\n3:02 tak VWAP aur MACD ek side nahi hue")
                         continue
                     g = side_of(future(d, name, today), now)
                     q = pick(ch, spot, g) if g else None
                     if q:
-                        trades[name] = t = {"side": "CE" if g > 0 else "PE", "k": q[0], "p0": q[1], "max": q[1], "last": q[1],
+                        trades[name] = t = {"side": "CE" if g > 0 else "PE", "k": q[0], "p0": q[1], "max": q[1], "last": q[1], "k1": q[2], "p1": q[3],
                                             "spot": spot, "time": f"{now:%H:%M}"}
                         telegram(call_text(name, t))
             except Exception as e:
