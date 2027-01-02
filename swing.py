@@ -135,7 +135,8 @@ def run(now, st, msgs, dhan=None):
     from common import MUTE_STOCK
     # muted stock calls get no exit lines either; trades opened up to 30 Dec were sent, so theirs still come
     loud = {(t["sym"], t.get("side", "CE")) for t in book["open"]
-            if not MUTE_STOCK or t.get("source") in ("leader 4h", "leader daily", "railway") or t["date"] <= "2026-12-30"}
+            if not MUTE_STOCK or t.get("source") in ("leader 4h", "leader daily")
+            or (t.get("source") == "railway" and t["date"] <= "2027-01-01") or t["date"] <= "2026-12-30"}
     upd, keep = [], []
     n_closed = len(book["closed"])
     for t in book["open"]:
